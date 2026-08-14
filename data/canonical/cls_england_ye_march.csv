@@ -1,0 +1,19 @@
+series_id,period_label,ye_march,geo_code,geo_name,geo_type,value,unit,source_id
+cls_belonging,2018/19 survey,2019,E92000001,England,country,62.1,percent,dcms_community_life
+cls_belonging,2019/20 survey,2020,E92000001,England,country,62.6,percent,dcms_community_life
+cls_belonging,2020/21 survey,2021,E92000001,England,country,64.6,percent,dcms_community_life
+cls_belonging,2021/22 survey,2022,E92000001,England,country,62.5,percent,dcms_community_life
+cls_belonging,2023/24 survey,2024,E92000001,England,country,61.1,percent,dcms_community_life
+cls_belonging,2024/25 survey,2025,E92000001,England,country,62.1,percent,dcms_community_life
+cls_get_along,2018/19 survey,2019,E92000001,England,country,81.2,percent,dcms_community_life
+cls_get_along,2019/20 survey,2020,E92000001,England,country,81.8,percent,dcms_community_life
+cls_get_along,2020/21 survey,2021,E92000001,England,country,83.1,percent,dcms_community_life
+cls_get_along,2021/22 survey,2022,E92000001,England,country,83.9,percent,dcms_community_life
+cls_get_along,2023/24 survey,2024,E92000001,England,country,81.4,percent,dcms_community_life
+cls_get_along,2024/25 survey,2025,E92000001,England,country,80.6,percent,dcms_community_life
+cls_trust,2018/19 survey,2019,E92000001,England,country,39.9,percent,dcms_community_life
+cls_trust,2019/20 survey,2020,E92000001,England,country,39.7,percent,dcms_community_life
+cls_trust,2020/21 survey,2021,E92000001,England,country,41.5,percent,dcms_community_life
+cls_trust,2021/22 survey,2022,E92000001,England,country,42.2,percent,dcms_community_life
+cls_trust,2023/24 survey,2024,E92000001,England,country,40.7,percent,dcms_community_life
+cls_trust,2024/25 survey,2025,E92000001,England,country,40.3,percent,dcms_community_life

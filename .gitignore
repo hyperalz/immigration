@@ -1,0 +1,9 @@
+.venv/
+.vendor/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.DS_Store
+data/raw/*
+!data/raw/.gitkeep
+web/data/aligned.json.bak

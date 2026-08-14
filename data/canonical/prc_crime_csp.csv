@@ -1,0 +1,358 @@
+series_id,period_label,ye_march,geo_code,geo_name,geo_type,value,unit,source_id
+prc_crime_excl_fraud,YE Mar 2026,2026,,Adur,csp,3580,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Allerdale,csp,6740,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Amber Valley,csp,8916,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Arun,csp,12003,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Ashfield,csp,10321,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Ashford,csp,9197,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Aylesbury Vale,csp,11478,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Barking and Dagenham,csp,19592,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Barnet,csp,27467,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Barnsley,csp,23936,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Barrow-in-Furness,csp,6282,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Basildon,csp,16426,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Bassetlaw,csp,9991,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Bath and North East Somerset,csp,15811,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Bedford,csp,14950,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Bexley,csp,15432,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Birmingham,csp,135120,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Blaby,csp,6404,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Blackburn with Darwen,csp,13682,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Blackpool,csp,21027,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Blaenau Gwent,csp,7772,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Bolsover,csp,5691,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Bolton,csp,30380,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Boston,csp,6284,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Bournemouth,csp,18078,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Bracknell Forest,csp,6881,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Bradford,csp,65941,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Braintree,csp,8750,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Breckland,csp,7199,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Brent,csp,31528,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Brentwood,csp,5079,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Bridgend,csp,10342,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Brighton and Hove,csp,28335,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,"Bristol, City of",csp,64759,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Broadland,csp,4814,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Bromley,csp,23157,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Broxbourne,csp,7410,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Burnley,csp,10660,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Bury,csp,18315,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Caerphilly,csp,15093,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Calderdale,csp,21812,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Cambridge,csp,13699,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Camden,csp,37587,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Cannock Chase,csp,7520,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Canterbury,csp,12915,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Cardiff,csp,36006,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Carlisle,csp,9699,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Carmarthenshire,csp,12589,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Castle Point,csp,4718,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Central Bedfordshire,csp,14940,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Ceredigion,csp,4003,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Charnwood,csp,12795,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Chelmsford,csp,13293,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Cheltenham,csp,9702,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Cherwell,csp,10854,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Cheshire East,csp,25693,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Cheshire West and Chester,csp,24822,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Chesterfield,csp,10682,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Chichester,csp,7799,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Chiltern,csp,4137,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Chorley,csp,7076,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,City of York,csp,13752,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Colchester,csp,16534,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Conwy,csp,9411,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Copeland,csp,4398,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Corby,csp,5971,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Cornwall,csp,36590,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Cotswold,csp,4049,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,County Durham,csp,48961,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Coventry,csp,32606,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Crawley,csp,13538,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Croydon,csp,32900,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Cwm Taf,csp,23104,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Dacorum,csp,10641,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Darlington,csp,10240,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Dartford and Gravesham,csp,11010,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Daventry and South Northamptonshire,csp,7623,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Denbighshire,csp,9301,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Derby,csp,30570,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Derbyshire Dales,csp,3230,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Doncaster,csp,37494,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Dorset,csp,19580,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Dover,csp,9153,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Dudley,csp,24742,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Ealing,csp,31075,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,East Cambridgeshire,csp,4287,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,East Hampshire,csp,5640,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,East Hertfordshire,csp,8104,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,East Lindsey,csp,10314,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,East Northamptonshire,csp,5510,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,East Riding of Yorkshire,csp,18292,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,East Staffordshire,csp,8456,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,East and Mid Devon,csp,11098,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Eastbourne,csp,11505,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Eastleigh,csp,7856,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Eden,csp,3324,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Elmbridge,csp,7310,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Enfield,csp,27907,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Epping Forest,csp,8703,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Epsom and Ewell,csp,5584,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Erewash,csp,8495,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Exeter,csp,13296,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Fareham,csp,5997,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Fenland,csp,7846,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Flintshire,csp,9893,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Folkestone and Hythe,csp,8379,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Forest of Dean,csp,4184,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Fylde,csp,4571,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Gateshead,csp,17797,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Gloucester,csp,14873,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Gosport,csp,5953,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Great Yarmouth,csp,9663,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Greenwich,csp,27035,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Guildford,csp,10913,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Gwynedd,csp,8420,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Hackney,csp,31080,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Halton,csp,11141,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Hammersmith and Fulham,csp,20196,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Harborough,csp,4648,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Haringey,csp,27592,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Harlow,csp,9072,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Harrow,csp,16108,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Hartlepool,csp,13174,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Hastings,csp,10035,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Havant,csp,9621,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Havering,csp,18875,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,"Herefordshire, County of",csp,9620,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Hertsmere,csp,7919,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,High Peak,csp,5438,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Hillingdon,csp,30158,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Hinckley and Bosworth,csp,6940,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Horsham,csp,6729,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Hounslow,csp,26167,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Huntingdonshire,csp,10659,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Hyndburn,csp,8345,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Ipswich,csp,12692,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Isle of Anglesey,csp,3907,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Isle of Wight,csp,10776,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Isles of Scilly,csp,74,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Islington,csp,29264,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Kensington and Chelsea,csp,21071,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Kettering,csp,7717,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Kings Lynn and West Norfolk,csp,8955,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,"Kingston upon Hull, City of",csp,33453,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Kingston upon Thames,csp,11533,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Kirklees,csp,39219,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Knowsley,csp,13305,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Lambeth,csp,36243,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Lancaster,csp,10564,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Leeds,csp,96875,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Leicester,csp,42724,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Lewes,csp,5649,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Lewisham,csp,28390,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Lichfield,csp,6201,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Lincoln,csp,12257,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Liverpool,csp,63156,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,"London, City of",csp,8731,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Luton,csp,19654,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Maidstone,csp,33,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Maldon,csp,3096,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Manchester,csp,84130,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Manchester Airport,csp,1366,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Mansfield,csp,10456,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Medway,csp,107,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Melton,csp,3072,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Merton,csp,12952,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Mid Sussex,csp,7280,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Middlesbrough,csp,23419,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Milton Keynes,csp,26843,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Mole Valley,csp,4822,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Monmouthshire,csp,6090,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Neath Port Talbot,csp,9636,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,New Forest,csp,9309,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Newark and Sherwood,csp,8753,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Newcastle upon Tyne,csp,34427,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Newcastle-under-Lyme,csp,8999,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Newham,csp,38957,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Newport,csp,18370,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,North East Derbyshire,csp,5853,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,North East Lincolnshire,csp,18528,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,North Hampshire,csp,23385,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,North Hertfordshire,csp,6796,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,North Kesteven,csp,4786,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,North Lincolnshire,csp,13312,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,North Norfolk,csp,4331,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,North Somerset,csp,18369,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,North Tyneside,csp,17580,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,North Warwickshire,csp,4110,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,North West Leicestershire,csp,6626,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,North Worcestershire,csp,18728,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,North Yorkshire,csp,30090,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Northampton,csp,23588,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Northern Devon,csp,9458,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Northumberland,csp,22969,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Norwich,csp,16023,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Nottingham,csp,41359,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Nuneaton and Bedworth,csp,11517,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Oadby and Wigston,csp,3305,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Oldham,csp,26827,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Oxford,csp,15987,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Pembrokeshire,csp,9094,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Pendle,csp,7041,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Peterborough,csp,23770,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Plymouth,csp,25339,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Poole,csp,8988,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Portsmouth,csp,24163,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Powys,csp,7454,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Preston,csp,16068,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Reading,csp,17915,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Redbridge,csp,23856,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Redcar and Cleveland,csp,15167,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Reigate and Banstead,csp,9511,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Ribble Valley,csp,2576,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Richmond upon Thames,csp,11267,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Rochdale,csp,24639,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Rochford,csp,3903,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Rossendale,csp,4835,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Rother,csp,5527,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Rotherham,csp,25747,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Rugby,csp,6742,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Runnymede,csp,6600,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Rutland,csp,1765,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Salford,csp,31140,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Sandwell,csp,33927,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Sefton,csp,21620,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Sevenoaks,csp,6462,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Sheffield,csp,56459,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Shropshire,csp,15813,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Slough,csp,14784,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Solihull,csp,17594,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Somerset,csp,49467,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,South Bucks,csp,4361,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,South Cambridgeshire,csp,8092,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,South Derbyshire,csp,6195,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,South Devon and Dartmoor,csp,13406,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,South Gloucestershire,csp,22595,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,South Holland,csp,6007,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,South Kesteven,csp,7782,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,South Lakeland,csp,5596,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,South Norfolk,csp,6192,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,South Nottinghamshire,csp,19233,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,South Oxfordshire,csp,6359,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,South Ribble,csp,6580,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,South Staffordshire,csp,5812,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,South Tyneside,csp,14631,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,South Warwickshire,csp,16896,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,South Worcester,csp,20860,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Southampton,csp,31147,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Southend-on-Sea,csp,17869,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Southwark,csp,38013,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Spelthorne,csp,8066,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,St Albans,csp,9700,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,St. Helens,csp,16310,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Stafford,csp,9018,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Staffordshire Moorlands,csp,5363,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Stevenage,csp,8607,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Stockport,csp,22723,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Stockton-on-Tees,csp,22317,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Stoke-on-Trent,csp,30023,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Stroud,csp,6200,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Suffolk Coastal,csp,5055,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Sunderland,csp,27007,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Surrey Heath,csp,4886,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Sutton,csp,12926,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Swale,csp,13541,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Swansea,csp,18647,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Swindon,csp,16965,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Tameside,csp,23112,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Tamworth,csp,5500,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Tandridge,csp,4884,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Telford and Wrekin,csp,14301,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Tendring,csp,12498,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Test Valley,csp,7055,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Tewkesbury,csp,4672,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Thanet,csp,14750,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Three Rivers,csp,5019,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Thurrock,csp,15501,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Tonbridge and Malling,csp,27,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Torbay,csp,13086,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Torfaen,csp,9645,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Tower Hamlets,csp,35377,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Trafford,csp,18043,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Tunbridge Wells,csp,26,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Avon & Somerset,csp,4346,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Bedfordshire,csp,1914,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Cambridgeshire,csp,1019,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Cheshire,csp,249,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Cleveland,csp,14,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Cumbria,csp,219,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Derbyshire,csp,735,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Devon & Cornwall,csp,4,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Dorset,csp,430,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Durham,csp,357,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Dyfed-Powys,csp,2735,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Essex,csp,2797,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Gloucestershire,csp,1340,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Greater Manchester,csp,30,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Gwent,csp,0,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Hampshire,csp,3316,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Hertfordshire,csp,1200,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Humberside,csp,9241,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Kent,csp,68563,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Lancashire,csp,2568,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Leicestershire,csp,1492,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Lincolnshire,csp,79,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Merseyside,csp,206,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Metropolitan Police,csp,50369,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Norfolk,csp,637,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned North Wales,csp,21,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned North Yorkshire,csp,193,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Northamptonshire,csp,318,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Northumbria,csp,1921,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Nottinghamshire,csp,1312,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned South Wales,csp,888,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned South Yorkshire,csp,1702,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Staffordshire,csp,1518,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Suffolk,csp,567,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Surrey,csp,0,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Sussex,csp,2328,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Thames Valley,csp,916,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Warwickshire,csp,293,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned West Mercia,csp,549,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned West Midlands,csp,3680,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned West Yorkshire,csp,15,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Unassigned Wiltshire,csp,292,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Uttlesford,csp,4866,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Vale of Glamorgan,csp,8258,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Vale of White Horse,csp,6925,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Wakefield,csp,38883,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Walsall,csp,27482,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Waltham Forest,csp,22436,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Wandsworth,csp,25804,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Warrington,csp,15156,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Watford,csp,9296,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Waveney,csp,7290,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Waverley,csp,5036,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Wealden,csp,6852,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Wellingborough,csp,6516,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Welwyn Hatfield,csp,9546,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,West Berkshire,csp,9078,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,West Lancashire,csp,5934,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,West Lindsey,csp,6155,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,West Oxfordshire,csp,5173,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Western Suffolk,csp,18474,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Westminster,csp,74649,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Wigan,csp,31376,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Wiltshire,csp,25796,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Winchester,csp,7570,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Windsor and Maidenhead,csp,9081,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Wirral,csp,23378,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Woking,csp,6585,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Wokingham,csp,7341,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Wolverhampton,csp,25869,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Worthing,csp,9138,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Wrexham,csp,11482,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Wycombe,csp,11062,recorded_offences,ho_prc_csp
+prc_crime_excl_fraud,YE Mar 2026,2026,,Wyre,csp,6933,recorded_offences,ho_prc_csp

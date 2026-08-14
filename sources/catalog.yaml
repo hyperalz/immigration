@@ -1,0 +1,704 @@
+# Source catalog. Add URLs here; the pipeline only fetches rows with status: active.
+# Geography: E&W = England and Wales. UK = United Kingdom. PFA = police force area.
+# LAD = local authority district. CSP = community safety partnership.
+
+sources:
+  - id: ho_prc_pfa
+    status: active
+    title: Police recorded crime, police force area open data (year ending March 2013 onwards)
+    publisher: Home Office
+    geography: PFA
+    time_grain: financial_quarter
+    landing_page: https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables
+    content_api: https://www.gov.uk/api/content/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables
+    attachment_title_contains: Police recorded crime open data Police Force Area tables, year ending March 2013
+    known_url: https://assets.publishing.service.gov.uk/media/6a5e588624d44672cf1b4649/prc-pfa-mar2013-onwards-tables-230726.ods
+    local_name: prc-pfa-mar2013-onwards.ods
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Counts of recorded offences, not prevalence. Recording rules, historical
+      reports, and online image offences all move this series independently of
+      how many children are abused in a given year.
+
+  - id: ho_offence_ref
+    status: active
+    title: Recorded crime data offence reference table
+    publisher: Home Office
+    landing_page: https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables
+    known_url: https://assets.publishing.service.gov.uk/media/6807988b148a9969d2394e5a/reccrime-offence-ref.ods
+    local_name: reccrime-offence-ref.ods
+    licence: Open Government Licence v3.0
+    role: dictionary
+
+  - id: ho_geo_ref
+    status: active
+    title: Recorded crime data geographical reference table (CSP to force)
+    publisher: Home Office
+    landing_page: https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables
+    known_url: https://assets.publishing.service.gov.uk/media/680797798c1316be7978e6cb/recrime-geo-pfa.csv
+    local_name: recrime-geo-pfa.csv
+    licence: Open Government Licence v3.0
+    role: geography
+
+  - id: ons_ltim
+    status: active
+    title: Long-term international immigration, emigration and net migration flows (provisional)
+    publisher: Office for National Statistics
+    geography: UK
+    time_grain: year_ending_quarter
+    landing_page: https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/internationalmigration/datasets/longterminternationalimmigrationemigrationandnetmigrationflowsprovisional
+    known_url: https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/populationandmigration/internationalmigration/datasets/longterminternationalimmigrationemigrationandnetmigrationflowsprovisional/yearendingdecember2025/may2026publicationspreadsheet.xlsx
+    local_name: ons-ltim.xlsx
+    licence: Open Government Licence v3.0
+    role: context
+    notes: >
+      UK, not England and Wales. Official statistics in development. Pre- and
+      post-June 2021 estimates use different methods and should not be read as
+      one continuous series without a break marker.
+
+  - id: ons_crime_appendix
+    status: queued
+    title: Crime in England and Wales appendix tables (child sexual offence time series in A5)
+    publisher: Office for National Statistics
+    landing_page: https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/datasets/crimeinenglandandwalesappendixtables
+    role: outcome
+
+  - id: ho_prc_csp
+    status: active
+    title: Police recorded crime, community safety partnership open data (year ending March 2021 to 2026)
+    publisher: Home Office
+    geography: CSP
+    time_grain: financial_year
+    landing_page: https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables
+    content_api: https://www.gov.uk/api/content/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables
+    attachment_title_contains: Police recorded crime Community Safety Partnership open data, year ending March 2021
+    known_url: https://assets.publishing.service.gov.uk/media/6a5f8ab4f869f6a53d0c898e/prc-csp-mar2021-mar2026-tables-230726.ods
+    local_name: prc-csp-mar2021-mar2026.ods
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Same offence codes as the police-force file, at community safety partnership.
+      A CSP is usually a local authority. v1 extracts the latest year only and rolls
+      counts to local authorities. Not a who-offended series.
+
+  - id: ons_lad_csp_pfa
+    status: active
+    title: Local authority district to community safety partnership to police force area lookup (April 2025)
+    publisher: Office for National Statistics
+    geography: LAD / CSP / PFA
+    landing_page: https://geoportal.statistics.gov.uk/datasets?q=LAD+to+CSP+to+PFA
+    known_url: https://opendata.arcgis.com/api/v3/datasets/8f77bda25c124e43aca5f3b90494e405_0/downloads/data?format=csv&spatialRefId=4326
+    local_name: lad-csp-pfa-april2025.csv
+    licence: Open Government Licence v3.0
+    role: geography
+    notes: >
+      Join key for rolling Census and mid-year estimates from local authorities
+      to police force areas. Some local authorities appear more than once (one
+      row per CSP); each authority still maps to one force.
+
+  - id: ons_lad_ctyua
+    status: active
+    title: Local authority district to county and unitary authority (April 2025)
+    publisher: Office for National Statistics
+    geography: LAD / CTYUA
+    landing_page: https://geoportal.statistics.gov.uk/datasets?q=LAD+to+County+and+Unitary+Authority+April+2025
+    known_url: https://opendata.arcgis.com/api/v3/datasets/3a815d3b4fa746a98390f52b1196d37d_0/downloads/data?format=csv&spatialRefId=4326
+    local_name: lad-ctyua-april2025.csv
+    licence: Open Government Licence v3.0
+    role: geography
+    notes: >
+      Rolls Census lower-tier districts up to the education authority / county
+      that DfE school tables use. Unitaries, metropolitan districts and London
+      boroughs map to themselves.
+
+  - id: census_ts012
+    status: active
+    title: Census 2021 country of birth (detailed) by local authority
+    publisher: Office for National Statistics
+    geography: LAD
+    landing_page: https://www.ons.gov.uk/datasets/TS012
+    known_url: https://download.beta.ons.gov.uk/downloads/datasets/TS012/editions/2021/versions/2.csv
+    local_name: census-ts012-ltla.csv
+    licence: Open Government Licence v3.0
+    role: context
+    notes: >
+      Stock on Census Day 21 March 2021. Born outside the UK is not this year's
+      net migration and is not immigration status.
+
+  - id: ons_mye
+    status: active
+    title: Mid-year population estimates for England and Wales, detailed time series
+    publisher: Office for National Statistics
+    geography: LAD
+    time_grain: mid_year_30_june
+    landing_page: https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/estimatesofthepopulationforenglandandwales
+    known_url: https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/estimatesofthepopulationforenglandandwales/mid2011tomid2025detailedtimeseries/myebtablesenglandwales20112025.xlsx
+    local_name: mye-ew-2011-2025.xlsx
+    licence: Open Government Licence v3.0
+    role: denominator
+    notes: >
+      Ages 0–15 used as the child denominator for contact CSA rates. Mid-year Y
+      is aligned to year ending March Y+1 (so mid-2024 for YE March 2025).
+
+  - id: dfe_cin
+    status: active
+    title: Children in need — factors identified at assessment, including sexual abuse
+    publisher: Department for Education
+    geography: England
+    time_grain: year_ending_march
+    landing_page: https://explore-education-statistics.service.gov.uk/find-statistics/children-in-need-a-focus-on-sexual-abuse-and-exploitation/2025
+    known_url: https://content.explore-education-statistics.service.gov.uk/api/releases/e5abf08a-9a68-4fa9-992b-195d67cf4fda/files
+    local_name: dfe-cin-assessment-factors.zip
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      England only. Counts children with sexual abuse as a factor on a social-care
+      assessment, not police-recorded offences. Children can have more than one
+      factor; sexual abuse and child sexual exploitation are not added together.
+      The same zip also holds child protection plans by initial category of abuse.
+
+  - id: vkpp_csae
+    status: queued
+    title: National analysis of police-recorded child sexual abuse and exploitation crimes
+    publisher: Vulnerability Knowledge and Practice Programme / College of Policing
+    landing_page: https://www.vkpp.org.uk/vkpp-work/analytical-capability/national-analysis-of-police-recorded-child-sexual-abuse-and-exploitation-crimes-report-2/
+    role: outcome
+
+  - id: csa_centre_trends
+    status: reference
+    title: Child sexual abuse in 2023/24 — trends in official data
+    publisher: Centre of expertise on child sexual abuse
+    landing_page: https://www.csacentre.org.uk/research-resources/research-evidence/trends-in-official-data/
+    file: https://www.csacentre.org.uk/app/uploads/2025/03/Child-sexual-abuse-in-2023-24-Trends-in-official-data.pdf
+    role: methodology
+
+  - id: ons_crime_user_guide
+    status: reference
+    title: User guide to crime statistics for England and Wales
+    publisher: Office for National Statistics
+    landing_page: https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/methodologies/userguidetocrimestatisticsforenglandandwales
+    role: methodology
+
+  - id: ho_counting_rules
+    status: reference
+    title: Home Office counting rules for recorded crime
+    publisher: Home Office
+    landing_page: https://www.gov.uk/government/publications/counting-rules-for-recorded-crime
+    role: methodology
+
+  # --- Legal migration (administrative, not the same as ONS LTIM) ---
+  - id: ho_immigration_system
+    status: active
+    title: Immigration system statistics (visas, work, study, family, settlement, citizenship)
+    publisher: Home Office
+    geography: UK
+    time_grain: year_ending_march
+    landing_page: https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables
+    content_api: https://www.gov.uk/api/content/government/statistical-data-sets/immigration-system-statistics-data-tables
+    attachment_title_contains: Entry clearance visa applications and outcomes detailed datasets
+    known_url: https://assets.publishing.service.gov.uk/media/6a1d5a9f916cd732dcdaad5c/entry-clearance-visa-outcomes-datasets-mar-2026.xlsx
+    local_name: entry-clearance-visa-outcomes-mar-2026.xlsx
+    licence: Open Government Licence v3.0
+    role: context
+    notes: >
+      Legal inflows by route. Not a population stock. Not congruent with police
+      force areas. Quarters are summed April–March so the clock matches crime.
+      Visitor and transit grants are excluded from the plotted series.
+
+  - id: ho_migrant_journey
+    status: queued
+    title: Migrant journey — visa status changes through to settlement
+    publisher: Home Office
+    landing_page: https://www.gov.uk/government/collections/migrant-journey
+    role: context
+
+  - id: ho_safe_legal_routes
+    status: queued
+    title: Safe and legal (humanitarian) routes
+    publisher: Home Office
+    landing_page: https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-march-2026
+    role: context
+    notes: Ukraine, BN(O), resettlement and similar schemes. Legal, but not "work/study visas".
+
+  # --- Detected illegal entry (not the unauthorised population) ---
+  - id: ho_illegal_entry
+    status: active
+    title: Illegal entry routes (small boats and other detected arrivals)
+    publisher: Home Office
+    geography: UK
+    time_grain: year_ending_march
+    landing_page: https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-march-2026/how-many-people-come-to-the-uk-via-illegal-entry-routes
+    data_tables: https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables
+    content_api: https://www.gov.uk/api/content/government/statistical-data-sets/immigration-system-statistics-data-tables
+    attachment_title_contains: Illegal entry routes to the UK detailed dataset
+    known_url: https://assets.publishing.service.gov.uk/media/6a05e3b7ee62840dba48a2c7/illegal-entry-routes-to-the-uk-dataset-mar-2026.xlsx
+    local_name: illegal-entry-routes-dataset-mar-2026.xlsx
+    licence: Open Government Licence v3.0
+    role: context
+    notes: >
+      Detections on or shortly after arrival. Not the stock of people here without
+      permission. Home Office states it does not produce an official estimate of
+      that stock. Overstaying is mostly invisible in this series. Quarters are
+      summed April–March. The published series starts in 2018, so the first
+      complete year ending March is 2019.
+
+  - id: ho_asylum
+    status: active
+    title: Asylum seekers in receipt of Home Office support (Asy_D09)
+    publisher: Home Office
+    geography: UK
+    time_grain: 31_march_stock
+    landing_page: https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables
+    content_api: https://www.gov.uk/api/content/government/statistical-data-sets/immigration-system-statistics-data-tables
+    attachment_title_contains: Asylum seekers in receipt of support detailed datasets
+    known_url: https://assets.publishing.service.gov.uk/media/6a05dfcb5f39105e0848a2c2/asylum-seekers-receipt-support-datasets-mar-2026.xlsx
+    local_name: asylum-support-mar-2026.xlsx
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      People on Section 95, Section 98 or Section 4 support at 31 March, not a
+      pound spend. Hotels are “Contingency Accommodation - Hotel” from 2023;
+      earlier years do not use that label. Asylum claimants mix illegal-entry
+      arrivals and people who first entered on a visa. This is not the stock of
+      people here without permission, and it is not council housing.
+
+  - id: ho_asylum_la
+    status: active
+    title: Asylum seekers in receipt of Home Office support by local authority (Asy_D11)
+    publisher: Home Office
+    geography: LAD
+    time_grain: 31_march_stock
+    landing_page: https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables
+    content_api: https://www.gov.uk/api/content/government/statistical-data-sets/immigration-system-statistics-data-tables
+    attachment_title_contains: Asylum seekers in receipt of Home Office support by local authority detailed datasets
+    known_url: https://assets.publishing.service.gov.uk/media/6a05e5c7ee62840dba48a2cc/support-local-authority-datasets-mar-2026.xlsx
+    local_name: support-local-authority-datasets-mar-2026.xlsx
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      People on Section 95, 98 or 4 support at 31 March, by local authority of
+      registered address. Not a pound spend, not council housing, and not the
+      stock of people here without permission. Some older GSS codes are recoded
+      to April 2025 authorities before the Census join.
+
+  - id: ho_ara_core
+    status: active
+    title: Home Office core data tables — Resource DEL outturn by business area
+    publisher: Home Office
+    geography: UK
+    time_grain: financial_year
+    landing_page: https://www.gov.uk/government/publications/home-office-annual-report-and-accounts-2025-to-2026
+    known_url: https://assets.publishing.service.gov.uk/media/6a5651389e63154454413675/Core_Data_Tables_2026_Home_Office__draft__based_on_ARA_model_shared_29th_June__-_FINAL__FRT_.xlsx
+    local_name: ho-core-data-2026.xlsx
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Outturn only (not plans). Asylum Support, Resettlement and Accommodation
+      (ASRA) is Home Office resource spend on asylum support, resettlement and
+      accommodation — not hotels only, not council housing, not NHS, and not
+      “the cost of immigrants”. Asylum & Protection (2022-23) is a predecessor
+      line and is not stitched onto ASRA. Immigration Enforcement and Border
+      Force appear as separate lines from 2023-24 after a reorganisation.
+      Customer Services (Visas & Passports) is net of fee and Immigration Health
+      Surcharge income, including British passport fees, so it is not plotted as
+      tax spent on migrants.
+
+  - id: dwp_uc_immigration
+    status: active
+    title: Universal Credit caseload by immigration status (Great Britain)
+    publisher: Department for Work and Pensions
+    geography: GB
+    time_grain: month
+    landing_page: https://www.gov.uk/government/statistics/universal-credit-immigration-status-and-nationality-statistics
+    known_url: https://assets.publishing.service.gov.uk/media/6a009d7b4fb0713aa63ea6a9/uc-immigration-status-nationality-statistics-to-february-2026.ods
+    local_name: uc-immigration-feb-2026.ods
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      People on Universal Credit, not pounds. Great Britain, not the UK.
+      February each year is aligned to year ending March of that calendar year.
+      To claim UC you must be British, Irish, have right of abode, or have leave
+      that permits public funds. No recourse to public funds excludes many
+      recent migrants and people here without permission. Common Travel Area
+      (UK/Ireland/right of abode) dominates the caseload. This is not a count
+      of illegal immigrants on benefits, and it is not an NHS series.
+
+  - id: dwp_benefit_expenditure
+    status: active
+    title: Benefit expenditure and caseload tables — outturn and forecast (Spring Forecast 2026)
+    publisher: Department for Work and Pensions
+    geography: GB
+    time_grain: financial_year
+    landing_page: https://www.gov.uk/government/publications/benefit-expenditure-and-caseload-tables-2026
+    content_api: https://www.gov.uk/api/content/government/publications/benefit-expenditure-and-caseload-tables-2026
+    attachment_title_contains: "Outturn and forecast tables: Spring Forecast 2026"
+    known_url: https://assets.publishing.service.gov.uk/media/69dcdc56d3e08b8871b66628/outturn-and-forecast-tables-spring-forecast-2026.ods
+    local_name: dwp-benefit-expenditure-spring-2026.ods
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Pounds, not people, and not by immigration status. Outturn only; forecasts
+      are left out. Financial years ending March. Great Britain unless a row
+      says otherwise. Universal Credit spend is the DWP bill for that benefit,
+      not a split by who claimed it. State Pension is contribution-based for
+      most people and dominates the total. This is not a migrant benefits bill.
+
+  - id: dwp_nino_nationality_benefits
+    status: reference
+    title: Nationality at point of NINo registration of DWP working-age benefit recipients (discontinued)
+    publisher: Department for Work and Pensions
+    landing_page: https://www.gov.uk/government/collections/national-insurance-number-allocations-to-adult-overseas-nationals-entering-the-uk
+    role: methodology
+    notes: >
+      Last published to November 2020; ceased in 2022 because nationality at
+      NI number registration is not nationality at the point of claiming, and
+      is not immigration status. Not extracted.
+
+  - id: ho_returns_detention
+    status: queued
+    title: Immigration detention and returns
+    publisher: Home Office
+    landing_page: https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables
+    role: context
+
+  - id: migration_observatory_unauthorised
+    status: reference
+    title: Unauthorised migration in the UK (what official sources can and cannot count)
+    publisher: Migration Observatory, University of Oxford
+    landing_page: https://migrationobservatory.ox.ac.uk/resources/briefings/unauthorised-migration-in-the-uk/
+    role: methodology
+
+  # --- Sexual offences beyond police-recorded child codes ---
+  - id: csew_sexual
+    status: active
+    title: Crime Survey for England and Wales — sexual assault prevalence (age 16+)
+    publisher: Office for National Statistics
+    geography: E&W
+    time_grain: year_ending_march
+    landing_page: https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/datasets/sexualoffencesprevalenceandvictimcharacteristicsenglandandwales
+    known_url: https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/crimeandjustice/datasets/sexualoffencesprevalenceandvictimcharacteristicsenglandandwales/yearendingmarch2025/sexualoffencestablesyemarch2025.xlsx
+    local_name: csew-sexual-ye-march-2025.xlsx
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Best measure of adult victimisation. Does not cover children under 16.
+      The plotted series is ages 16–59, the longest comparable last-year
+      prevalence. Accredited official statistics. Face-to-face interviewing
+      paused in 2021; the half-year to March 2022 is not treated as a full year.
+
+  - id: ons_sexual_overview
+    status: queued
+    title: Sexual offences in England and Wales overview
+    publisher: Office for National Statistics
+    landing_page: https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/bulletins/sexualoffencesinenglandandwalesoverview/yearendingmarch2025
+    role: outcome
+
+  - id: ho_csae_flag
+    status: queued
+    title: Police-recorded crimes flagged as child sexual abuse or exploitation, by force
+    publisher: Office for National Statistics / Home Office
+    geography: PFA
+    landing_page: https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/datasets/crimeinenglandandwalesannualsupplementarytables
+    role: outcome
+    notes: Short series (from YE March 2023). Broader than identifiable offence codes.
+
+  - id: moj_cjs
+    status: queued
+    title: Criminal justice statistics quarterly — prosecutions, convictions, sentencing
+    publisher: Ministry of Justice
+    landing_page: https://www.gov.uk/government/collections/criminal-justice-statistics-quarterly
+    role: outcome
+    notes: What courts did, not what happened. Calendar year, not financial year, unless specified.
+
+  - id: cps_csa
+    status: queued
+    title: Crown Prosecution Service — child sexual abuse flagged prosecutions
+    publisher: Crown Prosecution Service
+    landing_page: https://www.cps.gov.uk/publication/cps-data-summary-quarter-4-2024-2025
+    role: outcome
+
+  - id: hydrant_group_cse
+    status: queued
+    title: Group-based child sexual exploitation / Hydrant Programme analysis
+    publisher: Hydrant Programme
+    landing_page: https://www.vkpp.org.uk/
+    role: outcome
+    notes: Group-based CSE is a small share of recorded CSA. Do not treat as the CSA total.
+
+  # --- Wider crime ---
+  - id: ons_crime_bulletin
+    status: queued
+    title: Crime in England and Wales bulletin (CSEW + police recorded crime)
+    publisher: Office for National Statistics
+    landing_page: https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/bulletins/crimeinenglandandwales/latest
+    role: outcome
+    notes: CSEW is accredited; police recorded crime is official statistics, not accredited, since 2014.
+
+  - id: ons_pfa_tables
+    status: queued
+    title: Crime in England and Wales — police force area data tables
+    publisher: Office for National Statistics
+    geography: PFA
+    landing_page: https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/datasets/policeforceareadatatables
+    role: outcome
+
+  - id: ho_crime_outcomes
+    status: queued
+    title: Crime outcomes in England and Wales
+    publisher: Home Office
+    landing_page: https://www.gov.uk/government/collections/crime-outcomes-in-england-and-wales-statistics
+    role: outcome
+
+  - id: police_uk
+    status: queued
+    title: data.police.uk street-level recorded crime
+    publisher: data.police.uk / Home Office
+    geography: street
+    landing_page: https://data.police.uk/
+    role: outcome
+    notes: Sexual offences are location-obfuscated. Not a CSA series. Force-level rates now come from the PFA open data plus the ONS lookup, not from street points.
+
+  - id: moj_oms_annual
+    status: active
+    title: Annual prison population time series (data to 30 June 2025)
+    publisher: Ministry of Justice
+    geography: E&W
+    time_grain: 31_march_stock
+    landing_page: https://www.gov.uk/government/statistics/offender-management-statistics-quarterly-january-to-march-2025
+    content_api: https://www.gov.uk/api/content/government/statistics/offender-management-statistics-quarterly-january-to-march-2025
+    attachment_title_contains: "Annual prison population: 2025"
+    known_url: https://assets.publishing.service.gov.uk/media/68892d34048fff613a4d5b2e/prison-population-2025.ods
+    local_name: prison-population-2025.ods
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Stock at 31 March, England and Wales. Nationality is not immigration status.
+      Sexual-offence counts are sentenced prisoners, not police-recorded offences.
+
+  - id: moj_oms_march
+    status: active
+    title: Prison population snapshot (31 March 2026)
+    publisher: Ministry of Justice
+    geography: E&W
+    landing_page: https://www.gov.uk/government/statistics/offender-management-statistics-quarterly-october-to-december-2025
+    content_api: https://www.gov.uk/api/content/government/statistics/offender-management-statistics-quarterly-october-to-december-2025
+    attachment_title_contains: "Prison population: 31 March 2026"
+    known_url: https://assets.publishing.service.gov.uk/media/69f0c7400bb62e692c5d6dae/prison-population-31-Mar-2026.ods
+    local_name: prison-population-31-Mar-2026.ods
+    licence: Open Government Licence v3.0
+    role: outcome
+
+  - id: recorded_crime_scotland
+    status: queued
+    title: Recorded crime in Scotland
+    publisher: Scottish Government
+    landing_page: https://www.gov.scot/collections/recorded-crime-in-scotland/
+    role: outcome
+    notes: Different counting rules. Do not add to England and Wales.
+
+  - id: psni_crime
+    status: queued
+    title: Police recorded crime, Northern Ireland
+    publisher: PSNI / NISRA
+    landing_page: https://www.psni.police.uk/about-us/our-publications-and-reports/official-statistics
+    role: outcome
+    notes: Different counting rules. Do not add to England and Wales.
+
+  # --- Work and wages ---
+  - id: hmrc_paye_nationality
+    status: active
+    title: Payrolled employments and median pay by nationality (PAYE RTI)
+    publisher: HM Revenue and Customs
+    geography: UK
+    time_grain: month
+    landing_page: https://www.gov.uk/government/statistics/uk-payrolled-employments-by-nationality-region-industry-age-and-sex-from-july-2014-to-december-2025
+    content_api: https://www.gov.uk/api/content/government/statistics/uk-payrolled-employments-by-nationality-region-industry-age-and-sex-from-july-2014-to-december-2025
+    attachment_title_contains: Tidy data -Monthly counts and median pay of payrolled employments in the UK, by nationality
+    known_url: https://assets.publishing.service.gov.uk/media/6a0f2f745e28c5cac81cf021/Monthly_counts_and_median_pay_of_payrolled_employments_in_the_UK__by_nationality.ods
+    local_name: hmrc-paye-nationality.ods
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Counts of payrolled employments, not people, and not the Labour Force
+      Survey. Nationality is that reported at National Insurance registration,
+      so later naturalisation is not reflected and non-UK counts run high.
+      March each year is aligned to year ending March. UK / EU / Non-EU are
+      HMRC’s published aggregates. This is not immigration status and not
+      illegal working.
+
+  - id: ons_awe
+    status: active
+    title: Average weekly earnings time series (whole economy regular pay)
+    publisher: Office for National Statistics
+    geography: GB
+    time_grain: month
+    landing_page: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/averageweeklyearnings
+    known_url: https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/averageweeklyearnings/current/emp.csv
+    local_name: ons-awe.csv
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Whole-economy regular pay, not pay by immigration status. The bulletin is
+      Great Britain. March each year is aligned to year ending March. Real
+      terms are adjusted for CPIH. This is not a migrant wage series.
+
+  - id: ons_a12_lfs
+    status: queued
+    title: Employment, unemployment and inactivity by nationality and country of birth (A12)
+    publisher: Office for National Statistics
+    geography: UK
+    landing_page: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/datasets/a12employmentunemploymentandeconomicinactivitybynationalityandcountryofbirth
+    role: outcome
+    notes: >
+      Labour Force Survey rates by country of birth. Official statistics in
+      development. Published as .xls. Not extracted in this chapter; PAYE
+      payroll jobs are the employment object instead.
+
+  # --- Schools ---
+  - id: dfe_pupils
+    status: active
+    title: Schools, pupils and their characteristics (January census)
+    publisher: Department for Education
+    geography: England
+    time_grain: january_census
+    landing_page: https://explore-education-statistics.service.gov.uk/find-statistics/school-pupils-and-their-characteristics/2025-26
+    known_url: https://content.explore-education-statistics.service.gov.uk/api/releases/420ab305-b770-4dfa-89a0-ac899f34ac46/files
+    local_name: dfe-pupils-2025-26.zip
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      January school census, England. Academic year 2025/26 is January 2026,
+      aligned to year ending March 2026. English as an additional language is
+      a language-at-home flag, not English proficiency and not a good proxy
+      for recent immigration. Ethnicity is not immigration status. Independent
+      schools are excluded from the language totals.
+
+  - id: dfe_ks4
+    status: active
+    title: Key stage 4 performance by first language
+    publisher: Department for Education
+    geography: England
+    time_grain: academic_year
+    landing_page: https://explore-education-statistics.service.gov.uk/find-statistics/key-stage-4-performance/2024-25
+    known_url: https://content.explore-education-statistics.service.gov.uk/api/releases/4d8e7324-89d0-486e-9f66-cb6cb7edd1da/files
+    local_name: dfe-ks4-2024-25.zip
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      GCSE results at the end of key stage 4 in state-funded schools, England.
+      Academic year 2024/25 (summer 2025 exams) is aligned to year ending March
+      2025. First language is not immigration status. Grade boundaries and
+      COVID disruption mean long runs are not one exam system.
+
+  - id: dfe_school_capacity
+    status: active
+    title: School capacity (pupils in places that exceed capacity)
+    publisher: Department for Education
+    geography: England
+    time_grain: 1_may
+    landing_page: https://explore-education-statistics.service.gov.uk/find-statistics/school-capacity/2024-25
+    known_url: https://content.explore-education-statistics.service.gov.uk/api/releases/960750dd-6ed7-4e32-a9df-3cc9132bb1a4/files
+    local_name: dfe-school-capacity-2024-25.zip
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Mainstream state-funded primary and secondary places in England, as of
+      1 May. Academic year 2024/25 is aligned to year ending March 2025.
+      Pupils in excess of reported capacity is not the same as overcrowding.
+      2019/20 is missing because the survey was cancelled. This is not a count
+      of migrant pupils.
+
+  # --- Cohesion ---
+  - id: dcms_community_life
+    status: active
+    title: Community Life Survey — belonging, cohesion and trust (England)
+    publisher: Department for Culture, Media and Sport
+    geography: England
+    time_grain: survey_year
+    landing_page: https://www.gov.uk/government/statistics/community-life-survey-202425-annual-publication
+    content_api: https://www.gov.uk/api/content/government/statistics/community-life-survey-202425-annual-publication
+    attachment_title_contains: "Community Life Survey 2024/25: Annual data tables"
+    known_url: https://assets.publishing.service.gov.uk/media/6a6b26e30c36759b5ccaa210/Community_Life_Survey_2024_25_Annual_data_tables.FINAL.ods
+    local_name: community-life-survey-2024-25.ods
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Adults aged 16+ in England. Recent years cover October to March, aligned
+      to year ending March of the end year (2024/25 → 2025). ‘People from
+      different backgrounds get along’ is not an immigration measure. Method
+      and questionnaire changes mean the long run is related, not one series.
+      Local-authority boosts exist for recent years only.
+
+  # --- Housing (council homelessness and Census overcrowding; not asylum hotels) ---
+  - id: mhclg_homelessness_england
+    status: active
+    title: Statutory homelessness England-level time series live tables
+    publisher: Ministry of Housing, Communities and Local Government
+    geography: England
+    time_grain: quarter_end
+    landing_page: https://www.gov.uk/government/statistical-data-sets/live-tables-on-homelessness
+    content_api: https://www.gov.uk/api/content/government/statistical-data-sets/live-tables-on-homelessness
+    attachment_title_contains: Statutory homelessness England level time series
+    known_url: https://assets.publishing.service.gov.uk/media/69f0899508ecdb5c6f34b063/Statutory_Homelessness_England_Time_Series_202512.ods
+    local_name: mhclg-homelessness-england-live-tables.ods
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Households, not people. Temporary accommodation is a stock at the end of
+      the quarter; year ending March uses the 31 March snapshot. H-CLIC from
+      2018 is not the same system as the older P1E tables. This is statutory
+      homelessness duty, not Home Office asylum hotels, not social lettings,
+      and not immigration status.
+
+  - id: mhclg_homelessness_la
+    status: active
+    title: Statutory homelessness detailed local authority tables, January to March
+    publisher: Ministry of Housing, Communities and Local Government
+    geography: LAD
+    time_grain: 31_march_stock
+    landing_page: https://www.gov.uk/government/statistical-data-sets/live-tables-on-homelessness
+    content_api: https://www.gov.uk/api/content/government/statistical-data-sets/live-tables-on-homelessness
+    attachment_title_contains: "Detailed local authority level tables: January to March 2026"
+    known_url: https://assets.publishing.service.gov.uk/media/6a7b00ef423b0bdba0290eb5/Statutory_Homelessness_Detailed_Local_Authority_Data_202603.ods
+    local_name: mhclg-homelessness-la-jan-mar.ods
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Latest January–March local authority file. Temporary accommodation is a
+      31 March stock by the authority that owes the duty, which can place
+      households out of area. England only. Not Census overcrowding and not
+      Home Office asylum support.
+
+  - id: census_ts052
+    status: active
+    title: Census 2021 occupancy rating for bedrooms by local authority
+    publisher: Office for National Statistics
+    geography: LAD
+    time_grain: census_day
+    landing_page: https://www.ons.gov.uk/datasets/TS052/editions/2021/versions/5
+    known_url: https://download.beta.ons.gov.uk/downloads/datasets/TS052/editions/2021/versions/5.csv
+    local_name: census-ts052-ltla.csv
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Stock on Census Day 21 March 2021. Occupancy rating of −1 or less is
+      overcrowded on the bedroom standard. Households, not people. This is
+      not immigration status. Join to Census country of birth is two stocks
+      on the same day, not a cause.
+
+  - id: ons_overcrowd_birth
+    status: active
+    title: Census 2021 overcrowding by household country-of-birth mix
+    publisher: Office for National Statistics
+    geography: E&W / LAD
+    time_grain: census_day
+    landing_page: https://www.ons.gov.uk/peoplepopulationandcommunity/housing/datasets/overcrowdingandunderoccupancybyhouseholdcharacteristicsenglandandwalescensus2021
+    known_url: https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/housing/datasets/overcrowdingandunderoccupancybyhouseholdcharacteristicsenglandandwalescensus2021/census2021/hou04dataset.xlsx
+    local_name: ons-overcrowding-household-characteristics-2021.xlsx
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Households by occupancy rating and whether residents were all born in
+      the UK, all born outside the UK, or mixed. A real Census cross, not a
+      place correlation. Not immigration status and not people here illegally.

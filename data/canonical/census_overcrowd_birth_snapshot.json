@@ -1,0 +1,28 @@
+{
+  "year": "2021",
+  "geo_name": "England",
+  "note": "Census Day 21 March 2021. Occupancy rating of \u22121 or fewer bedrooms than the bedroom standard. Households, not people. Country of birth of household members is not immigration status.",
+  "groups": [
+    {
+      "id": "uk",
+      "label": "All household members born in the UK",
+      "overcrowded": 417095,
+      "households": 18036200,
+      "share": 2.3
+    },
+    {
+      "id": "outside",
+      "label": "All household members born outside the UK",
+      "overcrowded": 152470,
+      "households": 2234630,
+      "share": 6.8
+    },
+    {
+      "id": "mixed",
+      "label": "Mix of UK-born and born-abroad members",
+      "overcrowded": 455125,
+      "households": 3165250,
+      "share": 14.4
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+series_id,period_label,ye_march,geo_code,geo_name,geo_type,value,unit,source_id
+prc_csa_contact,YE Mar 2026,2026,,Adur,csp,44,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Allerdale,csp,118,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Amber Valley,csp,151,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Arun,csp,150,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Ashfield,csp,121,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Ashford,csp,139,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Aylesbury Vale,csp,175,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Barking and Dagenham,csp,183,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Barnet,csp,177,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Barnsley,csp,333,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Barrow-in-Furness,csp,101,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Basildon,csp,194,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Bassetlaw,csp,102,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Bath and North East Somerset,csp,172,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Bedford,csp,175,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Bexley,csp,143,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Birmingham,csp,1226,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Blaby,csp,129,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Blackburn with Darwen,csp,174,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Blackpool,csp,305,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Blaenau Gwent,csp,117,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Bolsover,csp,84,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Bolton,csp,374,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Boston,csp,89,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Bournemouth,csp,145,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Bracknell Forest,csp,85,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Bradford,csp,814,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Braintree,csp,157,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Breckland,csp,159,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Brent,csp,158,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Brentwood,csp,40,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Bridgend,csp,170,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Brighton and Hove,csp,222,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,"Bristol, City of",csp,504,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Broadland,csp,113,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Bromley,csp,193,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Broxbourne,csp,51,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Burnley,csp,179,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Bury,csp,259,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Caerphilly,csp,261,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Calderdale,csp,336,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Cambridge,csp,84,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Camden,csp,110,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Cannock Chase,csp,124,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Canterbury,csp,89,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Cardiff,csp,313,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Carlisle,csp,136,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Carmarthenshire,csp,263,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Castle Point,csp,74,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Central Bedfordshire,csp,226,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Ceredigion,csp,75,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Charnwood,csp,127,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Chelmsford,csp,129,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Cheltenham,csp,73,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Cherwell,csp,169,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Cheshire East,csp,456,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Cheshire West and Chester,csp,370,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Chesterfield,csp,105,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Chichester,csp,124,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Chiltern,csp,60,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Chorley,csp,104,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,City of York,csp,166,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Colchester,csp,171,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Conwy,csp,155,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Copeland,csp,83,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Corby,csp,105,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Cornwall,csp,573,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Cotswold,csp,57,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,County Durham,csp,828,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Coventry,csp,350,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Crawley,csp,114,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Croydon,csp,345,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Cwm Taf,csp,453,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Dacorum,csp,145,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Darlington,csp,140,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Dartford and Gravesham,csp,95,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Daventry and South Northamptonshire,csp,165,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Denbighshire,csp,141,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Derby,csp,294,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Derbyshire Dales,csp,40,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Doncaster,csp,425,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Dorset,csp,298,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Dover,csp,135,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Dudley,csp,238,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Ealing,csp,212,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,East Cambridgeshire,csp,55,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,East Hampshire,csp,111,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,East Hertfordshire,csp,83,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,East Lindsey,csp,192,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,East Northamptonshire,csp,74,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,East Riding of Yorkshire,csp,256,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,East Staffordshire,csp,138,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,East and Mid Devon,csp,189,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Eastbourne,csp,118,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Eastleigh,csp,135,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Eden,csp,76,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Elmbridge,csp,84,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Enfield,csp,240,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Epping Forest,csp,65,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Epsom and Ewell,csp,53,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Erewash,csp,119,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Exeter,csp,135,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Fareham,csp,91,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Fenland,csp,115,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Flintshire,csp,166,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Folkestone and Hythe,csp,127,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Forest of Dean,csp,65,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Fylde,csp,99,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Gateshead,csp,198,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Gloucester,csp,121,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Gosport,csp,109,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Great Yarmouth,csp,128,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Greenwich,csp,212,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Guildford,csp,101,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Gwynedd,csp,188,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Hackney,csp,131,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Halton,csp,205,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Hammersmith and Fulham,csp,87,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Harborough,csp,58,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Haringey,csp,150,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Harlow,csp,103,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Harrow,csp,117,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Hartlepool,csp,208,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Hastings,csp,120,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Havant,csp,160,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Havering,csp,149,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,"Herefordshire, County of",csp,175,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Hertsmere,csp,51,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,High Peak,csp,92,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Hillingdon,csp,190,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Hinckley and Bosworth,csp,96,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Horsham,csp,97,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Hounslow,csp,147,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Huntingdonshire,csp,185,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Hyndburn,csp,113,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Ipswich,csp,211,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Isle of Anglesey,csp,81,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Isle of Wight,csp,161,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Isles of Scilly,csp,2,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Islington,csp,101,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Kensington and Chelsea,csp,72,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Kettering,csp,133,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Kings Lynn and West Norfolk,csp,146,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,"Kingston upon Hull, City of",csp,357,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Kingston upon Thames,csp,74,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Kirklees,csp,601,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Knowsley,csp,180,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Lambeth,csp,266,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Lancaster,csp,143,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Leeds,csp,1073,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Leicester,csp,320,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Lewes,csp,100,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Lewisham,csp,225,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Lichfield,csp,109,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Lincoln,csp,131,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Liverpool,csp,546,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,"London, City of",csp,4,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Luton,csp,184,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Maidstone,csp,0,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Maldon,csp,44,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Manchester,csp,747,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Manchester Airport,csp,1,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Mansfield,csp,162,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Medway,csp,1,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Melton,csp,47,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Merton,csp,116,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Mid Sussex,csp,158,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Middlesbrough,csp,250,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Milton Keynes,csp,363,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Mole Valley,csp,48,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Monmouthshire,csp,136,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Neath Port Talbot,csp,192,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,New Forest,csp,143,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Newark and Sherwood,csp,114,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Newcastle upon Tyne,csp,323,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Newcastle-under-Lyme,csp,140,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Newham,csp,212,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Newport,csp,200,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,North East Derbyshire,csp,84,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,North East Lincolnshire,csp,243,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,North Hampshire,csp,316,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,North Hertfordshire,csp,122,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,North Kesteven,csp,107,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,North Lincolnshire,csp,213,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,North Norfolk,csp,111,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,North Somerset,csp,219,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,North Tyneside,csp,250,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,North Warwickshire,csp,81,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,North West Leicestershire,csp,88,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,North Worcestershire,csp,289,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,North Yorkshire,csp,558,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Northampton,csp,301,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Northern Devon,csp,173,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Northumberland,csp,347,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Norwich,csp,192,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Nottingham,csp,346,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Nuneaton and Bedworth,csp,216,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Oadby and Wigston,csp,38,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Oldham,csp,416,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Oxford,csp,122,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Pembrokeshire,csp,156,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Pendle,csp,95,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Peterborough,csp,268,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Plymouth,csp,384,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Poole,csp,117,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Portsmouth,csp,260,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Powys,csp,115,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Preston,csp,225,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Reading,csp,139,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Redbridge,csp,172,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Redcar and Cleveland,csp,228,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Reigate and Banstead,csp,88,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Ribble Valley,csp,70,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Richmond upon Thames,csp,95,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Rochdale,csp,398,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Rochford,csp,50,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Rossendale,csp,107,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Rother,csp,89,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Rotherham,csp,291,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Rugby,csp,136,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Runnymede,csp,69,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Rutland,csp,17,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Salford,csp,340,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Sandwell,csp,318,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Sefton,csp,302,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Sevenoaks,csp,62,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Sheffield,csp,504,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Shropshire,csp,288,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Slough,csp,125,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Solihull,csp,172,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Somerset,csp,724,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,South Bucks,csp,36,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,South Cambridgeshire,csp,117,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,South Derbyshire,csp,83,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,South Devon and Dartmoor,csp,237,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,South Gloucestershire,csp,284,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,South Holland,csp,86,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,South Kesteven,csp,138,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,South Lakeland,csp,99,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,South Norfolk,csp,165,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,South Nottinghamshire,csp,273,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,South Oxfordshire,csp,113,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,South Ribble,csp,135,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,South Staffordshire,csp,107,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,South Tyneside,csp,178,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,South Warwickshire,csp,277,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,South Worcester,csp,326,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Southampton,csp,266,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Southend-on-Sea,csp,209,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Southwark,csp,215,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Spelthorne,csp,79,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,St Albans,csp,72,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,St. Helens,csp,243,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Stafford,csp,160,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Staffordshire Moorlands,csp,76,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Stevenage,csp,124,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Stockport,csp,327,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Stockton-on-Tees,csp,332,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Stoke-on-Trent,csp,420,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Stroud,csp,96,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Suffolk Coastal,csp,154,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Sunderland,csp,368,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Surrey Heath,csp,51,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Sutton,csp,128,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Swale,csp,197,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Swansea,csp,204,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Swindon,csp,249,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Tameside,csp,317,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Tamworth,csp,85,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Tandridge,csp,48,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Telford and Wrekin,csp,253,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Tendring,csp,178,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Test Valley,csp,101,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Tewkesbury,csp,77,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Thanet,csp,177,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Three Rivers,csp,69,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Thurrock,csp,165,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Tonbridge and Malling,csp,0,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Torbay,csp,189,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Torfaen,csp,143,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Tower Hamlets,csp,190,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Trafford,csp,204,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Tunbridge Wells,csp,0,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Avon & Somerset,csp,126,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Bedfordshire,csp,72,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Cambridgeshire,csp,69,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Cheshire,csp,25,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Cleveland,csp,1,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Cumbria,csp,21,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Derbyshire,csp,16,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Devon & Cornwall,csp,1,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Dorset,csp,23,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Durham,csp,21,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Dyfed-Powys,csp,60,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Essex,csp,127,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Gloucestershire,csp,104,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Greater Manchester,csp,0,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Gwent,csp,0,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Hampshire,csp,98,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Hertfordshire,csp,46,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Humberside,csp,102,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Kent,csp,971,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Lancashire,csp,70,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Leicestershire,csp,53,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Lincolnshire,csp,4,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Merseyside,csp,43,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Metropolitan Police,csp,277,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Norfolk,csp,13,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned North Wales,csp,2,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned North Yorkshire,csp,8,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Northamptonshire,csp,19,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Northumbria,csp,40,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Nottinghamshire,csp,30,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned South Wales,csp,16,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned South Yorkshire,csp,169,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Staffordshire,csp,26,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Suffolk,csp,28,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Surrey,csp,0,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Sussex,csp,126,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Thames Valley,csp,58,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Warwickshire,csp,11,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned West Mercia,csp,28,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned West Midlands,csp,52,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned West Yorkshire,csp,2,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Unassigned Wiltshire,csp,16,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Uttlesford,csp,44,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Vale of Glamorgan,csp,109,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Vale of White Horse,csp,124,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Wakefield,csp,590,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Walsall,csp,307,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Waltham Forest,csp,159,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Wandsworth,csp,125,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Warrington,csp,253,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Watford,csp,80,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Waveney,csp,161,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Waverley,csp,58,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Wealden,csp,138,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Wellingborough,csp,94,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Welwyn Hatfield,csp,105,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,West Berkshire,csp,142,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,West Lancashire,csp,101,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,West Lindsey,csp,120,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,West Oxfordshire,csp,86,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Western Suffolk,csp,405,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Westminster,csp,109,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Wigan,csp,410,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Wiltshire,csp,400,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Winchester,csp,68,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Windsor and Maidenhead,csp,85,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Wirral,csp,339,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Woking,csp,61,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Wokingham,csp,102,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Wolverhampton,csp,301,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Worthing,csp,123,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Wrexham,csp,154,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Wycombe,csp,146,recorded_offences,ho_prc_csp
+prc_csa_contact,YE Mar 2026,2026,,Wyre,csp,133,recorded_offences,ho_prc_csp

@@ -1,0 +1,9 @@
+series_id,period_label,ye_march,geo_code,geo_name,geo_type,value,unit,source_id
+ho_illegal_entry,YE Mar 2019,2019,K02000001,United Kingdom,country,14517,detected_arrivals,ho_illegal_entry
+ho_illegal_entry,YE Mar 2020,2020,K02000001,United Kingdom,country,16190,detected_arrivals,ho_illegal_entry
+ho_illegal_entry,YE Mar 2021,2021,K02000001,United Kingdom,country,16326,detected_arrivals,ho_illegal_entry
+ho_illegal_entry,YE Mar 2022,2022,K02000001,United Kingdom,country,40913,detected_arrivals,ho_illegal_entry
+ho_illegal_entry,YE Mar 2023,2023,K02000001,United Kingdom,country,53414,detected_arrivals,ho_illegal_entry
+ho_illegal_entry,YE Mar 2024,2024,K02000001,United Kingdom,country,38130,detected_arrivals,ho_illegal_entry
+ho_illegal_entry,YE Mar 2025,2025,K02000001,United Kingdom,country,43822,detected_arrivals,ho_illegal_entry
+ho_illegal_entry,YE Mar 2026,2026,K02000001,United Kingdom,country,43806,detected_arrivals,ho_illegal_entry

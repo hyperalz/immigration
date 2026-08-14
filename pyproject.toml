@@ -1,0 +1,16 @@
+[project]
+name = "societal-systems"
+version = "0.1.0"
+description = "Align official societal statistics so they can be compared without being forced."
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0"]
+
+[project.scripts]
+societal-systems = "societal_systems.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

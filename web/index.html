@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Immigration and communities — what these series can say</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <p class="kicker">The question people ask · official series · year ending March · not a cause</p>
+    <h1 id="asked">Is immigration negatively impacting the UK and our communities?</h1>
+    <p class="kicker can-take-label">What these series can take</p>
+    <p class="can-take" id="can-take">Where official series can be lined up on the same clock, does immigration — named as net migration, legal visas, or people born abroad — show up as worse crime, weaker pay, a migrant benefits takeover, overcrowded schools, collapsing belonging, or a housing squeeze in temporary accommodation and overcrowded homes? What do those series still fail to count, especially people here illegally?</p>
+    <section id="brief" class="brief" aria-label="In short"></section>
+    <nav class="domains" id="domains" aria-label="Domains of the question"></nav>
+    <p class="lead" id="answer"></p>
+    <p class="lead tight" id="scope"></p>
+    <details class="words-fold">
+      <summary>What these words mean</summary>
+      <dl class="words" id="glossary"></dl>
+    </details>
+    <nav class="layers" id="layers" aria-label="Inside this domain"></nav>
+    <div id="verdict"></div>
+
+    <div id="chapter-crime" class="chapter is-hidden">
+    <section id="crime-overall">
+      <h2>Crime overall</h2>
+      <p class="lead tight">Recorded crime except fraud. Sexual abuse is a slice of this, not a second total.</p>
+
+      <h3>The years, as a grid</h3>
+      <p class="lead tight">Each row is one official series. Each column is a year. Colour is how unusual that year was for that series — not a mix of two axes.</p>
+      <figure>
+        <figcaption>Unusual years. Brown is high for that row. Blue is low. White is no data. Scan down a year to see what moved together.</figcaption>
+        <div id="heatmap"></div>
+        <p class="legend"><span class="swatch" aria-hidden="true"></span> Low −2 · typical 0 · high +2</p>
+      </figure>
+      <p class="readout" id="readout">Hover a cell.</p>
+
+      <h3>Did they rise or fall this year?</h3>
+      <p class="lead tight">Each panel is percentage change from the year before. Same years, lined up. Compare the shape down the page — not bar height across panels, because migration swings more than prison counts.</p>
+      <div id="changes"></div>
+
+      <h3>Do the changes match?</h3>
+      <p class="lead tight">These scores use year-to-year changes, not the long climb. A bar to the right means the rises and falls tended to go together. The folded table also ranks the years so one wild year cannot dominate.</p>
+      <div id="matrix-chart"></div>
+      <details class="fold">
+        <summary>The numbers</summary>
+        <div id="matrix"></div>
+      </details>
+
+      <h3>What the long runs are doing</h3>
+      <p class="lead tight">The bars above use year-to-year changes. A matching wiggle can hide an opposite climb. Each panel is that series as 100 in the first year the group shares. Same height scale within a group. Not a cause.</p>
+      <div id="patterns-overall"></div>
+
+      <h3>Police force areas, latest year</h3>
+      <p class="lead tight">Bar length is recorded crime excluding fraud, per 10,000 residents. The slate figure is the share of usual residents born outside the UK on Census Day 2021 — a stock, not that year’s migration. City of London is in the table, not the chart.</p>
+      <p class="lead tight" id="places-crime-assoc"></p>
+      <p class="legend"><span class="swatch-bar" aria-hidden="true"></span> Crimes per 10,000 residents&nbsp;&nbsp;<span class="swatch-pct" aria-hidden="true"></span> % born outside the UK, 2021</p>
+      <div id="places-crime-chart"></div>
+      <p class="readout" id="places-crime-readout">Hover a bar.</p>
+      <details class="fold">
+        <summary>The numbers for every force</summary>
+        <div id="places-crime"></div>
+        <p class="lead tight" id="places-crime-note"></p>
+      </details>
+      <h3>Local authorities, latest year</h3>
+      <p class="lead tight">Community safety partnership counts rolled to local authorities. The bars above are police forces; these points are closer to councils. Horizontal is Census 2021 share born outside the UK. Vertical is recorded crime excluding fraud, per 10,000 residents.</p>
+      <p class="lead tight" id="places-ladcrime-assoc"></p>
+      <div id="places-ladcrime-chart" class="scatter"></div>
+      <p class="readout" id="places-ladcrime-readout">Hover a point.</p>
+      <details class="fold">
+        <summary>The numbers for every local authority</summary>
+        <div id="places-ladcrime"></div>
+        <p class="lead tight" id="places-ladcrime-note"></p>
+      </details>
+    </section>
+
+    <section id="sexual-abuse">
+      <h2>Sexual abuse</h2>
+      <p class="lead tight">The sexual-offence slice of recorded crime, any age. Rape of a person aged 16+ is a named subset, not the whole group. The Crime Survey is adults 16–59, whether or not they told the police. Neither line is convictions.</p>
+      <div id="patterns-sexual"></div>
+    </section>
+
+    <section id="child-sexual-abuse">
+      <h2>Child sexual abuse</h2>
+      <p class="lead tight">The child-named subset of sexual offences. Social care is a different door into the same harm, not a second police total.</p>
+      <div id="patterns-csa"></div>
+      <h3>Police force areas, latest year</h3>
+      <p class="lead tight">Bar length is recorded in-person child sexual offences per 10,000 children aged 0–15. City of London is in the table, not the chart: 661 resident children make the rate jump.</p>
+      <p class="lead tight" id="places-csa-assoc"></p>
+      <p class="legend"><span class="swatch-bar" aria-hidden="true"></span> CSA per 10,000 children&nbsp;&nbsp;<span class="swatch-pct" aria-hidden="true"></span> % born outside the UK, 2021</p>
+      <div id="places-csa-chart"></div>
+      <p class="readout" id="places-csa-readout">Hover a bar.</p>
+      <details class="fold">
+        <summary>The numbers for every force</summary>
+        <div id="places-csa"></div>
+        <p class="lead tight" id="places-csa-note"></p>
+      </details>
+    </section>
+
+    <details class="alone">
+      <summary>Raw counts, one series at a time</summary>
+      <figure>
+        <figcaption id="cap-crime"></figcaption>
+        <div class="chart" id="chart-crime"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-violence"></figcaption>
+        <div class="chart" id="chart-violence"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-theft"></figcaption>
+        <div class="chart" id="chart-theft"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-sexual"></figcaption>
+        <div class="chart" id="chart-sexual"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-rape"></figcaption>
+        <div class="chart" id="chart-rape"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-csew-rape"></figcaption>
+        <div class="chart" id="chart-csew-rape"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-csa"></figcaption>
+        <div class="chart" id="chart-csa"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-cin"></figcaption>
+        <div class="chart" id="chart-cin"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-cse"></figcaption>
+        <div class="chart" id="chart-cse"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-cpp"></figcaption>
+        <div class="chart" id="chart-cpp"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-csew"></figcaption>
+        <div class="chart" id="chart-csew"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-mig"></figcaption>
+        <div class="chart" id="chart-mig"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-visas"></figcaption>
+        <div class="chart" id="chart-visas"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-detections"></figcaption>
+        <div class="chart" id="chart-detections"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-prison"></figcaption>
+        <div class="chart" id="chart-prison"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-sexoff"></figcaption>
+        <div class="chart" id="chart-sexoff"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-fno"></figcaption>
+        <div class="chart" id="chart-fno"></div>
+      </figure>
+    </details>
+    </div>
+
+    <div id="chapter-money" class="chapter is-hidden">
+    <section id="public-money-spend">
+      <h2>Home Office spend</h2>
+      <p class="lead tight">Resource DEL outturn, £ million. ASRA is asylum support, resettlement and accommodation — not hotels only, and not all UK tax. Plans are left out.</p>
+
+      <h3>The years, as a grid</h3>
+      <p class="lead tight">Each row is one official series. Each column is a year. Colour is how unusual that year was for that series.</p>
+      <figure>
+        <figcaption>Unusual years. Brown is high for that row. Blue is low. White is no data.</figcaption>
+        <div id="heatmap-money"></div>
+        <p class="legend"><span class="swatch" aria-hidden="true"></span> Low −2 · typical 0 · high +2</p>
+      </figure>
+      <p class="readout" id="readout-money">Hover a cell.</p>
+
+      <h3>Did they rise or fall this year?</h3>
+      <p class="lead tight">Percentage change from the year before. Spend lines start when the Home Office published them as separate outturns.</p>
+      <div id="changes-money"></div>
+
+      <h3>Do the changes match?</h3>
+      <p class="lead tight">Year-to-year changes, not the long climb. A bar to the right means the rises and falls tended to go together. Short series will show as a dash.</p>
+      <div id="matrix-chart-money"></div>
+      <details class="fold">
+        <summary>The numbers</summary>
+        <div id="matrix-money"></div>
+      </details>
+
+      <h3>What the long runs are doing</h3>
+      <p class="lead tight">Indexed to 100 in the first year the group shares. ASRA starts in 2024. Still not a cause, and still not all public spending.</p>
+      <div id="patterns-spend"></div>
+    </section>
+
+    <section id="asylum-housing">
+      <h2>Asylum housing</h2>
+      <p class="lead tight">People the Home Office is supporting at 31 March. Hotels are a later label, from 2023. This is not council housing and not the stock of people here without permission.</p>
+      <div id="patterns-housing"></div>
+      <h3>Local authorities, latest year</h3>
+      <p class="lead tight">Each point is a local authority of registered address. Horizontal is Census 2021 share born outside the UK. Vertical is people on Home Office asylum support per 10,000 residents. Dispersal is not council housing.</p>
+      <p class="lead tight" id="places-asylum-assoc"></p>
+      <div id="places-asylum-chart" class="scatter"></div>
+      <p class="readout" id="places-asylum-readout">Hover a point.</p>
+      <details class="fold">
+        <summary>The numbers for every local authority</summary>
+        <div id="places-asylum"></div>
+        <p class="lead tight" id="places-asylum-note"></p>
+      </details>
+    </section>
+
+    <section id="public-money-benefits">
+      <h2>Benefits</h2>
+      <p class="lead tight">State benefits are their own domain: Universal Credit by immigration status, and the DWP bill in pounds. This chapter does not add them to Home Office asylum spend.</p>
+    </section>
+
+    <section id="nhs-spend">
+      <h2>NHS</h2>
+      <p class="lead tight">These files have no official NHS spend by immigration status. The Immigration Health Surcharge is a visa fee — income, not an NHS cost line. Asylum support is Home Office resource, not the health service.</p>
+    </section>
+
+    <details class="alone">
+      <summary>Raw counts, one series at a time</summary>
+      <figure>
+        <figcaption id="cap-asra"></figcaption>
+        <div class="chart" id="chart-asra"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-enforcement"></figcaption>
+        <div class="chart" id="chart-enforcement"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-borderforce"></figcaption>
+        <div class="chart" id="chart-borderforce"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-hodel"></figcaption>
+        <div class="chart" id="chart-hodel"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-asylum"></figcaption>
+        <div class="chart" id="chart-asylum"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-hotels"></figcaption>
+        <div class="chart" id="chart-hotels"></div>
+      </figure>
+    </details>
+    </div>
+
+    <div id="chapter-work" class="chapter is-hidden">
+    <section id="work-jobs">
+      <h2>Jobs</h2>
+      <p class="lead tight">Payrolled employments in March, by nationality at National Insurance registration. Jobs, not people. Not immigration status, and not the Labour Force Survey.</p>
+
+      <h3>The years, as a grid</h3>
+      <p class="lead tight">Each row is one official series. Each column is a year. Colour is how unusual that year was for that series.</p>
+      <figure>
+        <figcaption>Unusual years. Brown is high for that row. Blue is low. White is no data. PAYE starts in 2015.</figcaption>
+        <div id="heatmap-work"></div>
+        <p class="legend"><span class="swatch" aria-hidden="true"></span> Low −2 · typical 0 · high +2</p>
+      </figure>
+      <p class="readout" id="readout-work">Hover a cell.</p>
+
+      <h3>Did they rise or fall this year?</h3>
+      <p class="lead tight">Percentage change from the year before. 2021 is COVID on payroll, not a law of the labour market.</p>
+      <div id="changes-work"></div>
+
+      <h3>Do the changes match?</h3>
+      <p class="lead tight">Year-to-year changes, not the long climb. A bar to the right means the rises and falls tended to go together.</p>
+      <div id="matrix-chart-work"></div>
+      <details class="fold">
+        <summary>The numbers</summary>
+        <div id="matrix-work"></div>
+      </details>
+
+      <h3>What the long runs are doing</h3>
+      <p class="lead tight">Indexed to 100 in 2015, the first March in the PAYE file. UK-national jobs and non-UK-national jobs are different objects on the same payroll.</p>
+      <div id="patterns-jobs"></div>
+    </section>
+
+    <section id="work-wages">
+      <h2>Wages</h2>
+      <p class="lead tight">Whole-economy real regular weekly pay is Great Britain, not a migrant wage. HMRC medians are monthly payroll pay by nationality at NI registration.</p>
+      <div id="patterns-wages"></div>
+    </section>
+
+    <section id="work-visas">
+      <h2>Work visas</h2>
+      <p class="lead tight">Entry-clearance grants to work. A flow of permissions, not a count of people in jobs.</p>
+      <div id="patterns-visas"></div>
+    </section>
+
+    <section id="work-illegal">
+      <h2>Illegal working</h2>
+      <p class="lead tight">PAYE is legal payroll. Detected illegal entry is arrivals found on or shortly after entry, not people in work. There is no official stock of people working without permission in these files, and no official wage series for that group.</p>
+    </section>
+
+    <details class="alone">
+      <summary>Raw counts, one series at a time</summary>
+      <figure>
+        <figcaption id="cap-paye-uk"></figcaption>
+        <div class="chart" id="chart-paye-uk"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-paye-eu"></figcaption>
+        <div class="chart" id="chart-paye-eu"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-paye-noneu"></figcaption>
+        <div class="chart" id="chart-paye-noneu"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-paye-share"></figcaption>
+        <div class="chart" id="chart-paye-share"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-awe-real"></figcaption>
+        <div class="chart" id="chart-awe-real"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-median-uk"></figcaption>
+        <div class="chart" id="chart-median-uk"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-median-noneu"></figcaption>
+        <div class="chart" id="chart-median-noneu"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-work-visas"></figcaption>
+        <div class="chart" id="chart-work-visas"></div>
+      </figure>
+    </details>
+    </div>
+
+    <div id="chapter-benefits" class="chapter is-hidden">
+    <section id="benefits-caseload">
+      <h2>Universal Credit</h2>
+      <p class="lead tight">People on Universal Credit in Great Britain, by immigration status, each February. Not pounds. No recourse to public funds keeps many people without permission off this caseload.</p>
+
+      <h3>The years, as a grid</h3>
+      <p class="lead tight">Each row is one official series. Each column is a year. Colour is how unusual that year was for that series. Caseload starts in 2023. The DWP bill is a different object, in pounds.</p>
+      <figure>
+        <figcaption>Unusual years. Brown is high for that row. Blue is low. White is no data.</figcaption>
+        <div id="heatmap-benefits"></div>
+        <p class="legend"><span class="swatch" aria-hidden="true"></span> Low −2 · typical 0 · high +2</p>
+      </figure>
+      <p class="readout" id="readout-benefits">Hover a cell.</p>
+
+      <h3>Did they rise or fall this year?</h3>
+      <p class="lead tight">Percentage change from the year before. A short caseload series will show few bars.</p>
+      <div id="changes-benefits"></div>
+
+      <h3>Do the changes match?</h3>
+      <p class="lead tight">Year-to-year changes, not the long climb. A dash means too few overlapping years to score.</p>
+      <div id="matrix-chart-benefits"></div>
+      <details class="fold">
+        <summary>The numbers</summary>
+        <div id="matrix-benefits"></div>
+      </details>
+
+      <h3>What the long runs are doing</h3>
+      <p class="lead tight">Indexed to 100 in the first year the group shares. CTA and other recorded statuses are people, not pounds.</p>
+      <div id="patterns-caseload"></div>
+    </section>
+
+    <section id="benefits-work">
+      <h2>In work</h2>
+      <p class="lead tight">January snapshot, Great Britain. In work is PAYE, self-employment, or both. Universal Credit is designed to be claimed in work. This is not people here illegally.</p>
+      <p class="lead tight" id="uc-work-note"></p>
+      <div id="uc-work"></div>
+    </section>
+
+    <section id="benefits-spend">
+      <h2>The bill</h2>
+      <p class="lead tight">DWP outturn, £ million, Great Britain. Not split by immigration status. Forecasts are left out. State Pension is the largest line.</p>
+      <div id="patterns-bill"></div>
+    </section>
+
+    <section id="benefits-nrpf">
+      <h2>Who is excluded</h2>
+      <p class="lead tight">No recourse to public funds is a legal exclusion, not a count of zero cost. Asylum support is Home Office, not DWP. There is no official benefits spend for people here without permission, because there is no official stock of that group. DWP stopped publishing working-age claimants by nationality at NI number registration: that was not nationality at the point of claiming.</p>
+    </section>
+
+    <details class="alone">
+      <summary>Raw counts, one series at a time</summary>
+      <figure>
+        <figcaption id="cap-uc-cta"></figcaption>
+        <div class="chart" id="chart-uc-cta"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-uc-other"></figcaption>
+        <div class="chart" id="chart-uc-other"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-uc-euss"></figcaption>
+        <div class="chart" id="chart-uc-euss"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-uc-refugee"></figcaption>
+        <div class="chart" id="chart-uc-refugee"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-uc-share"></figcaption>
+        <div class="chart" id="chart-uc-share"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-dwp-total"></figcaption>
+        <div class="chart" id="chart-dwp-total"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-dwp-pension"></figcaption>
+        <div class="chart" id="chart-dwp-pension"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-dwp-uc"></figcaption>
+        <div class="chart" id="chart-dwp-uc"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-dwp-pip"></figcaption>
+        <div class="chart" id="chart-dwp-pip"></div>
+      </figure>
+    </details>
+    </div>
+
+    <div id="chapter-schools" class="chapter">
+    <section id="schools-language">
+      <h2>Language</h2>
+      <p class="lead tight">Share of pupils in England whose first language is other than English, January census. A language-at-home flag, not immigration status. Independent schools are excluded. Comparable from 2018.</p>
+
+      <h3>The years, as a grid</h3>
+      <p class="lead tight">Each row is one official series. Each column is a year. Colour is how unusual that year was for that series. Language starts in 2018. Capacity is a different object, in places, not language.</p>
+      <figure>
+        <figcaption>Unusual years. Brown is high for that row. Blue is low. White is no data.</figcaption>
+        <div id="heatmap-schools"></div>
+        <p class="legend"><span class="swatch" aria-hidden="true"></span> Low −2 · typical 0 · high +2</p>
+      </figure>
+      <p class="readout" id="readout-schools">Hover a cell.</p>
+
+      <h3>Did they rise or fall this year?</h3>
+      <p class="lead tight">Percentage change from the year before. Capacity has a hole in 2020.</p>
+      <div id="changes-schools"></div>
+
+      <h3>Do the changes match?</h3>
+      <p class="lead tight">Year-to-year changes, not the long climb. A dash means too few overlapping years to score.</p>
+      <div id="matrix-chart-schools"></div>
+      <details class="fold">
+        <summary>The numbers</summary>
+        <div id="matrix-schools"></div>
+      </details>
+
+      <h3>What the long runs are doing</h3>
+      <p class="lead tight">Indexed to 100 in the first year the group shares. English as an additional language is still a language flag.</p>
+      <div id="patterns-language"></div>
+      <h3>Local education authorities, latest year</h3>
+      <p class="lead tight">Each point is an education authority in England. Horizontal is Census 2021 share born outside the UK, rolled up to the same authority. Vertical is the EAL share of pupils — a language-at-home flag, not immigrant children.</p>
+      <p class="lead tight" id="places-eal-assoc"></p>
+      <div id="places-eal-chart" class="scatter"></div>
+      <p class="readout" id="places-eal-readout">Hover a point.</p>
+      <details class="fold">
+        <summary>The numbers for every education authority</summary>
+        <div id="places-eal"></div>
+        <p class="lead tight" id="places-eal-note"></p>
+      </details>
+    </section>
+
+    <section id="schools-places">
+      <h2>Places</h2>
+      <p class="lead tight">Pupils in places that exceed reported capacity, 1 May, England. The Department for Education says this is not overcrowding. Unfilled places are a larger leftover. 2020 is missing because the survey was cancelled.</p>
+      <div id="patterns-capacity"></div>
+      <h3>Local education authorities, latest year</h3>
+      <p class="lead tight">Each point is an education authority. Horizontal is Census 2021 share born outside the UK. Vertical is the share of pupils in places above reported capacity — still not overcrowding, and still not a migrant-pupil count.</p>
+      <p class="lead tight" id="places-capacity-assoc"></p>
+      <div id="places-capacity-chart" class="scatter"></div>
+      <p class="readout" id="places-capacity-readout">Hover a point.</p>
+      <details class="fold">
+        <summary>The numbers for every education authority</summary>
+        <div id="places-capacity"></div>
+        <p class="lead tight" id="places-capacity-note"></p>
+      </details>
+    </section>
+
+    <section id="schools-exams">
+      <h2>Exams</h2>
+      <p class="lead tight">Average Attainment 8 at the end of key stage 4 in state-funded schools. First language is not immigration status. 2020–2022 exams were disrupted.</p>
+      <div id="patterns-exams"></div>
+    </section>
+
+    <section id="schools-gap">
+      <h2>What is missing</h2>
+      <p class="lead tight">These files do not give nationality, immigration status, or an illegal-pupil total. They do not give a separate official count of children seeking asylum on the school roll. Ethnicity is not immigration. Local leftover in places is on the chart above; it is still not a migrant-pupil count.</p>
+    </section>
+
+    <details class="alone">
+      <summary>Raw counts, one series at a time</summary>
+      <figure>
+        <figcaption id="cap-eal-share"></figcaption>
+        <div class="chart" id="chart-eal-share"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-eal-n"></figcaption>
+        <div class="chart" id="chart-eal-n"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-pupils"></figcaption>
+        <div class="chart" id="chart-pupils"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-excess"></figcaption>
+        <div class="chart" id="chart-excess"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-excess-pct"></figcaption>
+        <div class="chart" id="chart-excess-pct"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-unfilled"></figcaption>
+        <div class="chart" id="chart-unfilled"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-att8-eal"></figcaption>
+        <div class="chart" id="chart-att8-eal"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-att8-eng"></figcaption>
+        <div class="chart" id="chart-att8-eng"></div>
+      </figure>
+    </details>
+    </div>
+
+    <div id="chapter-cohesion" class="chapter is-hidden">
+    <section id="cohesion-belonging">
+      <h2>Belonging</h2>
+      <p class="lead tight">Share of adults in England who feel they belong very or fairly strongly to their immediate neighbourhood. Not an immigration question. 2022/23 is missing.</p>
+
+      <h3>The years, as a grid</h3>
+      <p class="lead tight">Each row is one official series. Each column is a year. Colour is how unusual that year was for that series. Community Life starts in 2019 on this timeseries.</p>
+      <figure>
+        <figcaption>Unusual years. Brown is high for that row. Blue is low. White is no data.</figcaption>
+        <div id="heatmap-cohesion"></div>
+        <p class="legend"><span class="swatch" aria-hidden="true"></span> Low −2 · typical 0 · high +2</p>
+      </figure>
+      <p class="readout" id="readout-cohesion">Hover a cell.</p>
+
+      <h3>Did they rise or fall this year?</h3>
+      <p class="lead tight">Percentage change from the year before. A hole in 2023 is a missing survey year, not a collapse.</p>
+      <div id="changes-cohesion"></div>
+
+      <h3>Do the changes match?</h3>
+      <p class="lead tight">Year-to-year changes, not the long climb. A dash means too few overlapping years to score.</p>
+      <div id="matrix-chart-cohesion"></div>
+      <details class="fold">
+        <summary>The numbers</summary>
+        <div id="matrix-cohesion"></div>
+      </details>
+
+      <h3>What the long runs are doing</h3>
+      <p class="lead tight">Indexed to 100 in 2019, the first year on this timeseries.</p>
+      <div id="patterns-belonging"></div>
+    </section>
+
+    <section id="cohesion-backgrounds">
+      <h2>Different backgrounds</h2>
+      <p class="lead tight">Share who agree that people from different backgrounds get on well in their local area. That is not immigration status. People who say everyone locally is from the same background are left out of this percentage.</p>
+      <div id="patterns-backgrounds"></div>
+    </section>
+
+    <section id="cohesion-trust">
+      <h2>Trust</h2>
+      <p class="lead tight">Share who say many people in the neighbourhood can be trusted. Not trust in migrants. The same missing 2023 year as the other Community Life headlines.</p>
+      <div id="patterns-trust"></div>
+    </section>
+
+    <section id="cohesion-gap">
+      <h2>What is missing</h2>
+      <p class="lead tight">These questions are not about immigration status, visas, or people here without permission. England only, adults 16+. Method changes and a missing 2022/23 year mean this is not one clean run. Feeling unsafe walking after dark is the Crime Survey, not this chapter.</p>
+    </section>
+
+    <details class="alone">
+      <summary>Raw counts, one series at a time</summary>
+      <figure>
+        <figcaption id="cap-belonging"></figcaption>
+        <div class="chart" id="chart-belonging"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-get-along"></figcaption>
+        <div class="chart" id="chart-get-along"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-trust"></figcaption>
+        <div class="chart" id="chart-trust"></div>
+      </figure>
+    </details>
+    </div>
+
+    <div id="chapter-housing" class="chapter is-hidden">
+    <section id="housing-ta">
+      <h2>Temporary accommodation</h2>
+      <p class="lead tight">Households English councils were housing on 31 March under a statutory homelessness duty. Not people, not Home Office asylum hotels, and not immigration status. H-CLIC replaced P1E after March 2018. The duty-owing authority can place households out of area.</p>
+
+      <h3>The years, as a grid</h3>
+      <p class="lead tight">Each row is one official series. Each column is a year. Colour is how unusual that year was for that series. Temporary accommodation is a March stock. Homelessness duties are a financial-year flow from 2019.</p>
+      <figure>
+        <figcaption>Unusual years. Brown is high for that row. Blue is low. White is no data.</figcaption>
+        <div id="heatmap-housing"></div>
+        <p class="legend"><span class="swatch" aria-hidden="true"></span> Low −2 · typical 0 · high +2</p>
+      </figure>
+      <p class="readout" id="readout-housing">Hover a cell.</p>
+
+      <h3>Did they rise or fall this year?</h3>
+      <p class="lead tight">Percentage change from the year before. 2019 is the first March after the collection change.</p>
+      <div id="changes-housing"></div>
+
+      <h3>Do the changes match?</h3>
+      <p class="lead tight">Year-to-year changes, not the long climb. A dash means too few overlapping years to score.</p>
+      <div id="matrix-chart-housing"></div>
+      <details class="fold">
+        <summary>The numbers</summary>
+        <div id="matrix-housing"></div>
+      </details>
+
+      <h3>What the long runs are doing</h3>
+      <p class="lead tight">Indexed to 100 in 2019, the first March after H-CLIC. This is still not asylum hotels.</p>
+      <div id="patterns-ta"></div>
+      <div id="patterns-duty"></div>
+      <h3>Local authorities, latest March</h3>
+      <p class="lead tight">Each point is the local authority that owes the homelessness duty. Horizontal is Census 2021 share born outside the UK. Vertical is households in temporary accommodation per 10,000 residents. Out-of-area placements sit with the sending authority.</p>
+      <p class="lead tight" id="places-ta-assoc"></p>
+      <div id="places-ta-chart" class="scatter"></div>
+      <p class="readout" id="places-ta-readout">Hover a point.</p>
+      <details class="fold">
+        <summary>The numbers for every local authority</summary>
+        <div id="places-ta"></div>
+        <p class="lead tight" id="places-ta-note"></p>
+      </details>
+    </section>
+
+    <section id="housing-overcrowd">
+      <h2>Overcrowding</h2>
+      <p class="lead tight">Share of households with fewer bedrooms than the bedroom standard on Census Day 2021. Households, not people. Horizontal on the scatter is usual residents born outside the UK — a different unit, the same day.</p>
+      <p class="lead tight" id="places-overcrowd-assoc"></p>
+      <div id="places-overcrowd-chart" class="scatter"></div>
+      <p class="readout" id="places-overcrowd-readout">Hover a point.</p>
+      <details class="fold">
+        <summary>The numbers for every local authority</summary>
+        <div id="places-overcrowd"></div>
+        <p class="lead tight" id="places-overcrowd-note"></p>
+      </details>
+    </section>
+
+    <section id="housing-birth">
+      <h2>Who lives crowded</h2>
+      <p class="lead tight">The Census cross: occupancy rating by whether household members were all born in the UK, all born outside the UK, or mixed. Mixed includes UK-born children. Country of birth is not immigration status.</p>
+      <div id="overcrowd-birth"></div>
+      <p class="lead tight" id="overcrowd-birth-note"></p>
+    </section>
+
+    <section id="housing-gap">
+      <h2>What is missing</h2>
+      <p class="lead tight">These files do not split temporary accommodation or overcrowding by immigration status. They do not count people here illegally in housing. Social lettings by nationality, private rents, and waiting lists are not in this chapter. Asylum hotels are Home Office support, in Public money.</p>
+    </section>
+
+    <details class="alone">
+      <summary>Raw counts, one series at a time</summary>
+      <figure>
+        <figcaption id="cap-ta"></figcaption>
+        <div class="chart" id="chart-ta"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-duty"></figcaption>
+        <div class="chart" id="chart-duty"></div>
+      </figure>
+    </details>
+    </div>
+
+    <aside class="rules">
+      <h2>How far this answer goes</h2>
+      <ol>
+        <li>This page answers the question one domain at a time. Crime, public money, work, benefits, schools, cohesion, and housing are open.</li>
+        <li>A dark column means several series were unusual in the same year. That can still be a recording-rule change, COVID, a method break, or a Home Office line-item rename — 2014, 2018, 2020, 2021, 2023, 2024.</li>
+        <li>Matching year-to-year changes can hide opposite long runs. Indexed panels are 100 in the first shared year — still not a cause.</li>
+        <li>Matching changes is not a cause. English as an additional language is a language flag, not immigration. Excess capacity is not overcrowding. Temporary accommodation is a council homelessness stock, not asylum hotels. Community Life ‘different backgrounds’ is not an immigration question.</li>
+      </ol>
+    </aside>
+
+    <footer>
+      <p>Sources: Home Office, ONS, Ministry of Justice, Department for Education, Department for Work and Pensions, HM Revenue and Customs, Department for Culture, Media and Sport, Ministry of Housing, Communities and Local Government. Visual method follows ONS small multiples and the ONS Data Science Campus z-score heatmap. See <code>methodology/connections.md</code>.</p>
+    </footer>
+  </main>
+  <script src="chart.js"></script>
+</body>
+</html>

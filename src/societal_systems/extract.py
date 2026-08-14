@@ -1,0 +1,1585 @@
+from __future__ import annotations
+
+import csv
+import io
+import re
+import zipfile
+from collections import defaultdict
+from pathlib import Path
+
+from .catalog import CANONICAL, EXCLUDED_FORCES, RAW, WEB_DATA, offence_code_sets
+from .tables import dump_json, iter_ods_sheet_rows, iter_xlsx_records, read_xlsx_sheet
+
+PRC_GROUP_IDS = {
+    "Violence against the person": "prc_violence",
+    "Theft offences": "prc_theft",
+    "Sexual offences": "prc_sexual_all",
+    "Criminal damage and arson": "prc_damage",
+    "Public order offences": "prc_public_order",
+    "Drug offences": "prc_drugs",
+    "Robbery": "prc_robbery",
+    "Possession of weapons offences": "prc_weapons",
+    "Miscellaneous crimes against society": "prc_misc",
+    "Fraud offences": "prc_fraud",
+}
+FRAUD_GROUP = "Fraud offences"
+YEAR_SHEET = re.compile(r"^\d{4}_\d{2}$")
+FY = re.compile(r"^(\d{4})/(\d{2})$")
+YE = re.compile(r"YE\s+(Jan|Mar|Jun|Sep|Dec)\s+(\d{2})")
+QTR = re.compile(r"^(\d{4})\s*Q([1-4])$")
+MAR_PERIOD = re.compile(r"Mar\s+(\d{4})")
+
+
+def financial_year_to_ye_march(label: str) -> int | None:
+    match = FY.match(label.strip())
+    if not match:
+        return None
+    start = int(match.group(1))
+    end = int(match.group(2))
+    end += 2000 if end < 100 else 0
+    if end != start + 1:
+        return None
+    return end
+
+
+def parse_ye_period(label: str) -> tuple[str, int] | None:
+    match = YE.search(label.replace("\n", " "))
+    if not match:
+        return None
+    month, year = match.group(1), int(match.group(2))
+    year += 2000 if year < 100 else 0
+    return month, year
+
+
+def quarter_to_ye_march(label: str) -> int | None:
+    match = QTR.match(label.strip())
+    if not match:
+        return None
+    year, quarter = int(match.group(1)), int(match.group(2))
+    return year if quarter == 1 else year + 1
+
+
+def _numeric(raw: str) -> float | None:
+    text = (raw or "").strip()
+    if not text or text.startswith("["):
+        return None
+    try:
+        return float(text)
+    except ValueError:
+        return None
+
+
+def _keep_force(name: str) -> bool:
+    key = name.strip().lower()
+    if not key or key in EXCLUDED_FORCES:
+        return False
+    if "total" in key:
+        return False
+    return True
+
+
+def extract_prc_csa(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "prc-pfa-mar2013-onwards.ods"
+    codes = offence_code_sets()
+    contact = codes["identifiable_contact"]
+    images = codes["image_related"]
+    rape_adult = codes["adult_rape"]
+    wanted = contact | images
+    group_totals: dict[tuple[str, str], float] = defaultdict(float)
+    crime_totals: dict[str, float] = defaultdict(float)
+    csa_totals: dict[tuple[str, str], float] = defaultdict(float)
+    rape_totals: dict[str, float] = defaultdict(float)
+    force_crime: dict[tuple[str, str], float] = defaultdict(float)
+    force_csa: dict[tuple[str, str], float] = defaultdict(float)
+    forces_seen: set[str] = set()
+    header = None
+    for sheet, row_i, cells in iter_ods_sheet_rows(path):
+        if not YEAR_SHEET.match(sheet or ""):
+            continue
+        if row_i == 0:
+            header = {name: idx for idx, name in enumerate(cells) if name}
+            continue
+        if not header:
+            continue
+        try:
+            force = re.sub(r"\(\)$", "", cells[header["Force Name"]]).strip()
+            code = cells[header["Offence Code"]]
+            raw_n = cells[header["Number of Offences"]]
+            fy = cells[header["Financial Year"]]
+            offence_group = cells[header["Offence Group"]]
+        except (KeyError, IndexError):
+            continue
+        if not _keep_force(force):
+            continue
+        try:
+            n = float(raw_n)
+        except (TypeError, ValueError):
+            continue
+        forces_seen.add(force)
+        group_totals[(fy, offence_group)] += n
+        if offence_group != FRAUD_GROUP:
+            crime_totals[fy] += n
+            force_crime[(fy, force)] += n
+        if code in wanted:
+            group = "images" if code in images else "contact"
+            csa_totals[(fy, group)] += n
+            csa_totals[(fy, "identifiable")] += n
+            if group == "contact":
+                force_csa[(fy, force)] += n
+        if code in rape_adult:
+            rape_totals[fy] += n
+
+    CANONICAL.mkdir(parents=True, exist_ok=True)
+    (CANONICAL / "prc_forces_used.txt").write_text(
+        "\n".join(sorted(forces_seen)) + "\n", encoding="utf-8"
+    )
+
+    def row(series_id: str, fy: str, value: float, geo_name="England and Wales", geo_code="E92000001+W92000004", geo_type="country_pair") -> dict | None:
+        ye = financial_year_to_ye_march(fy)
+        if ye is None:
+            return None
+        return {
+            "series_id": series_id,
+            "period_label": fy,
+            "ye_march": str(ye),
+            "geo_code": geo_code,
+            "geo_name": geo_name,
+            "geo_type": geo_type,
+            "value": str(int(round(value))),
+            "unit": "recorded_offences",
+            "source_id": "ho_prc_pfa",
+        }
+
+    crime_rows = []
+    for fy, value in sorted(crime_totals.items()):
+        rec = row("prc_crime_excl_fraud", fy, value)
+        if rec:
+            crime_rows.append(rec)
+    for (fy, group_name), value in sorted(group_totals.items()):
+        series_id = PRC_GROUP_IDS.get(group_name)
+        if not series_id:
+            continue
+        rec = row(series_id, fy, value)
+        if rec:
+            crime_rows.append(rec)
+    for fy, value in sorted(rape_totals.items()):
+        rec = row("prc_rape_adult", fy, value)
+        if rec:
+            crime_rows.append(rec)
+    _write_csv(CANONICAL / "prc_crime_ew.csv", crime_rows)
+
+    csa_rows = []
+    for (fy, group), value in sorted(csa_totals.items()):
+        rec = row(f"prc_csa_{group}", fy, value)
+        if rec:
+            csa_rows.append(rec)
+    _write_csv(CANONICAL / "prc_csa_ew.csv", csa_rows)
+
+    pfa_crime = []
+    for (fy, force), value in sorted(force_crime.items()):
+        rec = row("prc_crime_excl_fraud", fy, value, geo_name=force, geo_code="", geo_type="pfa")
+        if rec:
+            pfa_crime.append(rec)
+    _write_csv(CANONICAL / "prc_crime_pfa.csv", pfa_crime)
+
+    pfa_csa = []
+    for (fy, force), value in sorted(force_csa.items()):
+        rec = row("prc_csa_contact", fy, value, geo_name=force, geo_code="", geo_type="pfa")
+        if rec:
+            pfa_csa.append(rec)
+    _write_csv(CANONICAL / "prc_csa_pfa.csv", pfa_csa)
+    return crime_rows + csa_rows
+
+
+CSP_LATEST_SHEET = "2025_26"
+
+
+def extract_prc_csp(path: Path | None = None) -> list[dict]:
+    """Latest-year CSP counts. The ODS uncompressed XML is huge; skip older sheets."""
+    path = path or RAW / "prc-csp-mar2021-mar2026.ods"
+    out_crime = CANONICAL / "prc_crime_csp.csv"
+    out_csa = CANONICAL / "prc_csa_csp.csv"
+    if (
+        out_crime.exists()
+        and out_csa.exists()
+        and out_crime.stat().st_mtime >= path.stat().st_mtime
+    ):
+        return []
+    codes = offence_code_sets()
+    contact = codes["identifiable_contact"]
+    crime: dict[tuple[str, str, str], float] = defaultdict(float)
+    csa: dict[tuple[str, str, str], float] = defaultdict(float)
+    header = None
+    for _sheet, row_i, cells in iter_ods_sheet_rows(
+        path, {CSP_LATEST_SHEET}, stop_after=CSP_LATEST_SHEET
+    ):
+        if header is None:
+            if "CSP Name" in cells or "Offence Code" in cells:
+                header = {name: idx for idx, name in enumerate(cells) if name}
+            continue
+        if not header:
+            continue
+        try:
+            csp = (cells[header["CSP Name"]] or "").strip()
+            code = cells[header["Offence Code"]]
+            count_key = header.get("Offence Count") if "Offence Count" in header else header.get("Number of Offences")
+            raw_n = cells[count_key]
+            fy = cells[header["Financial Year"]]
+            offence_group = cells[header["Offence Group"]]
+            csp_code = (cells[header["CSP Code"]] or "").strip() if "CSP Code" in header else ""
+        except (KeyError, IndexError, TypeError):
+            continue
+        if not csp or not _keep_force(csp):
+            continue
+        try:
+            n = float(raw_n)
+        except (TypeError, ValueError):
+            continue
+        ye = financial_year_to_ye_march(fy)
+        if ye is None:
+            continue
+        key = (str(ye), csp_code, csp)
+        if offence_group != FRAUD_GROUP:
+            crime[key] += n
+        if code in contact:
+            csa[key] += n
+
+    def geo_rows(series_id: str, totals: dict[tuple[str, str, str], float]) -> list[dict]:
+        rows = []
+        for (ye, csp_code, csp), value in sorted(totals.items()):
+            rows.append(
+                {
+                    "series_id": series_id,
+                    "period_label": f"YE Mar {ye}",
+                    "ye_march": ye,
+                    "geo_code": csp_code,
+                    "geo_name": csp,
+                    "geo_type": "csp",
+                    "value": str(int(round(value))),
+                    "unit": "recorded_offences",
+                    "source_id": "ho_prc_csp",
+                }
+            )
+        return rows
+
+    crime_rows = geo_rows("prc_crime_excl_fraud", crime)
+    csa_rows = geo_rows("prc_csa_contact", csa)
+    _write_csv(out_crime, crime_rows)
+    _write_csv(out_csa, csa_rows)
+    return crime_rows + csa_rows
+
+
+def extract_ltim_ye_march(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "ons-ltim.xlsx"
+    sheet_rows = read_xlsx_sheet(path, "1")
+    out = []
+    for row in sheet_rows:
+        flow = re.sub(r"\s+", " ", (row.get("A") or "").replace("\n", " ")).strip().lower()
+        period = (row.get("B") or "").replace("\n", " ")
+        all_nats = row.get("C")
+        parsed = parse_ye_period(period)
+        if flow.startswith("immigration"):
+            key = "ltim_immigration"
+        elif flow.startswith("emigration"):
+            key = "ltim_emigration"
+        elif flow.startswith("net"):
+            key = "ltim_net"
+        else:
+            key = None
+        if not parsed or parsed[0] != "Mar" or not key:
+            continue
+        _, year = parsed
+        try:
+            value = int(float(all_nats))
+        except (TypeError, ValueError):
+            continue
+        out.append(
+            {
+                "series_id": key,
+                "period_label": f"YE Mar {year}",
+                "ye_march": str(year),
+                "geo_code": "K02000001",
+                "geo_name": "United Kingdom",
+                "geo_type": "country",
+                "value": str(value),
+                "unit": "people",
+                "source_id": "ons_ltim",
+            }
+        )
+    _write_csv(CANONICAL / "ltim_uk_ye_march.csv", out)
+    return out
+
+
+MAR31 = re.compile(r"^31 Mar (\d{4})$")
+
+
+def _sheet_rows(path: Path, sheet: str) -> list[list[str]]:
+    return [cells for name, _, cells in iter_ods_sheet_rows(path, {sheet})]
+
+
+def _march_header(rows: list[list[str]]) -> tuple[list[str], int] | None:
+    for i, cells in enumerate(rows):
+        if any(MAR31.match((c or "").strip()) for c in cells):
+            return cells, i
+    return None
+
+
+def _match_row(rows: list[list[str]], after: int, required: tuple[str, ...]) -> list[str] | None:
+    need = tuple(part.lower() for part in required)
+    for cells in rows[after + 1 :]:
+        prefix = tuple((cells[i] if i < len(cells) else "").strip().lower() for i in range(len(need)))
+        if prefix == need:
+            return cells
+    return None
+
+
+def _march_values(header: list[str], row: list[str]) -> dict[str, float]:
+    out: dict[str, float] = {}
+    for i, label in enumerate(header):
+        match = MAR31.match((label or "").strip())
+        if not match or i >= len(row):
+            continue
+        try:
+            out[match.group(1)] = float(row[i])
+        except (TypeError, ValueError):
+            continue
+    return out
+
+
+def _prison_rows(series_id: str, values: dict[str, float], source_id: str) -> list[dict]:
+    rows = []
+    for year, value in sorted(values.items(), key=lambda item: int(item[0])):
+        rows.append(
+            {
+                "series_id": series_id,
+                "period_label": f"31 Mar {year}",
+                "ye_march": year,
+                "geo_code": "E92000001+W92000004",
+                "geo_name": "England and Wales",
+                "geo_type": "country_pair",
+                "value": str(int(round(value))),
+                "unit": "prisoners",
+                "source_id": source_id,
+            }
+        )
+    return rows
+
+
+def extract_prison() -> list[dict]:
+    annual = RAW / "prison-population-2025.ods"
+    latest = RAW / "prison-population-31-Mar-2026.ods"
+    specs = [
+        {
+            "series_id": "oms_prison_total",
+            "annual_sheet": "Table_1_A_1",
+            "annual_match": ("Male and female", "All ages", "All custody types"),
+            "latest_sheet": "Table_1_Q_1",
+            "latest_match": ("Male and female", "All ages", "All custody types"),
+        },
+        {
+            "series_id": "oms_prison_sexual_sentenced",
+            "annual_sheet": "Table_1_A_6",
+            "annual_match": ("Male and female", "All ages", "Sexual offences"),
+            "latest_sheet": "Table_1_Q_5",
+            "latest_match": ("Male and female", "All ages", "Sexual offences"),
+        },
+        {
+            "series_id": "oms_prison_foreign",
+            "annual_sheet": "Table_1_A_23",
+            "annual_match": ("Foreign nationals", "All custody types"),
+            "latest_sheet": "Table_1_Q_9",
+            "latest_match": ("Foreign nationals", "All custody types"),
+        },
+    ]
+    all_rows: list[dict] = []
+    for spec in specs:
+        values: dict[str, float] = {}
+        source_id = "moj_oms_annual"
+        if annual.exists():
+            rows = _sheet_rows(annual, spec["annual_sheet"])
+            found = _march_header(rows)
+            if found:
+                header, idx = found
+                row = _match_row(rows, idx, spec["annual_match"])
+                if row:
+                    values.update(_march_values(header, row))
+        if latest.exists():
+            rows = _sheet_rows(latest, spec["latest_sheet"])
+            found = _march_header(rows)
+            if found:
+                header, idx = found
+                row = _match_row(rows, idx, spec["latest_match"])
+                if row:
+                    extra = _march_values(header, row)
+                    values.update(extra)
+                    if extra:
+                        source_id = "moj_oms_annual"
+        if not values:
+            continue
+        all_rows.extend(_prison_rows(spec["series_id"], values, source_id))
+    _write_csv(CANONICAL / "oms_prison_ew.csv", all_rows)
+    return all_rows
+
+
+CSEW_SERIES = (
+    (
+        "csew_sexual_assault",
+        "Any sexual assault (including attempts but excluding causing sexual activity",
+    ),
+    ("csew_rape", "Rape including attempts"),
+)
+
+
+def extract_csew(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "csew-sexual-ye-march-2025.xlsx"
+    rows_sheet = read_xlsx_sheet(path, "Table 3")
+    header = None
+    series_rows: dict[str, dict] = {}
+    for cells in rows_sheet:
+        label = (cells.get("A") or "").replace("\n", " ").strip()
+        if "Type of assault" in label:
+            header = cells
+            continue
+        if not header:
+            continue
+        for series_id, prefix in CSEW_SERIES:
+            if series_id not in series_rows and label.startswith(prefix):
+                series_rows[series_id] = cells
+                break
+        if len(series_rows) == len(CSEW_SERIES):
+            break
+    missing = [sid for sid, _prefix in CSEW_SERIES if sid not in series_rows]
+    if not header or missing:
+        raise ValueError(f"CSEW Table 3 prevalence series not found: {missing or 'header'}")
+    out = []
+    for series_id, series_row in series_rows.items():
+        for col, title in header.items():
+            if col == "A":
+                continue
+            text = (title or "").replace("\n", " ")
+            if "Oct" in text:
+                continue
+            match = MAR_PERIOD.search(text)
+            if not match:
+                continue
+            year = match.group(1)
+            value = _numeric(series_row.get(col) or "")
+            if value is None:
+                continue
+            out.append(
+                {
+                    "series_id": series_id,
+                    "period_label": f"YE Mar {year}",
+                    "ye_march": year,
+                    "geo_code": "E92000001+W92000004",
+                    "geo_name": "England and Wales",
+                    "geo_type": "country_pair",
+                    "value": str(round(value, 2)),
+                    "unit": "percent_of_adults_16_to_59",
+                    "source_id": "csew_sexual",
+                }
+            )
+    out.sort(key=lambda row: (row["series_id"], int(row["ye_march"])))
+    _write_csv(CANONICAL / "csew_sexual_ew.csv", out)
+    return out
+
+
+def extract_visas(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "entry-clearance-visa-outcomes-mar-2026.xlsx"
+    by_year: dict[int, dict[str, float]] = {}
+    quarters: dict[int, set[str]] = {}
+    for rec in iter_xlsx_records(path, "Data_Vis_D02"):
+        if rec.get("Case outcome") != "Issued":
+            continue
+        quarter = rec.get("Quarter") or ""
+        ye = quarter_to_ye_march(quarter)
+        if ye is None:
+            continue
+        value = _numeric(rec.get("Decisions") or "")
+        if value is None:
+            continue
+        group = rec.get("Visa type group") or ""
+        subgroup = rec.get("Visa type subgroup") or ""
+        if group == "Visitor" or subgroup == "Transit":
+            continue
+        slot = by_year.setdefault(ye, {"non_visit": 0.0, "work": 0.0, "study": 0.0, "family": 0.0})
+        slot["non_visit"] += value
+        key = group.lower()
+        if key in slot:
+            slot[key] += value
+        quarters.setdefault(ye, set()).add(quarter)
+    series_map = {
+        "non_visit": "ho_visas_non_visit",
+        "work": "ho_visas_work",
+        "study": "ho_visas_study",
+        "family": "ho_visas_family",
+    }
+    out = []
+    for year in sorted(by_year):
+        if len(quarters[year]) < 4:
+            continue
+        for key, series_id in series_map.items():
+            out.append(
+                {
+                    "series_id": series_id,
+                    "period_label": f"YE Mar {year}",
+                    "ye_march": str(year),
+                    "geo_code": "K02000001",
+                    "geo_name": "United Kingdom",
+                    "geo_type": "country",
+                    "value": str(int(round(by_year[year][key]))),
+                    "unit": "entry_clearance_grants",
+                    "source_id": "ho_immigration_system",
+                }
+            )
+    _write_csv(CANONICAL / "ho_visas_uk_ye_march.csv", out)
+    return out
+
+
+HOTEL_ACCOMMODATION = "Contingency Accommodation - Hotel"
+HO_OUTTURN_COLS = {"B": 2022, "C": 2023, "D": 2024, "E": 2025, "F": 2026}
+HO_RESOURCE_LINES = {
+    "Asylum Support, Resettlement and Accommodation": "ho_asra_spend",
+    "Asylum & Protection": "ho_asylum_protection_spend",
+    "Immigration Enforcement": "ho_enforcement_spend",
+    "Border Force": "ho_border_force_spend",
+    "Total Resource DEL": "ho_resource_del",
+}
+UC_STATUS_IDS = {
+    "CTA - UK, Ireland, Right of Abode": "uc_cta",
+    "EU Settlement Scheme": "uc_euss",
+    "Humanitarian": "uc_humanitarian",
+    "Refugee": "uc_refugee",
+    "Indefinite Leave to Remain (not EU Settlement Scheme)": "uc_ilr",
+    "Limited Leave to Remain (not EU Settlement Scheme) including Family Reunion": "uc_limited",
+    "Other": "uc_other",
+    "No immigration status recorded on digital systems": "uc_no_status",
+}
+UC_NOT_CTA = ("uc_euss", "uc_humanitarian", "uc_refugee", "uc_ilr", "uc_limited", "uc_other")
+UC_RECORDED = ("uc_cta",) + UC_NOT_CTA
+DWP_SPEND_IDS = {
+    "Total benefit expenditure": "dwp_total_spend",
+    "Universal Credit": "dwp_uc_spend",
+    "State Pension": "dwp_pension_spend",
+    "Personal Independence Payment": "dwp_pip_spend",
+    "Housing benefits (exc. Universal Credit)": "dwp_hb_spend",
+}
+FEB = re.compile(r"^Feb-(\d{2})$")
+JAN = re.compile(r"^Jan-(\d{2})$")
+MAR_DATE = re.compile(r"^31 Mar (\d{4})$")
+
+
+def extract_asylum_support(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "asylum-support-mar-2026.xlsx"
+    totals: dict[int, float] = {}
+    hotels: dict[int, float] = {}
+    rows = read_xlsx_sheet(path, "Data_Asy_D09")
+    for row in rows[2:]:
+        match = MAR_DATE.match(str(row.get("A") or "").strip())
+        if not match:
+            continue
+        year = int(match.group(1))
+        value = _numeric(str(row.get("G") or ""))
+        if value is None:
+            continue
+        totals[year] = totals.get(year, 0.0) + value
+        if (row.get("E") or "").strip() == HOTEL_ACCOMMODATION:
+            hotels[year] = hotels.get(year, 0.0) + value
+    out = []
+    for year in sorted(totals):
+        out.append(
+            {
+                "series_id": "ho_asylum_supported",
+                "period_label": f"31 Mar {year}",
+                "ye_march": str(year),
+                "geo_code": "K02000001",
+                "geo_name": "United Kingdom",
+                "geo_type": "country",
+                "value": str(int(round(totals[year]))),
+                "unit": "people",
+                "source_id": "ho_asylum",
+            }
+        )
+    for year in sorted(hotels):
+        out.append(
+            {
+                "series_id": "ho_asylum_hotels",
+                "period_label": f"31 Mar {year}",
+                "ye_march": str(year),
+                "geo_code": "K02000001",
+                "geo_name": "United Kingdom",
+                "geo_type": "country",
+                "value": str(int(round(hotels[year]))),
+                "unit": "people",
+                "source_id": "ho_asylum",
+            }
+        )
+    _write_csv(CANONICAL / "ho_asylum_support_ye_march.csv", out)
+    return out
+
+
+def extract_asylum_la(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "support-local-authority-datasets-mar-2026.xlsx"
+    totals: dict[tuple[int, str, str], float] = defaultdict(float)
+    hotels: dict[tuple[int, str, str], float] = defaultdict(float)
+    rows = read_xlsx_sheet(path, "Data_Asy_D11")
+    for row in rows[2:]:
+        match = MAR_DATE.match(str(row.get("A") or "").strip())
+        if not match:
+            continue
+        code = (row.get("E") or "").strip()
+        name = (row.get("D") or "").strip()
+        if not code.startswith(("E", "W")):
+            continue
+        value = _numeric(str(row.get("G") or ""))
+        if value is None:
+            continue
+        year = int(match.group(1))
+        key = (year, code, name)
+        totals[key] += value
+        if (row.get("F") or "").strip() == HOTEL_ACCOMMODATION:
+            hotels[key] += value
+    out = []
+    for (year, code, name), value in sorted(totals.items()):
+        out.append(
+            {
+                "series_id": "ho_asylum_supported",
+                "period_label": f"31 Mar {year}",
+                "ye_march": str(year),
+                "geo_code": code,
+                "geo_name": name,
+                "geo_type": "lad",
+                "value": str(int(round(value))),
+                "unit": "people",
+                "source_id": "ho_asylum_la",
+            }
+        )
+    for (year, code, name), value in sorted(hotels.items()):
+        out.append(
+            {
+                "series_id": "ho_asylum_hotels",
+                "period_label": f"31 Mar {year}",
+                "ye_march": str(year),
+                "geo_code": code,
+                "geo_name": name,
+                "geo_type": "lad",
+                "value": str(int(round(value))),
+                "unit": "people",
+                "source_id": "ho_asylum_la",
+            }
+        )
+    _write_csv(CANONICAL / "ho_asylum_support_lad.csv", out)
+    return out
+
+
+def extract_ho_spend(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "ho-core-data-2026.xlsx"
+    rows = read_xlsx_sheet(path, "Total_departmental_spending")
+    in_resource = False
+    found: dict[str, dict[int, float]] = {sid: {} for sid in HO_RESOURCE_LINES.values()}
+    for row in rows:
+        name = (row.get("A") or "").strip()
+        if name == "Resource DEL":
+            in_resource = True
+            continue
+        if not in_resource:
+            continue
+        series_id = HO_RESOURCE_LINES.get(name)
+        if series_id:
+            for col, year in HO_OUTTURN_COLS.items():
+                value = _numeric(str(row.get(col) or ""))
+                if value is None or value == 0:
+                    continue
+                found[series_id][year] = value / 1000.0
+        if name == "Total Resource DEL":
+            break
+    out = []
+    for series_id, by_year in found.items():
+        for year in sorted(by_year):
+            out.append(
+                {
+                    "series_id": series_id,
+                    "period_label": f"YE Mar {year}",
+                    "ye_march": str(year),
+                    "geo_code": "K02000001",
+                    "geo_name": "United Kingdom",
+                    "geo_type": "country",
+                    "value": str(round(by_year[year], 1)),
+                    "unit": "gbp_million",
+                    "source_id": "ho_ara_core",
+                }
+            )
+    _write_csv(CANONICAL / "ho_resource_del_ye_march.csv", out)
+    return out
+
+
+def extract_uc_immigration(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "uc-immigration-feb-2026.ods"
+    header = None
+    by_series: dict[str, dict[int, float]] = defaultdict(dict)
+    for sheet, row_i, cells in iter_ods_sheet_rows(path):
+        if sheet != "Table_1":
+            continue
+        if row_i == 7:
+            header = cells
+            continue
+        if header is None or row_i < 9:
+            continue
+        status = (cells[1] if len(cells) > 1 else "") or ""
+        series_id = UC_STATUS_IDS.get(status.strip())
+        if not series_id:
+            continue
+        for i, label in enumerate(header):
+            match = FEB.match(str(label or "").strip())
+            if not match or i >= len(cells):
+                continue
+            value = _numeric(str(cells[i] or ""))
+            if value is None:
+                continue
+            year = 2000 + int(match.group(1))
+            by_series[series_id][year] = value
+    years = sorted({year for series in by_series.values() for year in series})
+    for year in years:
+        not_cta = sum(by_series.get(sid, {}).get(year, 0.0) for sid in UC_NOT_CTA)
+        recorded = sum(by_series.get(sid, {}).get(year, 0.0) for sid in UC_RECORDED)
+        if not_cta:
+            by_series["uc_not_cta"][year] = not_cta
+        if recorded:
+            cta = by_series.get("uc_cta", {}).get(year, 0.0)
+            by_series["uc_cta_share"][year] = round(100.0 * cta / recorded, 1)
+            by_series["uc_not_cta_share"][year] = round(100.0 * not_cta / recorded, 1)
+    out = []
+    share_ids = {"uc_cta_share", "uc_not_cta_share"}
+    for series_id, by_year in by_series.items():
+        unit = "percent" if series_id in share_ids else "people"
+        for year in sorted(by_year):
+            value = by_year[year]
+            out.append(
+                {
+                    "series_id": series_id,
+                    "period_label": f"Feb {year}",
+                    "ye_march": str(year),
+                    "geo_code": "K03000001",
+                    "geo_name": "Great Britain",
+                    "geo_type": "country",
+                    "value": str(value if unit == "percent" else int(round(value))),
+                    "unit": unit,
+                    "source_id": "dwp_uc_immigration",
+                }
+            )
+    out.sort(key=lambda row: (row["series_id"], int(row["ye_march"])))
+    _write_csv(CANONICAL / "uc_immigration_gb_ye_march.csv", out)
+    snapshot = extract_uc_employment(path)
+    if snapshot:
+        dump_json(CANONICAL / "uc_employment_snapshot.json", snapshot)
+    return out
+
+
+def extract_uc_employment(path: Path | None = None) -> dict | None:
+    path = path or RAW / "uc-immigration-feb-2026.ods"
+    header = None
+    year = None
+    month_start = None
+    groups: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+    current = None
+    for sheet, row_i, cells in iter_ods_sheet_rows(path):
+        if sheet != "Table_2":
+            continue
+        if row_i == 7:
+            for i, cell in enumerate(cells):
+                match = JAN.match(str(cell or "").strip())
+                if match:
+                    year = 2000 + int(match.group(1))
+                    month_start = i
+                    break
+            continue
+        if row_i == 9:
+            header = cells
+            continue
+        if header is None or month_start is None or row_i < 11:
+            continue
+        status = (cells[1] if len(cells) > 1 else "") or ""
+        if status.strip() in UC_STATUS_IDS:
+            current = status.strip()
+        if not current:
+            continue
+        for offset, key in enumerate(("out", "paye", "self", "both")):
+            i = month_start + offset
+            if i >= len(cells):
+                continue
+            value = _numeric(str(cells[i] or ""))
+            if value is None:
+                continue
+            groups[current][key] += value
+    if year is None or not groups:
+        return None
+
+    def pack(status_names: tuple[str, ...]) -> dict:
+        bucket = {"out": 0.0, "paye": 0.0, "self": 0.0, "both": 0.0}
+        for name in status_names:
+            for key, value in groups.get(name, {}).items():
+                bucket[key] += value
+        in_work = bucket["paye"] + bucket["self"] + bucket["both"]
+        total = bucket["out"] + in_work
+        return {
+            "out_of_work": int(round(bucket["out"])),
+            "in_work": int(round(in_work)),
+            "paye_only": int(round(bucket["paye"])),
+            "self_employed": int(round(bucket["self"] + bucket["both"])),
+            "total": int(round(total)),
+            "in_work_share": round(100.0 * in_work / total, 1) if total else None,
+        }
+
+    not_cta_names = tuple(name for name, sid in UC_STATUS_IDS.items() if sid in UC_NOT_CTA)
+    return {
+        "period_label": f"Jan {year}",
+        "ye_march": str(year),
+        "geo_name": "Great Britain",
+        "note": "Employment is published with a one-month lag, so January is lined up with February caseload and year ending March. In work is PAYE, self-employment, or both. Not people here illegally.",
+        "cta": pack(("CTA - UK, Ireland, Right of Abode",)),
+        "not_cta": pack(not_cta_names),
+        "refugee": pack(("Refugee",)),
+        "euss": pack(("EU Settlement Scheme",)),
+    }
+
+
+def _align_ods_year_values(header: list, cells: list, start: int = 3) -> list[str]:
+    year_n = max(len(header) - start, 0)
+    values = list(cells[start:])
+    while values and not str(values[-1]).strip():
+        values.pop()
+    if len(values) < year_n:
+        values = [""] * (year_n - len(values)) + values
+    elif len(values) > year_n:
+        values = values[-year_n:]
+    return values
+
+
+def extract_dwp_expenditure(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "dwp-benefit-expenditure-spring-2026.ods"
+    header_years = None
+    header_kind = None
+    found: dict[str, dict[int, float]] = {sid: {} for sid in DWP_SPEND_IDS.values()}
+    for sheet, row_i, cells in iter_ods_sheet_rows(path):
+        if sheet != "Table_1a":
+            continue
+        if row_i == 1:
+            header_years = cells
+            continue
+        if row_i == 2:
+            header_kind = cells
+            continue
+        if header_years is None or header_kind is None or row_i < 4:
+            continue
+        name = ((cells[1] if len(cells) > 1 else "") or "").strip()
+        series_id = DWP_SPEND_IDS.get(name)
+        if not series_id:
+            continue
+        values = _align_ods_year_values(header_years, cells)
+        year_labels = header_years[3 : 3 + len(values)]
+        kinds = header_kind[3 : 3 + len(values)]
+        for label, kind, raw in zip(year_labels, kinds, values):
+            if str(kind or "").strip() != "Outturn":
+                continue
+            year = financial_year_to_ye_march(str(label or "").strip())
+            value = _numeric(str(raw or ""))
+            if year is None or value is None:
+                continue
+            found[series_id][year] = value
+    out = []
+    for series_id, by_year in found.items():
+        for year in sorted(by_year):
+            out.append(
+                {
+                    "series_id": series_id,
+                    "period_label": f"YE Mar {year}",
+                    "ye_march": str(year),
+                    "geo_code": "K03000001",
+                    "geo_name": "Great Britain",
+                    "geo_type": "country",
+                    "value": str(round(by_year[year], 1)),
+                    "unit": "gbp_million",
+                    "source_id": "dwp_benefit_expenditure",
+                }
+            )
+    _write_csv(CANONICAL / "dwp_benefit_expenditure_ye_march.csv", out)
+    return out
+
+
+def extract_illegal_entry(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "illegal-entry-routes-dataset-mar-2026.xlsx"
+    by_year: dict[int, float] = {}
+    quarters: dict[int, set[str]] = {}
+    for rec in iter_xlsx_records(path, "Data_IER_D01"):
+        quarter = rec.get("Quarter") or ""
+        ye = quarter_to_ye_march(quarter)
+        if ye is None:
+            continue
+        value = _numeric(rec.get("Number of detections") or "")
+        if value is None:
+            continue
+        by_year[ye] = by_year.get(ye, 0.0) + value
+        quarters.setdefault(ye, set()).add(quarter)
+    out = []
+    for year in sorted(by_year):
+        if len(quarters[year]) < 4:
+            continue
+        out.append(
+            {
+                "series_id": "ho_illegal_entry",
+                "period_label": f"YE Mar {year}",
+                "ye_march": str(year),
+                "geo_code": "K02000001",
+                "geo_name": "United Kingdom",
+                "geo_type": "country",
+                "value": str(int(round(by_year[year]))),
+                "unit": "detected_arrivals",
+                "source_id": "ho_illegal_entry",
+            }
+        )
+    _write_csv(CANONICAL / "ho_illegal_entry_uk_ye_march.csv", out)
+    return out
+
+
+MAR_DAY = re.compile(r"^01/03/(\d{4})$")
+AWE_MAR = re.compile(r"^(\d{4}) MAR$")
+AWE_REAL = "AWE: Whole Economy Real Terms Level (£): Seasonally Adjusted Regular Pay"
+AWE_NOMINAL = "AWE: Whole Economy Level (£): Seasonally Adjusted Regular Pay Excluding Arrears"
+
+
+def extract_hmrc_paye(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "hmrc-paye-nationality.ods"
+    by_year: dict[int, dict[str, tuple[float, float]]] = {}
+    for _sheet, row_i, cells in iter_ods_sheet_rows(path):
+        if row_i == 0:
+            continue
+        date, nationality, employments, pay = (cells + ["", "", "", ""])[:4]
+        match = MAR_DAY.match(str(date or "").strip())
+        if not match or nationality not in {"UK", "EU", "Non-EU"}:
+            continue
+        emp = _numeric(str(employments or ""))
+        median = _numeric(str(pay or ""))
+        if emp is None or median is None:
+            continue
+        by_year.setdefault(int(match.group(1)), {})[nationality] = (emp, median)
+    out = []
+    for year in sorted(by_year):
+        slot = by_year[year]
+        if not {"UK", "EU", "Non-EU"} <= set(slot):
+            continue
+        uk, eu, noneu = slot["UK"][0], slot["EU"][0], slot["Non-EU"][0]
+        nonuk = eu + noneu
+        total = uk + nonuk
+        rows = [
+            ("hmrc_paye_uk", uk, "payrolled_employments"),
+            ("hmrc_paye_eu", eu, "payrolled_employments"),
+            ("hmrc_paye_noneu", noneu, "payrolled_employments"),
+            ("hmrc_paye_nonuk", nonuk, "payrolled_employments"),
+            ("hmrc_paye_nonuk_share", round(100.0 * nonuk / total, 1), "percent"),
+            ("hmrc_median_uk", slot["UK"][1], "gbp_month"),
+            ("hmrc_median_eu", slot["EU"][1], "gbp_month"),
+            ("hmrc_median_noneu", slot["Non-EU"][1], "gbp_month"),
+        ]
+        for series_id, value, unit in rows:
+            out.append(
+                {
+                    "series_id": series_id,
+                    "period_label": f"Mar {year}",
+                    "ye_march": str(year),
+                    "geo_code": "K02000001",
+                    "geo_name": "United Kingdom",
+                    "geo_type": "country",
+                    "value": str(value if unit != "payrolled_employments" else int(round(value))),
+                    "unit": unit,
+                    "source_id": "hmrc_paye_nationality",
+                }
+            )
+    _write_csv(CANONICAL / "hmrc_paye_uk_ye_march.csv", out)
+    return out
+
+
+def extract_awe(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "ons-awe.csv"
+    out = []
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        for row in reader:
+            match = AWE_MAR.match((row.get("Title") or "").strip())
+            if not match:
+                continue
+            year = int(match.group(1))
+            real = _numeric(row.get(AWE_REAL) or "")
+            nominal = _numeric(row.get(AWE_NOMINAL) or "")
+            if real is not None:
+                out.append(
+                    {
+                        "series_id": "awe_real_regular",
+                        "period_label": f"Mar {year}",
+                        "ye_march": str(year),
+                        "geo_code": "K03000001",
+                        "geo_name": "Great Britain",
+                        "geo_type": "country",
+                        "value": str(real),
+                        "unit": "gbp_week",
+                        "source_id": "ons_awe",
+                    }
+                )
+            if nominal is not None:
+                out.append(
+                    {
+                        "series_id": "awe_nominal_regular",
+                        "period_label": f"Mar {year}",
+                        "ye_march": str(year),
+                        "geo_code": "K03000001",
+                        "geo_name": "Great Britain",
+                        "geo_type": "country",
+                        "value": str(nominal),
+                        "unit": "gbp_week",
+                        "source_id": "ons_awe",
+                    }
+                )
+    _write_csv(CANONICAL / "ons_awe_ye_march.csv", out)
+    return out
+
+
+DFE_AY = re.compile(r"^(\d{4})(\d{2})$")
+CLS_YEAR = re.compile(r"^(\d{2})/(\d{2})\s+Percentage")
+EAL_LANG = "Known or believed to be other than English"
+ENG_LANG = "Known or believed to be English"
+KS4_TOTAL_DIMS = (
+    "sex",
+    "ethnicity_major",
+    "fsm_status",
+    "sen_provision",
+    "sen_status",
+    "disadvantage_status",
+    "prior_attainment",
+    "school_admission_type",
+)
+
+
+def dfe_ay_to_ye_march(time_period: str) -> int | None:
+    text = str(time_period).strip().replace("/", "")
+    match = DFE_AY.match(text)
+    if not match:
+        return None
+    start = int(match.group(1))
+    end = int(match.group(2))
+    end += 2000 if end < 100 else 0
+    if end != start + 1:
+        return None
+    return end
+
+
+def extract_dfe_pupils(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "dfe-pupils-2025-26.zip"
+    by_series: dict[str, dict[int, float]] = defaultdict(dict)
+    with zipfile.ZipFile(path) as zf:
+        with zf.open("data/spc_pupils_ethnicity_and_language.csv") as handle:
+            reader = csv.DictReader(io.TextIOWrapper(handle, encoding="utf-8-sig", newline=""))
+            for row in reader:
+                if row.get("geographic_level") != "National":
+                    continue
+                if row.get("phase_type_grouping") != "Total":
+                    continue
+                if row.get("ethnicity_minor") != "Total":
+                    continue
+                year = dfe_ay_to_ye_march(row.get("time_period") or "")
+                if year is None or year < 2018:
+                    continue
+                lang = (row.get("language") or "").strip()
+                head = _numeric(row.get("headcount") or "")
+                share = _numeric(row.get("percent_of_pupils") or "")
+                if lang == EAL_LANG and head is not None:
+                    by_series["dfe_eal_headcount"][year] = head
+                    if share is not None:
+                        by_series["dfe_eal_share"][year] = round(share, 1)
+                elif lang == ENG_LANG and head is not None:
+                    by_series["dfe_english_headcount"][year] = head
+                elif lang == "Total" and head is not None:
+                    by_series["dfe_pupils_total"][year] = head
+    national = _write_dfe_rows(
+        CANONICAL / "dfe_pupils_england_ye_march.csv",
+        by_series,
+        source_id="dfe_pupils",
+        period="Jan {year}",
+        units={
+            "dfe_eal_share": "percent",
+            "dfe_eal_headcount": "people",
+            "dfe_english_headcount": "people",
+            "dfe_pupils_total": "people",
+        },
+    )
+    extract_dfe_pupils_lad(path)
+    return national
+
+
+def extract_dfe_pupils_lad(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "dfe-pupils-2025-26.zip"
+    out = []
+    with zipfile.ZipFile(path) as zf:
+        with zf.open("data/spc_pupils_ethnicity_and_language.csv") as handle:
+            reader = csv.DictReader(io.TextIOWrapper(handle, encoding="utf-8-sig", newline=""))
+            for row in reader:
+                if row.get("geographic_level") != "Local authority":
+                    continue
+                if row.get("phase_type_grouping") != "Total":
+                    continue
+                if row.get("ethnicity_minor") != "Total":
+                    continue
+                code = (row.get("new_la_code") or "").strip()
+                if not code.startswith("E"):
+                    continue
+                year = dfe_ay_to_ye_march(row.get("time_period") or "")
+                if year is None or year < 2018:
+                    continue
+                lang = (row.get("language") or "").strip()
+                head = _numeric(row.get("headcount") or "")
+                share = _numeric(row.get("percent_of_pupils") or "")
+                name = (row.get("la_name") or code).strip()
+                if lang == EAL_LANG and head is not None:
+                    out.append(_dfe_geo_row("dfe_eal_headcount", year, code, name, str(int(round(head))), "people"))
+                    if share is not None:
+                        out.append(_dfe_geo_row("dfe_eal_share", year, code, name, str(round(share, 1)), "percent"))
+                elif lang == "Total" and head is not None:
+                    out.append(_dfe_geo_row("dfe_pupils_total", year, code, name, str(int(round(head))), "people"))
+    out.sort(key=lambda r: (r["series_id"], r["geo_code"], r["ye_march"]))
+    _write_csv(CANONICAL / "dfe_pupils_lad_ye_march.csv", out)
+    return out
+
+
+def _dfe_geo_row(
+    series_id: str,
+    year: int,
+    code: str,
+    name: str,
+    value: str,
+    unit: str,
+    period: str = "Jan {year}",
+    source_id: str = "dfe_pupils",
+    geo_type: str = "utla",
+) -> dict:
+    return {
+        "series_id": series_id,
+        "period_label": period.format(year=year),
+        "ye_march": str(year),
+        "geo_code": code,
+        "geo_name": name,
+        "geo_type": geo_type,
+        "value": value,
+        "unit": unit,
+        "source_id": source_id,
+    }
+
+
+def extract_dfe_ks4(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "dfe-ks4-2024-25.zip"
+    picked: dict[tuple[int, str], tuple[str, float]] = {}
+    with zipfile.ZipFile(path) as zf:
+        with zf.open("data/202425_national_characteristics_by_school_types_revised.csv") as handle:
+            reader = csv.DictReader(io.TextIOWrapper(handle, encoding="utf-8-sig", newline=""))
+            for row in reader:
+                if row.get("establishment_type_group") != "All state-funded":
+                    continue
+                lang = (row.get("first_language") or "").strip()
+                if lang not in {EAL_LANG, ENG_LANG}:
+                    continue
+                if any((row.get(dim) or "Total") not in {"Total", ""} for dim in KS4_TOTAL_DIMS):
+                    continue
+                year = dfe_ay_to_ye_march(row.get("time_period") or "")
+                att8 = _numeric(row.get("attainment8_average") or "")
+                em95 = _numeric(row.get("engmath_95_percent") or "")
+                if year is None or att8 is None:
+                    continue
+                version = (row.get("version") or "").strip()
+                prefix = "dfe_ks4_att8_eal" if lang == EAL_LANG else "dfe_ks4_att8_english"
+                em_id = "dfe_ks4_em95_eal" if lang == EAL_LANG else "dfe_ks4_em95_english"
+                for series_id, value in ((prefix, att8), (em_id, em95)):
+                    if value is None:
+                        continue
+                    key = (year, series_id)
+                    prev = picked.get(key)
+                    if prev is None or (version == "Final" and prev[0] != "Final"):
+                        picked[key] = (version, value)
+    by_series: dict[str, dict[int, float]] = defaultdict(dict)
+    for (year, series_id), (_version, value) in picked.items():
+        by_series[series_id][year] = value
+    return _write_dfe_rows(
+        CANONICAL / "dfe_ks4_england_ye_march.csv",
+        by_series,
+        source_id="dfe_ks4",
+        period="AY {start}/{end}",
+        units={
+            "dfe_ks4_att8_eal": "attainment8",
+            "dfe_ks4_att8_english": "attainment8",
+            "dfe_ks4_em95_eal": "percent",
+            "dfe_ks4_em95_english": "percent",
+        },
+    )
+
+
+def extract_dfe_capacity(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "dfe-school-capacity-2024-25.zip"
+    by_series: dict[str, dict[int, float]] = defaultdict(dict)
+    with zipfile.ZipFile(path) as zf:
+        with zf.open("data/capacity_national_200910-202425.csv") as handle:
+            reader = csv.DictReader(io.TextIOWrapper(handle, encoding="utf-8-sig", newline=""))
+            for row in reader:
+                if row.get("education_phase") != "Total":
+                    continue
+                year = dfe_ay_to_ye_march(row.get("time_period") or "")
+                if year is None:
+                    continue
+                excess = _numeric(row.get("pupils_over_capacity_count") or "")
+                excess_pct = _numeric(row.get("pupils_over_capacity_percent") or "")
+                unfilled_pct = _numeric(row.get("unfilled_places_percent") or "")
+                on_roll = _numeric(row.get("pupils_on_roll_count") or "")
+                if excess is not None:
+                    by_series["dfe_capacity_excess"][year] = excess
+                if excess_pct is not None:
+                    by_series["dfe_capacity_excess_pct"][year] = round(excess_pct, 2)
+                if unfilled_pct is not None:
+                    by_series["dfe_capacity_unfilled_pct"][year] = round(unfilled_pct, 1)
+                if on_roll is not None:
+                    by_series["dfe_capacity_on_roll"][year] = on_roll
+    national = _write_dfe_rows(
+        CANONICAL / "dfe_capacity_england_ye_march.csv",
+        by_series,
+        source_id="dfe_school_capacity",
+        period="1 May {year}",
+        units={
+            "dfe_capacity_excess": "people",
+            "dfe_capacity_excess_pct": "percent",
+            "dfe_capacity_unfilled_pct": "percent",
+            "dfe_capacity_on_roll": "people",
+        },
+    )
+    extract_dfe_capacity_lad(path)
+    return national
+
+
+def extract_dfe_capacity_lad(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "dfe-school-capacity-2024-25.zip"
+    out = []
+    with zipfile.ZipFile(path) as zf:
+        with zf.open("data/capacity_national-regional-la_200910-202425.csv") as handle:
+            reader = csv.DictReader(io.TextIOWrapper(handle, encoding="utf-8-sig", newline=""))
+            for row in reader:
+                if row.get("geographic_level") != "Local authority":
+                    continue
+                if row.get("education_phase") != "Total":
+                    continue
+                code = (row.get("new_la_code") or "").strip()
+                if not code.startswith("E"):
+                    continue
+                year = dfe_ay_to_ye_march(row.get("time_period") or "")
+                if year is None:
+                    continue
+                name = (row.get("la_name") or code).strip()
+                excess = _numeric(row.get("pupils_over_capacity_count") or "")
+                excess_pct = _numeric(row.get("pupils_over_capacity_percent") or "")
+                on_roll = _numeric(row.get("pupils_on_roll_count") or "")
+                if excess is not None:
+                    out.append(
+                        _dfe_geo_row(
+                            "dfe_capacity_excess", year, code, name, str(int(round(excess))), "people",
+                            period="1 May {year}", source_id="dfe_school_capacity",
+                        )
+                    )
+                if excess_pct is not None:
+                    out.append(
+                        _dfe_geo_row(
+                            "dfe_capacity_excess_pct", year, code, name, str(round(excess_pct, 2)), "percent",
+                            period="1 May {year}", source_id="dfe_school_capacity",
+                        )
+                    )
+                if on_roll is not None:
+                    out.append(
+                        _dfe_geo_row(
+                            "dfe_capacity_on_roll", year, code, name, str(int(round(on_roll))), "people",
+                            period="1 May {year}", source_id="dfe_school_capacity",
+                        )
+                    )
+    out.sort(key=lambda r: (r["series_id"], r["geo_code"], r["ye_march"]))
+    _write_csv(CANONICAL / "dfe_capacity_lad_ye_march.csv", out)
+    return out
+
+
+CLS_SERIES = (
+    ("cls_belonging", "belong to your immediate neighbourhood", "GROUPED: Very/Fairly strongly"),
+    ("cls_get_along", "different backgrounds get on well together", "GROUPED: Agree"),
+    ("cls_trust", "they can be trusted", "Many of the people can be trusted"),
+)
+
+
+def extract_community_life(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "community-life-survey-2024-25.ods"
+    header = None
+    year_cols: list[tuple[int, int]] = []
+    by_series: dict[str, dict[int, float]] = defaultdict(dict)
+    for sheet, row_i, cells in iter_ods_sheet_rows(path, {"Timeseries"}):
+        if row_i == 6:
+            header = cells
+            for i, label in enumerate(cells):
+                match = CLS_YEAR.match(str(label or "").strip())
+                if not match:
+                    continue
+                year = financial_year_to_ye_march(f"20{match.group(1)}/{match.group(2)}")
+                if year:
+                    year_cols.append((i, year))
+            continue
+        if header is None or row_i < 7:
+            continue
+        question = str(cells[0] if cells else "").lower()
+        response = str(cells[1] if len(cells) > 1 else "").strip()
+        for series_id, q_part, resp in CLS_SERIES:
+            if q_part in question and response == resp:
+                for i, year in year_cols:
+                    if i >= len(cells):
+                        continue
+                    value = _numeric(str(cells[i] or ""))
+                    if value is None:
+                        continue
+                    by_series[series_id][year] = round(value, 1)
+    out = []
+    for series_id, by_year in by_series.items():
+        for year in sorted(by_year):
+            out.append(
+                {
+                    "series_id": series_id,
+                    "period_label": f"{year - 1}/{str(year)[2:]} survey",
+                    "ye_march": str(year),
+                    "geo_code": "E92000001",
+                    "geo_name": "England",
+                    "geo_type": "country",
+                    "value": str(by_year[year]),
+                    "unit": "percent",
+                    "source_id": "dcms_community_life",
+                }
+            )
+    out.sort(key=lambda row: (row["series_id"], int(row["ye_march"])))
+    _write_csv(CANONICAL / "cls_england_ye_march.csv", out)
+    return out
+
+
+TA_MARCH = re.compile(r"as at 31 March (\d{4})", re.I)
+LAD_CODE = re.compile(r"^E0[6-9]")
+BIRTH_MIX_LABELS = {
+    "uk": "All household members born in the UK",
+    "outside": "All household members born outside the UK",
+    "mixed": "Mix of UK-born and born-abroad members",
+}
+
+
+def _ods_march_year(path: Path) -> int | None:
+    for _sheet, _row_i, cells in iter_ods_sheet_rows(path, {"Contents"}, stop_after="Contents"):
+        match = TA_MARCH.search(" ".join(cells))
+        if match:
+            return int(match.group(1))
+    return None
+
+
+def _birth_mix_id(label: str) -> str | None:
+    text = (label or "").strip()
+    if text.startswith("All persons") and "born in the UK" in text and "outside" not in text:
+        return "uk"
+    if text.startswith("All persons") and "born outside the UK" in text:
+        return "outside"
+    if text.startswith("Mixed country of birth"):
+        return "mixed"
+    return None
+
+
+def extract_mhclg_homelessness() -> list[dict]:
+    national = extract_mhclg_homelessness_england()
+    extract_mhclg_ta_lad()
+    return national
+
+
+def extract_mhclg_homelessness_england(
+    path: Path | None = None, la_path: Path | None = None
+) -> list[dict]:
+    path = path or RAW / "mhclg-homelessness-england-live-tables.ods"
+    la_path = la_path or RAW / "mhclg-homelessness-la-jan-mar.ods"
+    ta: dict[int, float] = {}
+    duty: dict[int, float] = {}
+    year = None
+    for _sheet, _row_i, cells in iter_ods_sheet_rows(path, {"TA1"}, stop_after="TA1"):
+        head = (cells[0] if cells else "").strip()
+        if re.fullmatch(r"\d{4}", head):
+            year = int(head)
+        qtr = (cells[1] if len(cells) > 1 else "").strip()
+        if qtr != "Q1" or year is None:
+            continue
+        value = _numeric(cells[3] if len(cells) > 3 else "")
+        if value is not None:
+            ta[year] = value
+    for _sheet, _row_i, cells in iter_ods_sheet_rows(path, {"A1"}, stop_after="A1"):
+        fy = financial_year_to_ye_march((cells[0] if cells else "") or "")
+        if fy is None or (cells[1] if len(cells) > 1 else "").strip():
+            continue
+        value = _numeric(cells[5] if len(cells) > 5 else "")
+        if value is not None:
+            duty[fy] = value
+    la_year = _ods_march_year(la_path)
+    if la_path.exists() and la_year and la_year not in ta:
+        for _sheet, _row_i, cells in iter_ods_sheet_rows(la_path, {"TA1"}, stop_after="TA1"):
+            if (cells[0] if cells else "").strip() == "E92000001":
+                value = _numeric(cells[2] if len(cells) > 2 else "")
+                if value is not None:
+                    ta[la_year] = value
+                break
+    out = []
+    for year, value in sorted(ta.items()):
+        out.append(
+            {
+                "series_id": "mhclg_ta_households",
+                "period_label": f"31 Mar {year}",
+                "ye_march": str(year),
+                "geo_code": "E92000001",
+                "geo_name": "England",
+                "geo_type": "country",
+                "value": str(int(round(value))),
+                "unit": "households",
+                "source_id": "mhclg_homelessness_england",
+            }
+        )
+    for year, value in sorted(duty.items()):
+        out.append(
+            {
+                "series_id": "mhclg_homeless_duty",
+                "period_label": f"YE Mar {year}",
+                "ye_march": str(year),
+                "geo_code": "E92000001",
+                "geo_name": "England",
+                "geo_type": "country",
+                "value": str(int(round(value))),
+                "unit": "households",
+                "source_id": "mhclg_homelessness_england",
+            }
+        )
+    _write_csv(CANONICAL / "mhclg_homelessness_england_ye_march.csv", out)
+    return out
+
+
+def extract_mhclg_ta_lad(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "mhclg-homelessness-la-jan-mar.ods"
+    year = _ods_march_year(path)
+    if year is None:
+        raise ValueError(f"No 31 March year on Contents of {path.name}")
+    out = []
+    for _sheet, _row_i, cells in iter_ods_sheet_rows(path, {"TA1"}, stop_after="TA1"):
+        code = (cells[0] if cells else "").strip()
+        if not LAD_CODE.match(code):
+            continue
+        name = (cells[1] if len(cells) > 1 else "").strip()
+        value = _numeric(cells[2] if len(cells) > 2 else "")
+        if value is None or not name:
+            continue
+        out.append(
+            {
+                "series_id": "mhclg_ta_households",
+                "period_label": f"31 Mar {year}",
+                "ye_march": str(year),
+                "geo_code": code,
+                "geo_name": name,
+                "geo_type": "lad",
+                "value": str(int(round(value))),
+                "unit": "households",
+                "source_id": "mhclg_homelessness_la",
+            }
+        )
+    out.sort(key=lambda row: row["geo_name"])
+    _write_csv(CANONICAL / "mhclg_ta_lad.csv", out)
+    return out
+
+
+def extract_overcrowd_birth(path: Path | None = None) -> dict:
+    path = path or RAW / "ons-overcrowding-household-characteristics-2021.xlsx"
+    rows = read_xlsx_sheet(path, "9")
+    groups = []
+    for row in rows:
+        if (row.get("A") or "") != "E92000001":
+            continue
+        mix_id = _birth_mix_id(row.get("C") or "")
+        if not mix_id:
+            continue
+        crowded = _numeric(row.get("D") or "") or 0.0
+        standard = _numeric(row.get("E") or "") or 0.0
+        plus1 = _numeric(row.get("F") or "") or 0.0
+        plus2 = _numeric(row.get("G") or "") or 0.0
+        total = crowded + standard + plus1 + plus2
+        groups.append(
+            {
+                "id": mix_id,
+                "label": BIRTH_MIX_LABELS[mix_id],
+                "overcrowded": int(round(crowded)),
+                "households": int(round(total)),
+                "share": round(100.0 * crowded / total, 1) if total else None,
+            }
+        )
+    order = {key: i for i, key in enumerate(("uk", "outside", "mixed"))}
+    groups.sort(key=lambda row: order.get(row["id"], 9))
+    snapshot = {
+        "year": "2021",
+        "geo_name": "England",
+        "note": (
+            "Census Day 21 March 2021. Occupancy rating of −1 or fewer bedrooms than the bedroom standard. "
+            "Households, not people. Country of birth of household members is not immigration status."
+        ),
+        "groups": groups,
+    }
+    dump_json(CANONICAL / "census_overcrowd_birth_snapshot.json", snapshot)
+    return snapshot
+
+
+def _write_dfe_rows(
+    path: Path,
+    by_series: dict[str, dict[int, float]],
+    source_id: str,
+    period: str,
+    units: dict[str, str],
+) -> list[dict]:
+    out = []
+    for series_id, by_year in by_series.items():
+        unit = units[series_id]
+        for year in sorted(by_year):
+            value = by_year[year]
+            if period.startswith("AY"):
+                label = f"AY {year - 1}/{str(year)[2:]}"
+            elif "{start}" in period:
+                label = period.format(start=year - 1, end=str(year)[2:], year=year)
+            else:
+                label = period.format(year=year)
+            if unit == "people":
+                text = str(int(round(value)))
+            elif unit == "percent":
+                text = str(value)
+            else:
+                text = str(value)
+            out.append(
+                {
+                    "series_id": series_id,
+                    "period_label": label,
+                    "ye_march": str(year),
+                    "geo_code": "E92000001",
+                    "geo_name": "England",
+                    "geo_type": "country",
+                    "value": text,
+                    "unit": unit,
+                    "source_id": source_id,
+                }
+            )
+    out.sort(key=lambda row: (row["series_id"], int(row["ye_march"])))
+    _write_csv(path, out)
+    return out
+
+
+def _write_csv(path: Path, rows: list[dict]) -> None:
+    if not rows:
+        raise ValueError(f"No rows to write for {path}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()))
+        writer.writeheader()
+        writer.writerows(rows)

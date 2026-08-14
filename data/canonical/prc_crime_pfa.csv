@@ -1,0 +1,617 @@
+series_id,period_label,ye_march,geo_code,geo_name,geo_type,value,unit,source_id
+prc_crime_excl_fraud,2012/13,2013,,Avon and Somerset,pfa,97857,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Bedfordshire,pfa,35142,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,British Transport Police,pfa,51677,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Cambridgeshire,pfa,45592,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Cheshire,pfa,56604,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Cleveland,pfa,39241,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Cumbria,pfa,22955,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Derbyshire,pfa,50831,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Devon and Cornwall,pfa,84007,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Dorset,pfa,39758,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Durham,pfa,29843,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Dyfed-Powys,pfa,18714,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Essex,pfa,98634,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Gloucestershire,pfa,29589,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Greater Manchester,pfa,180396,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Gwent,pfa,33917,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Hampshire,pfa,107051,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Hertfordshire,pfa,52137,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Humberside,pfa,62845,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Kent,pfa,98385,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Lancashire,pfa,92357,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Leicestershire,pfa,58342,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Lincolnshire,pfa,37144,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,"London, City of",pfa,5491,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Merseyside,pfa,89836,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Metropolitan Police,pfa,743833,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Norfolk,pfa,37806,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,North Wales,pfa,37655,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,North Yorkshire,pfa,34500,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Northamptonshire,pfa,46305,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Northumbria,pfa,66922,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Nottinghamshire,pfa,67543,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,South Wales,pfa,83885,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,South Yorkshire,pfa,92628,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Staffordshire,pfa,58096,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Suffolk,pfa,39307,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Surrey,pfa,51789,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Sussex,pfa,89390,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Thames Valley,pfa,131764,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Warwickshire,pfa,29146,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,West Mercia,pfa,59535,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,West Midlands,pfa,168770,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,West Yorkshire,pfa,162438,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2012/13,2013,,Wiltshire,pfa,33511,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Avon and Somerset,pfa,96867,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Bedfordshire,pfa,36262,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,British Transport Police,pfa,49130,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Cambridgeshire,pfa,43970,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Cheshire,pfa,55501,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Cleveland,pfa,38973,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Cumbria,pfa,23998,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Derbyshire,pfa,52538,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Devon and Cornwall,pfa,85207,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Dorset,pfa,37212,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Durham,pfa,32806,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Dyfed-Powys,pfa,18618,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Essex,pfa,99346,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Gloucestershire,pfa,29480,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Greater Manchester,pfa,181827,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Gwent,pfa,35397,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Hampshire,pfa,102828,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Hertfordshire,pfa,51358,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Humberside,pfa,65908,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Kent,pfa,108870,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Lancashire,pfa,95372,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Leicestershire,pfa,60834,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Lincolnshire,pfa,35974,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,"London, City of",pfa,5441,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Merseyside,pfa,93348,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Metropolitan Police,pfa,698729,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Norfolk,pfa,38060,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,North Wales,pfa,36540,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,North Yorkshire,pfa,34449,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Northamptonshire,pfa,40898,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Northumbria,pfa,70078,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Nottinghamshire,pfa,68519,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,South Wales,pfa,82133,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,South Yorkshire,pfa,91682,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Staffordshire,pfa,59384,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Suffolk,pfa,36441,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Surrey,pfa,48486,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Sussex,pfa,83393,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Thames Valley,pfa,127431,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Warwickshire,pfa,28377,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,West Mercia,pfa,58014,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,West Midlands,pfa,174524,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,West Yorkshire,pfa,159513,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2013/14,2014,,Wiltshire,pfa,32829,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Avon and Somerset,pfa,97989,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Bedfordshire,pfa,39105,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,British Transport Police,pfa,44949,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Cambridgeshire,pfa,46321,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Cheshire,pfa,53647,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Cleveland,pfa,42041,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Cumbria,pfa,24842,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Derbyshire,pfa,51701,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Devon and Cornwall,pfa,80243,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Dorset,pfa,36082,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Durham,pfa,32924,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Dyfed-Powys,pfa,18975,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Essex,pfa,99740,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Gloucestershire,pfa,29247,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Greater Manchester,pfa,200280,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Gwent,pfa,36490,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Hampshire,pfa,111836,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Hertfordshire,pfa,56598,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Humberside,pfa,66313,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Kent,pfa,110287,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Lancashire,pfa,92559,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Leicestershire,pfa,59220,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Lincolnshire,pfa,35255,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,"London, City of",pfa,5318,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Merseyside,pfa,97244,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Metropolitan Police,pfa,700886,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Norfolk,pfa,44175,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,North Wales,pfa,36743,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,North Yorkshire,pfa,34617,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Northamptonshire,pfa,45930,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Northumbria,pfa,72881,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Nottinghamshire,pfa,72447,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,South Wales,pfa,89388,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,South Yorkshire,pfa,93466,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Staffordshire,pfa,60763,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Suffolk,pfa,38000,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Surrey,pfa,50339,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Sussex,pfa,90407,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Thames Valley,pfa,120942,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Warwickshire,pfa,27294,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,West Mercia,pfa,60763,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,West Midlands,pfa,176280,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,West Yorkshire,pfa,157811,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2014/15,2015,,Wiltshire,pfa,32214,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Avon and Somerset,pfa,119775,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Bedfordshire,pfa,40682,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,British Transport Police,pfa,46659,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Cambridgeshire,pfa,48574,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Cheshire,pfa,52762,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Cleveland,pfa,47976,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Cumbria,pfa,25977,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Derbyshire,pfa,52903,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Devon and Cornwall,pfa,77078,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Dorset,pfa,41590,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Durham,pfa,36459,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Dyfed-Powys,pfa,21448,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Essex,pfa,111022,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Gloucestershire,pfa,29929,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Greater Manchester,pfa,224751,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Gwent,pfa,37639,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Hampshire,pfa,132596,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Hertfordshire,pfa,63803,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Humberside,pfa,69201,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Kent,pfa,112670,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Lancashire,pfa,97745,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Leicestershire,pfa,60747,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Lincolnshire,pfa,35973,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,"London, City of",pfa,5227,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Merseyside,pfa,102351,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Metropolitan Police,pfa,740605,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Norfolk,pfa,47916,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,North Wales,pfa,38700,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,North Yorkshire,pfa,38960,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Northamptonshire,pfa,49195,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Northumbria,pfa,93656,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Nottinghamshire,pfa,72325,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,South Wales,pfa,89286,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,South Yorkshire,pfa,102111,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Staffordshire,pfa,68126,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Suffolk,pfa,44090,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Surrey,pfa,59329,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Sussex,pfa,94985,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Thames Valley,pfa,129525,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Warwickshire,pfa,31558,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,West Mercia,pfa,76290,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,West Midlands,pfa,185634,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,West Yorkshire,pfa,202660,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2015/16,2016,,Wiltshire,pfa,38038,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Avon and Somerset,pfa,139986,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Bedfordshire,pfa,42837,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,British Transport Police,pfa,50455,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Cambridgeshire,pfa,57854,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Cheshire,pfa,65922,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Cleveland,pfa,50657,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Cumbria,pfa,25375,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Derbyshire,pfa,53827,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Devon and Cornwall,pfa,84772,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Dorset,pfa,45221,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Durham,pfa,46608,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Dyfed-Powys,pfa,23379,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Essex,pfa,120658,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Gloucestershire,pfa,31417,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Greater Manchester,pfa,267437,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Gwent,pfa,41036,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Hampshire,pfa,145101,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Hertfordshire,pfa,74046,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Humberside,pfa,77487,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Kent,pfa,128398,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Lancashire,pfa,108328,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Leicestershire,pfa,70422,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Lincolnshire,pfa,37220,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,"London, City of",pfa,5493,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Merseyside,pfa,110029,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Metropolitan Police,pfa,775540,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Norfolk,pfa,50897,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,North Wales,pfa,41164,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,North Yorkshire,pfa,37551,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Northamptonshire,pfa,54399,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Northumbria,pfa,123764,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Nottinghamshire,pfa,82402,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,South Wales,pfa,95072,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,South Yorkshire,pfa,121495,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Staffordshire,pfa,77560,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Suffolk,pfa,45226,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Surrey,pfa,64276,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Sussex,pfa,104833,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Thames Valley,pfa,137906,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Warwickshire,pfa,37325,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,West Mercia,pfa,80803,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,West Midlands,pfa,206630,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,West Yorkshire,pfa,239088,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2016/17,2017,,Wiltshire,pfa,41691,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Avon and Somerset,pfa,140317,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Bedfordshire,pfa,46912,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,British Transport Police,pfa,59438,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Cambridgeshire,pfa,66135,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Cheshire,pfa,87445,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Cleveland,pfa,57131,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Cumbria,pfa,28461,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Derbyshire,pfa,55589,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Devon and Cornwall,pfa,103312,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Dorset,pfa,49874,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Durham,pfa,61371,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Dyfed-Powys,pfa,26773,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Essex,pfa,133940,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Gloucestershire,pfa,34317,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Greater Manchester,pfa,339667,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Gwent,pfa,48817,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Hampshire,pfa,159815,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Hertfordshire,pfa,82659,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Humberside,pfa,86181,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Kent,pfa,176083,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Lancashire,pfa,127409,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Leicestershire,pfa,83869,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Lincolnshire,pfa,40726,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,"London, City of",pfa,5870,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Merseyside,pfa,125637,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Metropolitan Police,pfa,821736,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Norfolk,pfa,56787,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,North Wales,pfa,51629,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,North Yorkshire,pfa,39021,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Northamptonshire,pfa,54760,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Northumbria,pfa,151982,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Nottinghamshire,pfa,97412,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,South Wales,pfa,105157,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,South Yorkshire,pfa,142277,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Staffordshire,pfa,83784,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Suffolk,pfa,53174,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Surrey,pfa,73502,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Sussex,pfa,113349,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Thames Valley,pfa,148710,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Warwickshire,pfa,41604,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,West Mercia,pfa,84496,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,West Midlands,pfa,233688,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,West Yorkshire,pfa,265727,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2017/18,2018,,Wiltshire,pfa,43770,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Avon and Somerset,pfa,137560,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Bedfordshire,pfa,56668,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,British Transport Police,pfa,65982,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Cambridgeshire,pfa,64505,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Cheshire,pfa,94540,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Cleveland,pfa,67227,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Cumbria,pfa,36763,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Derbyshire,pfa,59753,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Devon and Cornwall,pfa,106900,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Dorset,pfa,55404,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Durham,pfa,63793,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Dyfed-Powys,pfa,30386,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Essex,pfa,158463,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Gloucestershire,pfa,35627,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Greater Manchester,pfa,333680,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Gwent,pfa,58486,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Hampshire,pfa,160079,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Hertfordshire,pfa,85748,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Humberside,pfa,102792,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Kent,pfa,200452,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Lancashire,pfa,166063,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Leicestershire,pfa,91810,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Lincolnshire,pfa,52747,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,"London, City of",pfa,7195,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Merseyside,pfa,135697,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Metropolitan Police,pfa,863837,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Norfolk,pfa,61535,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,North Wales,pfa,59831,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,North Yorkshire,pfa,45835,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Northamptonshire,pfa,59239,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Northumbria,pfa,158545,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Nottinghamshire,pfa,107860,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,South Wales,pfa,111814,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,South Yorkshire,pfa,145688,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Staffordshire,pfa,84894,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Suffolk,pfa,54634,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Surrey,pfa,76726,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Sussex,pfa,116914,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Thames Valley,pfa,161517,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Warwickshire,pfa,42172,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,West Mercia,pfa,87140,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,West Midlands,pfa,259932,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,West Yorkshire,pfa,295953,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2018/19,2019,,Wiltshire,pfa,43639,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Avon and Somerset,pfa,141217,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Bedfordshire,pfa,55971,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,British Transport Police,pfa,70774,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Cambridgeshire,pfa,68220,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Cheshire,pfa,94985,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Cleveland,pfa,69378,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Cumbria,pfa,38201,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Derbyshire,pfa,80118,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Devon and Cornwall,pfa,100031,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Dorset,pfa,54452,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Durham,pfa,64474,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Dyfed-Powys,pfa,32289,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Essex,pfa,167128,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Gloucestershire,pfa,41368,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Greater Manchester,pfa,300210,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Gwent,pfa,56643,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Hampshire,pfa,161340,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Hertfordshire,pfa,84297,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Humberside,pfa,99758,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Kent,pfa,190687,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Lancashire,pfa,142230,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Leicestershire,pfa,93476,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Lincolnshire,pfa,59836,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,"London, City of",pfa,8734,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Merseyside,pfa,137651,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Metropolitan Police,pfa,906062,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Norfolk,pfa,65924,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,North Wales,pfa,60611,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,North Yorkshire,pfa,46607,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Northamptonshire,pfa,62928,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Northumbria,pfa,148619,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Nottinghamshire,pfa,107340,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,South Wales,pfa,110917,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,South Yorkshire,pfa,148715,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Staffordshire,pfa,79400,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Suffolk,pfa,56992,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Surrey,pfa,77104,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Sussex,pfa,127832,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Thames Valley,pfa,170699,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Warwickshire,pfa,41981,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,West Mercia,pfa,86875,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,West Midlands,pfa,260839,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,West Yorkshire,pfa,288343,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2019/20,2020,,Wiltshire,pfa,43636,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Avon and Somerset,pfa,121775,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Bedfordshire,pfa,48250,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,British Transport Police,pfa,35604,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Cambridgeshire,pfa,60084,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Cheshire,pfa,83178,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Cleveland,pfa,62323,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Cumbria,pfa,30919,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Derbyshire,pfa,75294,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Devon and Cornwall,pfa,90249,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Dorset,pfa,47418,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Durham,pfa,55786,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Dyfed-Powys,pfa,32221,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Essex,pfa,148586,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Gloucestershire,pfa,37107,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Greater Manchester,pfa,273383,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Gwent,pfa,47922,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Hampshire,pfa,139484,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Hertfordshire,pfa,71378,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Humberside,pfa,85874,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Kent,pfa,167102,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Lancashire,pfa,118908,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Leicestershire,pfa,87210,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Lincolnshire,pfa,49107,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,"London, City of",pfa,3858,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Merseyside,pfa,128854,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Metropolitan Police,pfa,744224,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Norfolk,pfa,62662,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,North Wales,pfa,54980,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,North Yorkshire,pfa,39197,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Northamptonshire,pfa,61223,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Northumbria,pfa,123354,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Nottinghamshire,pfa,85509,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,South Wales,pfa,95221,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,South Yorkshire,pfa,130597,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Staffordshire,pfa,66243,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Suffolk,pfa,48284,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Surrey,pfa,67110,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Sussex,pfa,108246,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Thames Valley,pfa,149726,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Warwickshire,pfa,36692,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,West Mercia,pfa,72915,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,West Midlands,pfa,280732,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,West Yorkshire,pfa,250219,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2020/21,2021,,Wiltshire,pfa,36780,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Avon and Somerset,pfa,140431,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Bedfordshire,pfa,51402,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,British Transport Police,pfa,49528,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Cambridgeshire,pfa,67696,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Cheshire,pfa,90071,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Cleveland,pfa,73322,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Cumbria,pfa,37145,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Derbyshire,pfa,86228,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Devon and Cornwall,pfa,100858,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Dorset,pfa,51466,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Durham,pfa,59056,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Dyfed-Powys,pfa,42350,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Essex,pfa,166849,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Gloucestershire,pfa,47302,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Greater Manchester,pfa,351488,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Gwent,pfa,53554,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Hampshire,pfa,171411,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Hertfordshire,pfa,74533,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Humberside,pfa,91837,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Kent,pfa,180826,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Lancashire,pfa,137278,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Leicestershire,pfa,100581,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Lincolnshire,pfa,54467,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,"London, City of",pfa,6312,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Merseyside,pfa,165714,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Metropolitan Police,pfa,830824,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Norfolk,pfa,69212,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,North Wales,pfa,67760,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,North Yorkshire,pfa,47016,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Northamptonshire,pfa,61743,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Northumbria,pfa,135448,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Nottinghamshire,pfa,99632,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,South Wales,pfa,104219,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,South Yorkshire,pfa,148587,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Staffordshire,pfa,69758,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Suffolk,pfa,50689,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Surrey,pfa,72280,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Sussex,pfa,120099,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Thames Valley,pfa,174909,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Warwickshire,pfa,40120,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,West Mercia,pfa,87131,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,West Midlands,pfa,359437,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,West Yorkshire,pfa,294284,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2021/22,2022,,Wiltshire,pfa,41694,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Avon and Somerset,pfa,142183,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Bedfordshire,pfa,50862,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,British Transport Police,pfa,65433,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Cambridgeshire,pfa,71472,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Cheshire,pfa,86580,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Cleveland,pfa,83880,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Cumbria,pfa,38877,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Derbyshire,pfa,86228,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Devon and Cornwall,pfa,101582,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Dorset,pfa,52740,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Durham,pfa,63999,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Dyfed-Powys,pfa,44970,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Essex,pfa,164209,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Gloucestershire,pfa,57664,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Greater Manchester,pfa,371707,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Gwent,pfa,58366,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Hampshire,pfa,175165,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Hertfordshire,pfa,76153,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Humberside,pfa,101234,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Kent,pfa,175136,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Lancashire,pfa,131268,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Leicestershire,pfa,105852,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Lincolnshire,pfa,58778,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,"London, City of",pfa,7664,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Merseyside,pfa,169247,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Metropolitan Police,pfa,881856,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Norfolk,pfa,67244,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,North Wales,pfa,63909,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,North Yorkshire,pfa,49203,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Northamptonshire,pfa,63820,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Northumbria,pfa,142233,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Nottinghamshire,pfa,105091,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,South Wales,pfa,106687,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,South Yorkshire,pfa,160487,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Staffordshire,pfa,97216,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Suffolk,pfa,52167,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Surrey,pfa,74087,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Sussex,pfa,129428,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Thames Valley,pfa,181952,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Warwickshire,pfa,41841,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,West Mercia,pfa,94887,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,West Midlands,pfa,365882,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,West Yorkshire,pfa,314540,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2022/23,2023,,Wiltshire,pfa,44262,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Avon and Somerset,pfa,150861,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Bedfordshire,pfa,50072,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,British Transport Police,pfa,78014,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Cambridgeshire,pfa,68875,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Cheshire,pfa,78869,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Cleveland,pfa,75909,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Cumbria,pfa,35561,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Derbyshire,pfa,88949,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Devon and Cornwall,pfa,108740,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Dorset,pfa,51860,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Durham,pfa,64228,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Dyfed-Powys,pfa,37130,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Essex,pfa,154248,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Gloucestershire,pfa,52429,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Greater Manchester,pfa,342147,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Gwent,pfa,56324,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Hampshire,pfa,159931,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Hertfordshire,pfa,74478,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Humberside,pfa,99048,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Kent,pfa,166114,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Lancashire,pfa,129105,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Leicestershire,pfa,99929,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Lincolnshire,pfa,55171,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,"London, City of",pfa,8783,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Merseyside,pfa,145284,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Metropolitan Police,pfa,931638,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Norfolk,pfa,59566,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,North Wales,pfa,55928,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,North Yorkshire,pfa,47502,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Northamptonshire,pfa,60169,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Northumbria,pfa,143578,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Nottinghamshire,pfa,101876,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,South Wales,pfa,113568,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,South Yorkshire,pfa,154820,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Staffordshire,pfa,86094,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Suffolk,pfa,45965,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Surrey,pfa,75146,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Sussex,pfa,135937,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Thames Valley,pfa,174087,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Warwickshire,pfa,39776,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,West Mercia,pfa,86478,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,West Midlands,pfa,328104,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,West Yorkshire,pfa,289841,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2023/24,2024,,Wiltshire,pfa,40728,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Avon and Somerset,pfa,168350,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Bedfordshire,pfa,52034,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,British Transport Police,pfa,81991,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Cambridgeshire,pfa,67702,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Cheshire,pfa,78370,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Cleveland,pfa,71358,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Cumbria,pfa,37028,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Derbyshire,pfa,84583,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Devon and Cornwall,pfa,121659,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Dorset,pfa,51123,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Durham,pfa,59356,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Dyfed-Powys,pfa,37885,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Essex,pfa,144427,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Gloucestershire,pfa,45840,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Greater Manchester,pfa,318647,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Gwent,pfa,57822,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Hampshire,pfa,154841,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Hertfordshire,pfa,82310,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Humberside,pfa,93719,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Kent,pfa,162051,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Lancashire,pfa,128999,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Leicestershire,pfa,95194,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Lincolnshire,pfa,54894,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,"London, City of",pfa,9184,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Merseyside,pfa,135001,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Metropolitan Police,pfa,944158,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Norfolk,pfa,59547,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,North Wales,pfa,53148,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,North Yorkshire,pfa,45024,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Northamptonshire,pfa,59290,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Northumbria,pfa,137907,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Nottinghamshire,pfa,98118,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,South Wales,pfa,110099,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,South Yorkshire,pfa,149363,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Staffordshire,pfa,86285,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Suffolk,pfa,44509,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Surrey,pfa,73764,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Sussex,pfa,135289,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Thames Valley,pfa,172264,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Warwickshire,pfa,39539,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,West Mercia,pfa,80759,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,West Midlands,pfa,308494,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,West Yorkshire,pfa,275211,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2024/25,2025,,Wiltshire,pfa,40297,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Avon and Somerset,pfa,175347,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Bedfordshire,pfa,51458,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,British Transport Police,pfa,91298,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Cambridgeshire,pfa,69372,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Cheshire,pfa,77061,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Cleveland,pfa,74091,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Cumbria,pfa,36258,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Derbyshire,pfa,85805,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Devon and Cornwall,pfa,122351,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Dorset,pfa,47076,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Durham,pfa,59558,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Dyfed-Powys,pfa,35875,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Essex,pfa,143105,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Gloucestershire,pfa,45020,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Greater Manchester,pfa,312081,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Gwent,pfa,56970,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Hampshire,pfa,151788,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Hertfordshire,pfa,84238,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Humberside,pfa,92826,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Kent,pfa,154163,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Lancashire,pfa,128460,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Leicestershire,pfa,89771,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Lincolnshire,pfa,53664,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,"London, City of",pfa,8731,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Merseyside,pfa,137975,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Metropolitan Police,pfa,916963,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Norfolk,pfa,57814,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,North Wales,pfa,52435,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,North Yorkshire,pfa,44035,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Northamptonshire,pfa,57243,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Northumbria,pfa,136332,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Nottinghamshire,pfa,101425,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,South Wales,pfa,106881,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,South Yorkshire,pfa,145338,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Staffordshire,pfa,88410,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Suffolk,pfa,44078,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Surrey,pfa,74197,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Sussex,pfa,130298,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Thames Valley,pfa,169175,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Warwickshire,pfa,39558,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,West Mercia,pfa,79871,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,West Midlands,pfa,301020,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,West Yorkshire,pfa,262745,recorded_offences,ho_prc_pfa
+prc_crime_excl_fraud,2025/26,2026,,Wiltshire,pfa,43053,recorded_offences,ho_prc_pfa

@@ -1,0 +1,113 @@
+from __future__ import annotations
+
+import argparse
+
+from .catalog import RAW, fetch_active
+from .extract import (
+    extract_asylum_support,
+    extract_csew,
+    extract_ho_spend,
+    extract_illegal_entry,
+    extract_ltim_ye_march,
+    extract_prc_csa,
+    extract_prc_csp,
+    extract_prison,
+    extract_uc_immigration,
+    extract_visas,
+    extract_hmrc_paye,
+    extract_awe,
+    extract_dwp_expenditure,
+    extract_dfe_pupils,
+    extract_dfe_ks4,
+    extract_dfe_capacity,
+    extract_community_life,
+    extract_asylum_la,
+    extract_mhclg_homelessness,
+    extract_overcrowd_birth,
+)
+from .extract_places import extract_places
+from .harmonize import harmonize
+
+
+def _extract() -> None:
+    extract_prc_csa()
+    extract_prc_csp()
+    extract_ltim_ye_march()
+    extract_prison()
+    extract_places()
+    extract_csew()
+    extract_visas()
+    extract_illegal_entry()
+    extract_asylum_support()
+    extract_asylum_la()
+    extract_ho_spend()
+    extract_uc_immigration()
+    extract_dwp_expenditure()
+    extract_hmrc_paye()
+    extract_awe()
+    extract_dfe_pupils()
+    extract_dfe_ks4()
+    extract_dfe_capacity()
+    extract_community_life()
+    extract_mhclg_homelessness()
+    extract_overcrowd_birth()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Societal Systems data pipeline")
+    parser.add_argument(
+        "command",
+        choices=["fetch", "extract", "align", "build"],
+        help="fetch sources, extract series, align, or fetch-if-needed then align",
+    )
+    args = parser.parse_args()
+    if args.command == "fetch":
+        fetch_active()
+        return
+    if args.command == "extract":
+        _extract()
+        return
+    if args.command == "align":
+        payload = harmonize()
+    else:
+        needed = [
+            "prc-pfa-mar2013-onwards.ods",
+            "prc-csp-mar2021-mar2026.ods",
+            "ons-ltim.xlsx",
+            "prison-population-2025.ods",
+            "prison-population-31-Mar-2026.ods",
+            "lad-csp-pfa-april2025.csv",
+            "mye-ew-2011-2025.xlsx",
+            "census-ts012-ltla.csv",
+            "dfe-cin-assessment-factors.zip",
+            "csew-sexual-ye-march-2025.xlsx",
+            "entry-clearance-visa-outcomes-mar-2026.xlsx",
+            "illegal-entry-routes-dataset-mar-2026.xlsx",
+            "asylum-support-mar-2026.xlsx",
+            "support-local-authority-datasets-mar-2026.xlsx",
+            "lad-ctyua-april2025.csv",
+            "ho-core-data-2026.xlsx",
+            "uc-immigration-feb-2026.ods",
+            "dwp-benefit-expenditure-spring-2026.ods",
+            "hmrc-paye-nationality.ods",
+            "ons-awe.csv",
+            "dfe-pupils-2025-26.zip",
+            "dfe-ks4-2024-25.zip",
+            "dfe-school-capacity-2024-25.zip",
+            "community-life-survey-2024-25.ods",
+            "mhclg-homelessness-england-live-tables.ods",
+            "mhclg-homelessness-la-jan-mar.ods",
+            "census-ts052-ltla.csv",
+            "ons-overcrowding-household-characteristics-2021.xlsx",
+        ]
+        if any(not (RAW / name).exists() for name in needed):
+            fetch_active()
+        _extract()
+        payload = harmonize()
+    years = payload["alignment"]["overlap_years"]
+    print(f"aligned {len(years)} years ending March {years[0]}–{years[-1]}")
+    print("association", payload["association"])
+
+
+if __name__ == "__main__":
+    main()

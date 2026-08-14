@@ -1,0 +1,3112 @@
+from __future__ import annotations
+
+import csv
+import json
+import re
+import statistics
+from collections import defaultdict
+from pathlib import Path
+
+from .catalog import CANONICAL, RAW, WEB_DATA, norm_force
+from .tables import dump_json
+
+STARTER_LEFT = "prc_crime_excl_fraud"
+STARTER_RIGHT = "ltim_net"
+
+PAIRS = [
+    {
+        "id": "crime_vs_migration",
+        "x": "ltim_net",
+        "y": "prc_crime_excl_fraud",
+        "title": "Recorded crime × net migration",
+        "why": "All police-recorded crime except fraud. Fraud is collected separately. Matching year-to-year changes is still not a cause.",
+    },
+    {
+        "id": "violence_vs_migration",
+        "x": "ltim_net",
+        "y": "prc_violence",
+        "title": "Violence × net migration",
+        "why": "The largest harm group inside recorded crime. Still recording, not prevalence.",
+    },
+    {
+        "id": "theft_vs_migration",
+        "x": "ltim_net",
+        "y": "prc_theft",
+        "title": "Theft × net migration",
+        "why": "The other large volume group. If crime ‘went up’, theft often did the opposite.",
+    },
+    {
+        "id": "sexual_vs_migration",
+        "x": "ltim_net",
+        "y": "prc_sexual_all",
+        "title": "Sexual offences × net migration",
+        "why": "All police-recorded sexual offences, any age. Matching year-to-year changes is still not a cause.",
+    },
+    {
+        "id": "csew_vs_migration",
+        "x": "ltim_net",
+        "y": "csew_sexual_assault",
+        "title": "Adult sexual assault × net migration",
+        "why": "Crime Survey prevalence among adults 16–59, not a police count and not children.",
+    },
+    {
+        "id": "rape_vs_migration",
+        "x": "ltim_net",
+        "y": "prc_rape_adult",
+        "title": "Recorded rape × net migration",
+        "why": "Police-recorded rape of a person aged 16+. Recording, not the Crime Survey, and not convictions.",
+        "chapter": "crime",
+    },
+    {
+        "id": "csew_rape_vs_migration",
+        "x": "ltim_net",
+        "y": "csew_rape",
+        "title": "Crime Survey rape × net migration",
+        "why": "Share of adults 16–59 who say they were raped in the last year, whether or not they told the police. Not a court finding.",
+        "chapter": "crime",
+    },
+    {
+        "id": "csa_vs_migration",
+        "x": "ltim_net",
+        "y": "prc_csa_contact",
+        "title": "Child sexual offences × net migration",
+        "why": "The child-named subset of sexual offences. Matching year-to-year changes is still not a cause.",
+    },
+    {
+        "id": "csa_vs_sex_prison",
+        "x": "prc_csa_contact",
+        "y": "oms_prison_sexual_sentenced",
+        "title": "Child sexual offences × sex-offence prisoners",
+        "why": "Same broad subject, different stage: police records versus people already in prison. A delay is normal.",
+    },
+    {
+        "id": "migration_vs_fno",
+        "x": "ltim_net",
+        "y": "oms_prison_foreign",
+        "title": "Net migration × non-British prisoners",
+        "why": "Arrivals this year versus people already in prison who are not British. Those are not the same thing as ‘illegal immigration’.",
+    },
+    {
+        "id": "prison_vs_sex_prison",
+        "x": "oms_prison_total",
+        "y": "oms_prison_sexual_sentenced",
+        "title": "All prisoners × sex-offence prisoners",
+        "why": "Does the sex-crime prison count just follow the size of the whole prison population?",
+    },
+    {
+        "id": "csa_vs_cin",
+        "x": "prc_csa_contact",
+        "y": "dfe_cin_sexual_abuse",
+        "title": "Police-recorded CSA × children assessed with sexual abuse",
+        "why": "Police records versus children’s social care in England. Same subject, different door into the system.",
+    },
+    {
+        "id": "csa_vs_cin_cse",
+        "x": "prc_csa_contact",
+        "y": "dfe_cin_cse",
+        "title": "Police-recorded CSA × children assessed with CSE",
+        "why": "Exploitation is a factor, not a subset you can add to sexual abuse. Children can have both.",
+    },
+    {
+        "id": "csa_vs_cpp",
+        "x": "prc_csa_contact",
+        "y": "dfe_cpp_sexual",
+        "title": "Police-recorded CSA × child protection plans (sexual)",
+        "why": "A later social-care stage: children starting a plan whose initial category is sexual abuse.",
+    },
+    {
+        "id": "csa_vs_csew",
+        "x": "prc_csa_contact",
+        "y": "csew_sexual_assault",
+        "title": "Police-recorded CSA × adult sexual-assault prevalence",
+        "why": "Recording versus the Crime Survey. CSEW is adults 16–59, not children. If they diverge, recording is a suspect.",
+    },
+    {
+        "id": "migration_vs_visas",
+        "x": "ltim_net",
+        "y": "ho_visas_non_visit",
+        "title": "Net migration × legal visa grants",
+        "why": "ONS long-term flows versus Home Office entry-clearance grants. Visas are not net migration and not a resident stock.",
+    },
+    {
+        "id": "migration_vs_detections",
+        "x": "ltim_net",
+        "y": "ho_illegal_entry",
+        "title": "Net migration × detected illegal entry",
+        "why": "Detections on or shortly after arrival, not the stock of people here without permission.",
+        "chapter": "crime",
+    },
+    {
+        "id": "asylum_vs_migration",
+        "x": "ltim_net",
+        "y": "ho_asylum_supported",
+        "title": "Net migration × people on asylum support",
+        "why": "Long-term net migration versus people housed or given subsistence by the Home Office at 31 March. Not a tax total.",
+        "chapter": "money",
+    },
+    {
+        "id": "asylum_vs_detections",
+        "x": "ho_illegal_entry",
+        "y": "ho_asylum_supported",
+        "title": "Detected illegal entry × people on asylum support",
+        "why": "Some asylum claimants arrived on small boats; some first entered on a visa. Support is not the illegal-population stock.",
+        "chapter": "money",
+    },
+    {
+        "id": "uk_jobs_vs_migration",
+        "x": "ltim_net",
+        "y": "hmrc_paye_uk",
+        "title": "Net migration × UK-national payroll jobs",
+        "why": "PAYE employments with UK nationality at National Insurance registration. Jobs, not people, and not immigration status.",
+        "chapter": "work",
+    },
+    {
+        "id": "nonuk_jobs_vs_migration",
+        "x": "ltim_net",
+        "y": "hmrc_paye_nonuk",
+        "title": "Net migration × non-UK-national payroll jobs",
+        "why": "EU plus non-EU nationality at NI registration. Naturalisation is not updated, so non-UK runs high.",
+        "chapter": "work",
+    },
+    {
+        "id": "wages_vs_migration",
+        "x": "ltim_net",
+        "y": "awe_real_regular",
+        "title": "Net migration × real regular weekly pay",
+        "why": "Whole-economy Average Weekly Earnings in real terms, Great Britain. Not pay by immigration status.",
+        "chapter": "work",
+    },
+    {
+        "id": "work_visas_vs_migration",
+        "x": "ltim_net",
+        "y": "ho_visas_work",
+        "title": "Net migration × work visa grants",
+        "why": "Entry-clearance work visas granted. Not net migration and not a count of people in work.",
+        "chapter": "work",
+    },
+    {
+        "id": "uc_cta_vs_migration",
+        "x": "ltim_net",
+        "y": "uc_cta",
+        "title": "Net migration × Universal Credit, UK/Ireland/right of abode",
+        "why": "People on UC with Common Travel Area status, February in Great Britain. Not pounds, and not this year’s arrivals.",
+        "chapter": "benefits",
+    },
+    {
+        "id": "uc_other_vs_migration",
+        "x": "ltim_net",
+        "y": "uc_not_cta",
+        "title": "Net migration × Universal Credit, other recorded status",
+        "why": "EU settled status, indefinite leave, refugees and other recorded statuses. Not people here illegally.",
+        "chapter": "benefits",
+    },
+    {
+        "id": "dwp_bill_vs_migration",
+        "x": "ltim_net",
+        "y": "dwp_total_spend",
+        "title": "Net migration × total benefit expenditure",
+        "why": "DWP Table 1a outturn, Great Britain, pounds. Not split by immigration status.",
+        "chapter": "benefits",
+    },
+    {
+        "id": "uc_spend_vs_migration",
+        "x": "ltim_net",
+        "y": "dwp_uc_spend",
+        "title": "Net migration × Universal Credit expenditure",
+        "why": "The DWP bill for Universal Credit, not a split by who claimed it.",
+        "chapter": "benefits",
+    },
+    {
+        "id": "eal_share_vs_migration",
+        "x": "ltim_net",
+        "y": "dfe_eal_share",
+        "title": "Net migration × pupils with English as an additional language",
+        "why": "Share of pupils whose first language is other than English, January census, England. A language flag, not immigration status.",
+        "chapter": "schools",
+    },
+    {
+        "id": "excess_vs_migration",
+        "x": "ltim_net",
+        "y": "dfe_capacity_excess",
+        "title": "Net migration × pupils in excess of school capacity",
+        "why": "Pupils in places that exceed reported capacity, 1 May, England. Not overcrowding, and not a migrant-pupil count.",
+        "chapter": "schools",
+    },
+    {
+        "id": "belonging_vs_migration",
+        "x": "ltim_net",
+        "y": "cls_belonging",
+        "title": "Net migration × belonging to the neighbourhood",
+        "why": "Share of adults in England who feel they belong very or fairly strongly to their immediate neighbourhood. Not an immigration question.",
+        "chapter": "cohesion",
+    },
+    {
+        "id": "get_along_vs_migration",
+        "x": "ltim_net",
+        "y": "cls_get_along",
+        "title": "Net migration × people from different backgrounds get on well",
+        "why": "The Community Life cohesion question. Different backgrounds is not immigration status. England, adults 16+.",
+        "chapter": "cohesion",
+    },
+    {
+        "id": "trust_vs_migration",
+        "x": "ltim_net",
+        "y": "cls_trust",
+        "title": "Net migration × many neighbours can be trusted",
+        "why": "Share who say many people in the neighbourhood can be trusted. Not a migrant-trust series.",
+        "chapter": "cohesion",
+    },
+    {
+        "id": "ta_vs_migration",
+        "x": "ltim_net",
+        "y": "mhclg_ta_households",
+        "title": "Net migration × households in temporary accommodation",
+        "why": "Long-term net migration versus households English councils were housing in temporary accommodation on 31 March. Households, not people, and not Home Office asylum hotels.",
+        "chapter": "housing",
+    },
+    {
+        "id": "duty_vs_migration",
+        "x": "ltim_net",
+        "y": "mhclg_homeless_duty",
+        "title": "Net migration × households owed a homelessness duty",
+        "why": "Households assessed as owed a prevention or relief duty in the financial year. A flow of duties, not the 31 March stock, and not immigration status.",
+        "chapter": "housing",
+    },
+]
+
+PATTERNS = [
+    {
+        "id": "crime_mix",
+        "layer": "overall",
+        "title": "Recorded crime is not one climb.",
+        "why": "Violence rose. Theft fell, then recovered. Sexual offences rose harder than the total. A single ‘crime went up’ line hides that mix. Fraud is left out of the total because it is collected separately.",
+        "index_year": "2013",
+        "series_ids": ["prc_crime_excl_fraud", "prc_violence", "prc_theft", "prc_sexual_all"],
+    },
+    {
+        "id": "doors",
+        "layer": "csa",
+        "title": "Police recording climbed. Two social-care counts fell.",
+        "why": "Year-to-year wiggles can still match while the long runs go opposite ways. These are different doors into the system, not one prevalence series. CSE is not added to sexual abuse.",
+        "index_year": "2016",
+        "series_ids": [
+            "prc_csa_contact",
+            "dfe_cin_sexual_abuse",
+            "dfe_cin_cse",
+            "dfe_cpp_sexual",
+        ],
+    },
+    {
+        "id": "recording",
+        "layer": "sexual",
+        "title": "Police recording climbed. Adult survey prevalence did not.",
+        "why": "Sexual offences here are all ages. CSA is the child-named subset. The Crime Survey is adults aged 16–59, not children. If recorded crime more than doubles and survey prevalence barely moves, recording and reporting are in the mix. A hole in 2021–22 is the paused survey, not a zero year.",
+        "index_year": "2013",
+        "series_ids": ["prc_sexual_all", "prc_csa_contact", "csew_sexual_assault"],
+    },
+    {
+        "id": "rape_stages",
+        "layer": "sexual",
+        "title": "Recorded rape climbed. The adult survey of rape did not climb with it.",
+        "why": "Recorded rape is police writing-down of rape of a person aged 16+. The Crime Survey is the share of adults 16–59 who say they were raped in the last year, whether or not they told the police. A hole in 2021–22 is the paused survey. Neither series is convictions, and neither names the offender’s immigration status.",
+        "index_year": "2013",
+        "series_ids": ["prc_rape_adult", "csew_rape"],
+    },
+    {
+        "id": "inflows",
+        "layer": "overall",
+        "title": "Visa grants and net migration share a spike. Detections are a different object.",
+        "why": "Legal grants are not long-term net migration, and detections are not the stock of people here without permission. Indexed from 2019, the first complete March year for detections.",
+        "index_year": "2019",
+        "series_ids": ["ltim_net", "ho_visas_non_visit", "ho_illegal_entry"],
+    },
+    {
+        "id": "asylum_support",
+        "layer": "housing",
+        "title": "People on Home Office asylum support climbed. That is not council housing.",
+        "why": "A stock at 31 March: Section 95, 98 and 4. Indexed from 2014. Detections are a flow of people found on or shortly after arrival, not this stock. Hotels are a later label.",
+        "index_year": "2014",
+        "series_ids": ["ho_asylum_supported", "ltim_net"],
+    },
+    {
+        "id": "asylum_hotels",
+        "layer": "housing",
+        "title": "Hotel use peaked, then fell. People on support did not disappear.",
+        "why": "Hotels are ‘Contingency Accommodation - Hotel’ from 2023. Earlier years do not use that label, so this is not ‘zero hotels before 2023’.",
+        "index_year": "2023",
+        "series_ids": ["ho_asylum_hotels", "ho_asylum_supported"],
+    },
+    {
+        "id": "ho_spend",
+        "layer": "spend",
+        "title": "Asylum support is a large Home Office bill. It is not all UK tax.",
+        "why": "Resource DEL outturn in £ million. ASRA is asylum support, resettlement and accommodation — not hotels only. Enforcement and Border Force are separate lines from 2023-24 after a reorganisation. Indexed from 2024, the first ASRA year.",
+        "index_year": "2024",
+        "series_ids": ["ho_asra_spend", "ho_enforcement_spend", "ho_border_force_spend", "ho_resource_del"],
+    },
+    {
+        "id": "uc_status",
+        "layer": "caseload",
+        "title": "Most people on Universal Credit are British, Irish, or have right of abode.",
+        "why": "People, not pounds. Great Britain. February each year, lined up with year ending March. ‘Not CTA’ is everyone with a recorded status other than UK/Ireland/right of abode — including EU settled status and indefinite leave. It is not people here illegally.",
+        "index_year": "2023",
+        "series_ids": ["uc_cta", "uc_not_cta", "uc_refugee", "uc_euss"],
+    },
+    {
+        "id": "uc_share",
+        "layer": "caseload",
+        "title": "The CTA share of Universal Credit stayed high as the caseload grew.",
+        "why": "Share of people with a recorded status. Not pounds. Indexed from 2023, the first February in the file.",
+        "index_year": "2023",
+        "series_ids": ["uc_cta_share", "uc_not_cta_share"],
+    },
+    {
+        "id": "dwp_bill",
+        "layer": "bill",
+        "title": "The benefits bill is mostly State Pension. Universal Credit is the working-age object we can split by status — as people, not pounds.",
+        "why": "Outturn, £ million, Great Britain. Not by immigration status. Forecasts are left out. Last complete year is 2024-25. Universal Credit and PIP are left off this indexed panel because they are rollouts, not a migrant split. Indexed from 2015.",
+        "index_year": "2015",
+        "series_ids": ["dwp_total_spend", "dwp_pension_spend"],
+    },
+    {
+        "id": "paye_jobs",
+        "layer": "jobs",
+        "title": "UK-national payroll jobs did not collapse as non-UK jobs rose.",
+        "why": "PAYE employments, March each year. Nationality at National Insurance registration, not immigration status. EU and non-EU are HMRC aggregates. Indexed from 2015, the first March in the file. COVID is a hole in 2021, not a social law.",
+        "index_year": "2015",
+        "series_ids": ["hmrc_paye_uk", "hmrc_paye_eu", "hmrc_paye_noneu", "hmrc_paye_nonuk"],
+    },
+    {
+        "id": "wages",
+        "layer": "wages",
+        "title": "Real weekly pay moved. Median payroll pay rose in cash for UK and non-EU alike.",
+        "why": "Average Weekly Earnings are the whole economy, Great Britain, not a migrant wage. HMRC medians are monthly pay on payroll, by nationality at NI registration. Indexed from 2015.",
+        "index_year": "2015",
+        "series_ids": ["awe_real_regular", "hmrc_median_uk", "hmrc_median_noneu"],
+    },
+    {
+        "id": "work_visas",
+        "layer": "visas",
+        "title": "Work visa grants spiked, then fell. That is not the payroll stock.",
+        "why": "Entry-clearance work visas are a flow of permissions. PAYE non-EU employments are jobs already on payroll. Indexed from 2015.",
+        "index_year": "2015",
+        "series_ids": ["ho_visas_work", "hmrc_paye_noneu", "ltim_net"],
+    },
+    {
+        "id": "eal_language",
+        "layer": "language",
+        "title": "English as an additional language rose slowly. That is a language flag, not immigration.",
+        "why": "Share of pupils, January census, England. Independent schools are excluded. Language data before 2017/18 covered compulsory school age only, so this panel starts in 2018. DfE says this is not a good proxy for recent immigration.",
+        "index_year": "2018",
+        "series_ids": ["dfe_eal_share", "dfe_eal_headcount"],
+    },
+    {
+        "id": "school_capacity",
+        "layer": "capacity",
+        "title": "Pupils in excess of capacity are a small leftover. Unfilled places are larger.",
+        "why": "Mainstream state-funded primary and secondary, 1 May, England. Excess is not overcrowding. 2020 is missing because the survey was cancelled. Indexed from 2013.",
+        "index_year": "2013",
+        "series_ids": ["dfe_capacity_excess", "dfe_capacity_on_roll"],
+    },
+    {
+        "id": "ks4_language",
+        "layer": "exams",
+        "title": "Pupils with English as an additional language scored higher on Attainment 8.",
+        "why": "State-funded schools, England. First language is not immigration status. 2020–2022 exams were disrupted; 2019 is the last pre-COVID year on this panel. Grade boundaries moved.",
+        "index_year": "2019",
+        "series_ids": ["dfe_ks4_att8_eal", "dfe_ks4_att8_english"],
+    },
+    {
+        "id": "cls_belonging",
+        "layer": "belonging",
+        "title": "Belonging to the neighbourhood stayed around six in ten.",
+        "why": "Adults 16+ in England. Very or fairly strongly. 2023 is missing because 2022/23 was not published on this timeseries. Method and questionnaire changes mean this is related years, not one clean run.",
+        "index_year": "2019",
+        "series_ids": ["cls_belonging"],
+    },
+    {
+        "id": "cls_backgrounds",
+        "layer": "backgrounds",
+        "title": "Most people still say different backgrounds get on well in their area.",
+        "why": "The official cohesion question. It is not about immigration, visas, or people here without permission. People who say everyone locally is from the same background are excluded from this percentage.",
+        "index_year": "2019",
+        "series_ids": ["cls_get_along"],
+    },
+    {
+        "id": "cls_trust",
+        "layer": "trust",
+        "title": "About four in ten say many people in the neighbourhood can be trusted.",
+        "why": "Neighbourhood trust, not trust in migrants. England, adults 16+. The same 2023 hole as the other Community Life headlines.",
+        "index_year": "2019",
+        "series_ids": ["cls_trust"],
+    },
+    {
+        "id": "ta_stock",
+        "layer": "ta",
+        "title": "Households in temporary accommodation climbed. That is not asylum hotels.",
+        "why": "A 31 March stock of households English councils were housing under a homelessness duty. Indexed from 2019, the first March after H-CLIC replaced P1E. Not Home Office asylum support, not social lettings, and not immigration status.",
+        "index_year": "2019",
+        "series_ids": ["mhclg_ta_households", "ltim_net"],
+    },
+    {
+        "id": "homeless_duty",
+        "layer": "duty",
+        "title": "Households owed a homelessness duty also rose. That is a flow of assessments, not the stock in temporary accommodation.",
+        "why": "Prevention or relief duty owed in the financial year ending March, England. H-CLIC from 2018/19. Not who caused homelessness, and not a migrant-household count.",
+        "index_year": "2019",
+        "series_ids": ["mhclg_homeless_duty"],
+    },
+]
+
+
+def _index_at(values: list[float | None], years: list[str], year: str) -> list[float | None]:
+    try:
+        base = values[years.index(year)]
+    except ValueError:
+        return [None] * len(values)
+    if base is None or base == 0:
+        return [None] * len(values)
+    return [None if v is None else round(100.0 * v / base, 1) for v in values]
+
+
+def _last_present(values: list[float | None], years: list[str]) -> tuple[str, float] | None:
+    for year, value in zip(reversed(years), reversed(values)):
+        if value is not None:
+            return year, value
+    return None
+
+
+def _pattern_payload(spec: dict, series_out: list[dict], years: list[str]) -> dict | None:
+    by_id = {row["id"]: row for row in series_out}
+    rows = []
+    for series_id in spec["series_ids"]:
+        src = by_id.get(series_id)
+        if not src:
+            return None
+        indexed = _index_at(src["values"], years, spec["index_year"])
+        if all(v is None for v in indexed):
+            return None
+        try:
+            start = src["values"][years.index(spec["index_year"])]
+        except ValueError:
+            return None
+        end = _last_present(src["values"], years)
+        if start is None or end is None:
+            return None
+        end_year, end_value = end
+        rows.append(
+            {
+                "id": series_id,
+                "short": src["short"],
+                "unit": src["unit"],
+                "start": start,
+                "end": end_value,
+                "end_year": end_year,
+                "change_pct": round(100.0 * (end_value - start) / abs(start), 1),
+                "index": indexed,
+            }
+        )
+    return {**spec, "rows": rows}
+
+
+def _detrend(values: list[float | None], years: list[str]) -> list[float | None]:
+    paired = [(int(year), value) for year, value in zip(years, values) if value is not None]
+    if len(paired) < 5:
+        return [None] * len(values)
+    xs = [p[0] for p in paired]
+    ys = [p[1] for p in paired]
+    mean_x = sum(xs) / len(xs)
+    mean_y = sum(ys) / len(ys)
+    denom = sum((x - mean_x) ** 2 for x in xs)
+    if denom == 0:
+        return [None] * len(values)
+    slope = sum((x - mean_x) * (y - mean_y) for x, y in zip(xs, ys)) / denom
+    intercept = mean_y - slope * mean_x
+    out: list[float | None] = []
+    for year, value in zip(years, values):
+        if value is None:
+            out.append(None)
+        else:
+            out.append(value - (intercept + slope * int(year)))
+    return out
+
+
+def _rolling(xs: list[float | None], ys: list[float | None], window: int = 5) -> list[float | None]:
+    out: list[float | None] = [None] * len(xs)
+    for end in range(window, len(xs) + 1):
+        out[end - 1] = _pearson(xs[end - window : end], ys[end - window : end])
+    return out
+
+
+def _lagged(xs: list[float | None], ys: list[float | None]) -> dict[str, float | None]:
+    lags = {}
+    for lag in range(-2, 3):
+        if lag == 0:
+            lags["0"] = _pearson(xs, ys)
+        elif lag > 0:
+            lags[str(lag)] = _pearson(xs[:-lag], ys[lag:])
+        else:
+            lags[str(lag)] = _pearson(xs[-lag:], ys[:lag])
+    return lags
+
+
+def _pair_payload(pair: dict, values_map: dict[str, list[float | None]], years: list[str]) -> dict | None:
+    x_id, y_id = pair["x"], pair["y"]
+    if x_id not in values_map or y_id not in values_map:
+        return None
+    xs = values_map[x_id]
+    ys = values_map[y_id]
+    x_yoy = _yoy(xs)
+    y_yoy = _yoy(ys)
+    return {
+        **pair,
+        "levels_r": _pearson(xs, ys),
+        "yoy_r": _pearson(x_yoy, y_yoy),
+        "spearman_yoy": _spearman(x_yoy, y_yoy),
+        "same_direction": _concordance(x_yoy, y_yoy),
+        "detrended_r": _pearson(_detrend(xs, years), _detrend(ys, years)),
+        "rolling_5y_r": _rolling(x_yoy, y_yoy, 5),
+        "lags_yoy": _lagged(x_yoy, y_yoy),
+        "chapter": pair.get("chapter") or "crime",
+        "note": "Rolling r uses a five-year window ending in that year. Detrended r removes a straight time trend from each series first. A lag of +1 means Y moves a year after X.",
+    }
+
+
+def _load(path: Path) -> list[dict]:
+    with path.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def _index(values: list[float | None]) -> list[float | None]:
+    base = next((v for v in values if v is not None), None)
+    if not base:
+        return values
+    return [None if v is None else round(100.0 * v / base, 1) for v in values]
+
+
+def _yoy(values: list[float | None]) -> list[float | None]:
+    out: list[float | None] = [None]
+    for prev, cur in zip(values, values[1:]):
+        if prev is None or cur is None:
+            out.append(None)
+        else:
+            out.append(cur - prev)
+    return out
+
+
+def _pct_change(values: list[float | None]) -> list[float | None]:
+    out: list[float | None] = [None]
+    for prev, cur in zip(values, values[1:]):
+        if prev is None or cur is None or prev == 0:
+            out.append(None)
+        else:
+            out.append(round(100.0 * (cur - prev) / abs(prev), 1))
+    return out
+
+
+def _zscores(values: list[float | None]) -> list[float | None]:
+    nums = [v for v in values if v is not None]
+    if len(nums) < 3 or statistics.pstdev(nums) == 0:
+        return [None] * len(values)
+    mean = statistics.mean(nums)
+    sd = statistics.pstdev(nums)
+    return [None if v is None else round((v - mean) / sd, 2) for v in values]
+
+
+def _ranks(vals: list[float]) -> list[float]:
+    order = sorted(range(len(vals)), key=lambda i: vals[i])
+    ranks = [0.0] * len(vals)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and vals[order[j + 1]] == vals[order[i]]:
+            j += 1
+        avg = (i + j) / 2 + 1
+        for k in range(i, j + 1):
+            ranks[order[k]] = avg
+        i = j + 1
+    return ranks
+
+
+def _spearman(xs: list[float | None], ys: list[float | None]) -> float | None:
+    paired = [(x, y) for x, y in zip(xs, ys) if x is not None and y is not None]
+    if len(paired) < 5:
+        return None
+    rx = _ranks([p[0] for p in paired])
+    ry = _ranks([p[1] for p in paired])
+    if statistics.pstdev(rx) == 0 or statistics.pstdev(ry) == 0:
+        return None
+    return round(statistics.correlation(rx, ry), 3)
+
+
+def _concordance(xs: list[float | None], ys: list[float | None]) -> float | None:
+    same = 0
+    n = 0
+    for a, b in zip(xs, ys):
+        if a is None or b is None or a == 0 or b == 0:
+            continue
+        n += 1
+        if (a > 0 and b > 0) or (a < 0 and b < 0):
+            same += 1
+    if n < 4:
+        return None
+    return round(same / n, 2)
+
+
+def _pearson(xs: list[float | None], ys: list[float | None]) -> float | None:
+    paired = [(x, y) for x, y in zip(xs, ys) if x is not None and y is not None]
+    if len(paired) < 5:
+        return None
+    x_vals = [p[0] for p in paired]
+    y_vals = [p[1] for p in paired]
+    if statistics.pstdev(x_vals) == 0 or statistics.pstdev(y_vals) == 0:
+        return None
+    return round(statistics.correlation(x_vals, y_vals), 3)
+
+
+def harmonize() -> dict:
+    rows = _load(CANONICAL / "prc_crime_ew.csv") + _load(CANONICAL / "prc_csa_ew.csv") + _load(
+        CANONICAL / "ltim_uk_ye_march.csv"
+    )
+    extras = [
+        "oms_prison_ew.csv",
+        "dfe_cin_ew.csv",
+        "csew_sexual_ew.csv",
+        "ho_visas_uk_ye_march.csv",
+        "ho_illegal_entry_uk_ye_march.csv",
+        "ho_asylum_support_ye_march.csv",
+        "ho_resource_del_ye_march.csv",
+        "uc_immigration_gb_ye_march.csv",
+        "dwp_benefit_expenditure_ye_march.csv",
+        "hmrc_paye_uk_ye_march.csv",
+        "ons_awe_ye_march.csv",
+        "dfe_pupils_england_ye_march.csv",
+        "dfe_ks4_england_ye_march.csv",
+        "dfe_capacity_england_ye_march.csv",
+        "cls_england_ye_march.csv",
+        "mhclg_homelessness_england_ye_march.csv",
+    ]
+    for name in extras:
+        path = CANONICAL / name
+        if path.exists():
+            rows += _load(path)
+    by_series: dict[str, dict[str, float]] = defaultdict(dict)
+    meta = {}
+    for row in rows:
+        series = row["series_id"]
+        year = row["ye_march"]
+        by_series[series][year] = float(row["value"])
+        meta[series] = {
+            "geo_name": row["geo_name"],
+            "geo_code": row["geo_code"],
+            "unit": row["unit"],
+            "source_id": row["source_id"],
+        }
+
+    core_years = sorted(
+        set(by_series[STARTER_LEFT]) & set(by_series[STARTER_RIGHT]),
+        key=int,
+    )
+    money_ids = {
+        "ho_asylum_supported",
+        "ho_asylum_hotels",
+        "ho_asra_spend",
+        "ho_enforcement_spend",
+        "ho_border_force_spend",
+        "ho_resource_del",
+        "uc_cta",
+        "uc_not_cta",
+        "uc_refugee",
+        "uc_cta_share",
+        "dwp_total_spend",
+        "dwp_uc_spend",
+        "dwp_pension_spend",
+        "hmrc_paye_uk",
+        "hmrc_paye_nonuk",
+        "awe_real_regular",
+        "ho_visas_work",
+        "dfe_eal_share",
+        "dfe_eal_headcount",
+        "dfe_capacity_excess",
+        "dfe_ks4_att8_eal",
+        "cls_belonging",
+        "cls_get_along",
+        "cls_trust",
+        "mhclg_ta_households",
+        "mhclg_homeless_duty",
+    }
+    extra_years = set()
+    for series_id in money_ids:
+        extra_years |= set(by_series.get(series_id, {}))
+    core_start = int(core_years[0])
+    extra_years = {year for year in extra_years if int(year) >= core_start}
+    years = sorted(set(core_years) | extra_years, key=int)
+    labels = {
+        "prc_crime_excl_fraud": ("Police-recorded crime excluding fraud (England and Wales)", "Crime (excl. fraud)"),
+        "prc_violence": ("Police-recorded violence against the person (England and Wales)", "Violence"),
+        "prc_theft": ("Police-recorded theft offences (England and Wales)", "Theft"),
+        "prc_sexual_all": ("Police-recorded sexual offences, all ages (England and Wales)", "Sexual offences"),
+        "prc_rape_adult": ("Police-recorded rape of a person aged 16+ (England and Wales)", "Recorded rape, 16+"),
+        "csew_rape": ("Crime Survey: rape in the last year, including attempts, ages 16–59 (England and Wales)", "Adult rape (survey)"),
+        "prc_csa_contact": ("Police-recorded child sexual offences, in person (England and Wales)", "Child sexual offences"),
+        "prc_csa_images": ("Police-recorded obscene publications (England and Wales)", "Image offences"),
+        "prc_csa_identifiable": ("Police-recorded child sexual offences, in person plus image crimes (England and Wales)", "Child sexual offences (all)"),
+        "ltim_net": ("Long-term net migration (United Kingdom)", "Net migration"),
+        "ltim_immigration": ("Long-term immigration (United Kingdom)", "Immigration"),
+        "ltim_emigration": ("Long-term emigration (United Kingdom)", "Emigration"),
+        "oms_prison_total": ("People in prison, 31 March (England and Wales)", "People in prison"),
+        "oms_prison_sexual_sentenced": ("People in prison for a sexual offence, 31 March (England and Wales)", "In prison for a sex crime"),
+        "oms_prison_foreign": ("People in prison who are not British citizens, 31 March (England and Wales)", "Non-British prisoners"),
+        "dfe_cin_sexual_abuse": ("Children assessed with sexual abuse as a factor (England)", "Social-care sexual abuse"),
+        "dfe_cin_cse": ("Children assessed with child sexual exploitation as a factor (England)", "Social-care CSE"),
+        "dfe_cpp_sexual": ("Children starting a child protection plan, initial category sexual abuse (England)", "Child protection (sexual)"),
+        "csew_sexual_assault": ("Crime Survey: sexual assault in the last year, ages 16–59 (England and Wales)", "Adult sexual assault"),
+        "ho_visas_non_visit": ("Entry-clearance visas granted, excluding visitors and transit (United Kingdom)", "Legal visa grants"),
+        "ho_illegal_entry": ("Detected arrivals via illegal entry routes (United Kingdom)", "Detected illegal entry"),
+        "ho_asylum_supported": ("People on Home Office asylum support, 31 March (United Kingdom)", "On asylum support"),
+        "ho_asylum_hotels": ("People in Home Office contingency hotels, 31 March (United Kingdom)", "In asylum hotels"),
+        "ho_asra_spend": ("Home Office Resource DEL: asylum support, resettlement and accommodation (£ million)", "ASRA spend"),
+        "ho_asylum_protection_spend": ("Home Office Resource DEL: asylum and protection, predecessor line (£ million)", "Asylum & Protection spend"),
+        "ho_enforcement_spend": ("Home Office Resource DEL: immigration enforcement (£ million)", "Enforcement spend"),
+        "ho_border_force_spend": ("Home Office Resource DEL: Border Force (£ million)", "Border Force spend"),
+        "ho_resource_del": ("Home Office total Resource DEL outturn (£ million)", "Home Office Resource DEL"),
+        "uc_cta": ("People on Universal Credit, Common Travel Area status, February (Great Britain)", "UC: UK/Ireland/right of abode"),
+        "uc_not_cta": ("People on Universal Credit with a recorded non-CTA immigration status, February (Great Britain)", "UC: other recorded status"),
+        "uc_refugee": ("People on Universal Credit recorded as refugees, February (Great Britain)", "UC: refugee"),
+        "uc_euss": ("People on Universal Credit, EU Settlement Scheme, February (Great Britain)", "UC: EU settled status"),
+        "uc_ilr": ("People on Universal Credit with indefinite leave, February (Great Britain)", "UC: indefinite leave"),
+        "uc_cta_share": ("Share of Universal Credit with Common Travel Area status, February (Great Britain)", "UC: CTA share"),
+        "uc_not_cta_share": ("Share of Universal Credit with a recorded non-CTA status, February (Great Britain)", "UC: other-status share"),
+        "dwp_total_spend": ("Total benefit expenditure, outturn (£ million, Great Britain)", "Total benefit spend"),
+        "dwp_uc_spend": ("Universal Credit expenditure, outturn (£ million, Great Britain)", "Universal Credit spend"),
+        "dwp_pension_spend": ("State Pension expenditure, outturn (£ million, Great Britain)", "State Pension spend"),
+        "dwp_pip_spend": ("Personal Independence Payment expenditure, outturn (£ million, Great Britain)", "PIP spend"),
+        "dwp_hb_spend": ("Housing Benefit expenditure excluding Universal Credit, outturn (£ million, Great Britain)", "Housing Benefit spend"),
+        "ho_visas_work": ("Entry-clearance work visas granted (United Kingdom)", "Work visa grants"),
+        "hmrc_paye_uk": ("Payrolled employments, UK nationality at NI registration, March (United Kingdom)", "UK-national payroll jobs"),
+        "hmrc_paye_eu": ("Payrolled employments, EU nationality at NI registration, March (United Kingdom)", "EU-national payroll jobs"),
+        "hmrc_paye_noneu": ("Payrolled employments, non-EU nationality at NI registration, March (United Kingdom)", "Non-EU-national payroll jobs"),
+        "hmrc_paye_nonuk": ("Payrolled employments, non-UK nationality at NI registration, March (United Kingdom)", "Non-UK-national payroll jobs"),
+        "hmrc_paye_nonuk_share": ("Share of payrolled employments with non-UK nationality at NI registration, March (United Kingdom)", "Non-UK share of payroll jobs"),
+        "hmrc_median_uk": ("Median monthly pay, UK-national payroll jobs, March (United Kingdom)", "Median pay, UK nationals"),
+        "hmrc_median_eu": ("Median monthly pay, EU-national payroll jobs, March (United Kingdom)", "Median pay, EU nationals"),
+        "hmrc_median_noneu": ("Median monthly pay, non-EU-national payroll jobs, March (United Kingdom)", "Median pay, non-EU nationals"),
+        "awe_real_regular": ("Average weekly earnings, real regular pay, March (Great Britain)", "Real regular weekly pay"),
+        "awe_nominal_regular": ("Average weekly earnings, regular pay excluding arrears, March (Great Britain)", "Cash regular weekly pay"),
+        "dfe_eal_share": ("Share of pupils whose first language is other than English, January census (England)", "EAL share"),
+        "dfe_eal_headcount": ("Pupils whose first language is other than English, January census (England)", "EAL pupils"),
+        "dfe_english_headcount": ("Pupils whose first language is English, January census (England)", "English-first-language pupils"),
+        "dfe_pupils_total": ("Pupils in state-funded schools, January census (England)", "Pupils"),
+        "dfe_capacity_excess": ("Pupils in places that exceed reported school capacity, 1 May (England)", "Pupils over capacity"),
+        "dfe_capacity_excess_pct": ("Share of pupils in places that exceed reported school capacity, 1 May (England)", "Over-capacity share"),
+        "dfe_capacity_unfilled_pct": ("Share of school places unfilled, 1 May (England)", "Unfilled places"),
+        "dfe_capacity_on_roll": ("Pupils on roll in mainstream state-funded schools, 1 May (England)", "Pupils on roll"),
+        "dfe_ks4_att8_eal": ("Average Attainment 8, pupils with English as an additional language (England)", "Attainment 8, EAL"),
+        "dfe_ks4_att8_english": ("Average Attainment 8, pupils with English as a first language (England)", "Attainment 8, English"),
+        "dfe_ks4_em95_eal": ("Share of EAL pupils achieving grade 5 or above in English and maths (England)", "EAL, 9–5 English and maths"),
+        "dfe_ks4_em95_english": ("Share of English-first-language pupils achieving grade 5 or above in English and maths (England)", "English first language, 9–5 English and maths"),
+        "cls_belonging": ("Feel they belong very or fairly strongly to their immediate neighbourhood (England, 16+)", "Belonging"),
+        "cls_get_along": ("Agree people from different backgrounds get on well in their local area (England, 16+)", "Different backgrounds get on"),
+        "cls_trust": ("Say many people in the neighbourhood can be trusted (England, 16+)", "Neighbourhood trust"),
+        "mhclg_ta_households": ("Households in temporary accommodation, 31 March (England)", "Temporary accommodation"),
+        "mhclg_homeless_duty": ("Households owed a prevention or relief duty in the year (England)", "Homelessness duties owed"),
+    }
+    series_out = []
+    values_map: dict[str, list[float | None]] = {}
+    for series_id, (label, short) in labels.items():
+        values = [by_series.get(series_id, {}).get(year) for year in years]
+        if all(v is None for v in values):
+            continue
+        values_map[series_id] = values
+        series_out.append(
+            {
+                "id": series_id,
+                "label": label,
+                "short": short,
+                **meta.get(series_id, {}),
+                "values": values,
+                "index_first_overlap_100": _index(values),
+                "year_on_year_change": _yoy(values),
+                "pct_change": _pct_change(values),
+                "z_score": _zscores(values),
+            }
+        )
+
+    payload = {
+        "alignment": {
+            "period": "year_ending_march",
+            "overlap_years": years,
+            "left": STARTER_LEFT,
+            "right": STARTER_RIGHT,
+            "breaks": [
+                {
+                    "year": "2021",
+                    "series_id": "ltim_net",
+                    "reason": "ONS long-term migration method changes around June 2021. Treat pre- and post-2021 as related but not one series.",
+                },
+                {
+                    "year": "2014",
+                    "series_id": "prc_crime_excl_fraud",
+                    "reason": "Home Office Counting Rules and recording practice tightened from 2014. Later rises mix reporting, recording, and any change in incidence. This break applies to recorded crime, including sexual offences and the child-named subset.",
+                },
+                {
+                    "year": "2020",
+                    "series_id": "oms_prison_total",
+                    "reason": "Prison population fell in 2020 as receptions dropped during COVID-19. That is an operational break, not a sudden change in offending.",
+                },
+                {
+                    "year": "2021",
+                    "series_id": "csew_sexual_assault",
+                    "reason": "The Crime Survey face-to-face interview was paused. There is no full year-ending-March 2021 figure, and year-ending-March 2022 is a half-year that is not plotted.",
+                },
+                {
+                    "year": "2021",
+                    "series_id": "csew_rape",
+                    "reason": "The same Crime Survey pause. Rape prevalence in 2021 and the half-year to March 2022 are not plotted.",
+                },
+                {
+                    "year": "2023",
+                    "series_id": "ho_asylum_hotels",
+                    "reason": "Home Office tables label contingency hotels from 2023. Earlier years are not ‘zero hotels’; the accommodation type was not published that way.",
+                },
+                {
+                    "year": "2024",
+                    "series_id": "ho_asra_spend",
+                    "reason": "ASRA is a new Resource DEL line from 2023-24. Asylum & Protection in 2022-23 is a predecessor and is not stitched on. Immigration Enforcement and Border Force also split out from Borders & Enforcement that year.",
+                },
+                {
+                    "year": "2023",
+                    "series_id": "uc_cta",
+                    "reason": "Universal Credit immigration-status tables start in April 2022. The first February in the file is 2023, lined up with year ending March 2023. Earlier years are not zero claimants.",
+                },
+                {
+                    "year": "2014",
+                    "series_id": "dwp_uc_spend",
+                    "reason": "Universal Credit expenditure starts as a small rollout. Earlier years are not a missing migrant bill; the benefit barely existed.",
+                },
+                {
+                    "year": "2021",
+                    "series_id": "hmrc_paye_uk",
+                    "reason": "PAYE employments fell in March 2021 during COVID-19. That is an operational hole, not a law of the labour market.",
+                },
+                {
+                    "year": "2018",
+                    "series_id": "dfe_eal_share",
+                    "reason": "Before 2017/18, language was collected for compulsory school age only. The comparable EAL series starts in January 2018. Independent schools are excluded throughout.",
+                },
+                {
+                    "year": "2020",
+                    "series_id": "dfe_capacity_excess",
+                    "reason": "The 2019/20 school capacity survey was cancelled. That year is missing, not zero overcrowding.",
+                },
+                {
+                    "year": "2020",
+                    "series_id": "dfe_ks4_att8_eal",
+                    "reason": "GCSE awards in 2020 and 2021 used centre-assessed or teacher-assessed grades. 2022 was transitional. Those years are not the same exam system as 2019 or 2023 onwards.",
+                },
+                {
+                    "year": "2023",
+                    "series_id": "cls_belonging",
+                    "reason": "Community Life 2022/23 is not on this timeseries. 2023/24 and 2024/25 also used a larger local-authority sample. Treat the run as related years, not one survey.",
+                },
+                {
+                    "year": "2019",
+                    "series_id": "mhclg_ta_households",
+                    "reason": "H-CLIC replaced the older P1E collection from April 2018. 31 March 2018 is the last P1E snapshot. Later March stocks are H-CLIC. The Homelessness Reduction Act also widened who is owed a duty. 2026 uses the England total from the January–March local authority file because the England live tables currently stop at December 2025.",
+                },
+            ],
+        },
+        "incongruence": [
+            "Crime is England and Wales; migration is the United Kingdom.",
+            "Both series are annual flows, which is why they can sit on one time axis. They are not the same population.",
+            "Recorded offences are not prevalence. The headline crime total excludes fraud, which is collected separately. Sexual offences are all ages. Child sexual offences are the subset whose codes name a child. Image offences are not all child-abuse images. Contact codes still include non-recent reports.",
+            "Net migration is immigration minus emigration, not 'the immigrant population'.",
+            "Prison figures are a stock on 31 March, not an annual flow. MoJ's 31 March series in these files starts in 2016.",
+            "Foreign-national prisoners are counted by nationality, not immigration status. Irish citizens and long-settled residents are in that total.",
+            "Prisoners sentenced for sexual offences are mostly adult-victim cases as well as child-victim cases. They are not a count of police-recorded CSA.",
+            "Children in need sexual-abuse counts are England only, year ending 31 March, and count children with that factor on a social-care assessment — not police-recorded offences.",
+            "Child sexual exploitation is a separate assessment factor. It is not added to sexual abuse; the same child can have both.",
+            "Child protection plans with initial category sexual abuse are a later stage than an assessment factor, England only, and a small count.",
+            "CSEW sexual assault is a survey of adults aged 16–59, not children. It is prevalence, not police-recorded crime.",
+            "Recorded rape is Home Office codes for rape of a person aged 16+. Child-named rape sits inside the CSA total, not this line. The Crime Survey rape line is adults 16–59, including attempts, whether or not they told the police. Recorded rape is not convictions. The survey is not a named offender, and not immigration status.",
+            "Entry-clearance grants exclude visitor and transit visas. They are not long-term net migration and not a count of people living in the UK.",
+            "Detected illegal entry is detections on or shortly after arrival. The Home Office does not publish an official stock of people here without permission.",
+            "People on asylum support are a 31 March stock. They are not a pound total, not council tenants, and not the unauthorised population. Claimants include people who arrived illegally and people who first entered on a visa.",
+            "ASRA is Home Office Resource DEL for asylum support, resettlement and accommodation. It is not NHS spend, not mainstream benefits, and not a share of all UK tax. Outturn is used; plans are not.",
+            "Universal Credit tables count people in Great Britain, not pounds and not the UK. February is aligned to year ending March. Common Travel Area status is UK, Ireland, or right of abode. No recourse to public funds keeps many people without permission, and many recent migrants, off this caseload. Employment on Universal Credit is a January snapshot because DWP publishes it with a one-month lag.",
+            "Benefit expenditure is DWP Table 1a outturn in pounds, Great Britain. It is not split by immigration status. Forecasts are left out. State Pension is contribution-based for most people and is the largest line. Universal Credit spend is the bill for that benefit, not a split by who claimed it. DWP stopped publishing working-age benefit claimants by nationality at NI number registration because that was not nationality at the point of claiming.",
+            "There is no official NHS spend-by-immigration-status series in these files. The Immigration Health Surcharge is income on many visa applications, not an NHS cost line.",
+            "PAYE employments are jobs on payroll, not people, and not the Labour Force Survey. Nationality is that reported at National Insurance registration; later naturalisation is not updated, so non-UK counts run high. This is not immigration status and not illegal working.",
+            "Average weekly earnings are whole-economy regular pay in Great Britain, not pay by country of birth or visa type. Real terms are adjusted for CPIH.",
+            "Work visa grants are entry-clearance permissions. They are not a count of people in work and not net migration.",
+            "English as an additional language is a first-language-at-home flag in the January school census, England. It is not English proficiency, not nationality, and not a good proxy for recent immigration. Independent schools are excluded. Language totals before 2017/18 covered compulsory school age only.",
+            "Pupils in excess of reported school capacity are not a count of overcrowding and not a count of migrant pupils. Unfilled places are a larger leftover. 2019/20 is missing because the survey was cancelled.",
+            "Key stage 4 Attainment 8 is an average point score at the end of GCSEs in state-funded schools, England. First language is not immigration status. Grade boundaries and COVID disruption mean 2020–2022 are not one exam system with 2019 or 2023 onwards.",
+            "Community Life belonging, cohesion and trust are survey percentages for adults aged 16+ in England. ‘People from different backgrounds get on well’ is not an immigration measure. 2022/23 is missing from the published timeseries. Local-authority boosts exist for recent years only.",
+            "Households in temporary accommodation are a 31 March stock in England, under a statutory homelessness duty. They are not people, not Home Office asylum hotels, and not immigration status. The authority that owes the duty can place households out of area. H-CLIC from 2018 is not the same collection as P1E.",
+            "Households owed a prevention or relief duty are a financial-year flow of assessments, England, from 2018/19. That is not the stock in temporary accommodation.",
+            "Census overcrowding is the bedroom standard on Census Day 2021: occupancy rating of −1 or less. Households, not people. Country of birth of household members is not visa status and not people here illegally. A mixed household has both UK-born and born-abroad members, including UK-born children.",
+        ],
+        "association": {
+            "levels_pearson": _pearson(values_map[STARTER_LEFT], values_map[STARTER_RIGHT]),
+            "first_difference_pearson": _pearson(
+                _yoy(values_map[STARTER_LEFT]), _yoy(values_map[STARTER_RIGHT])
+            ),
+            "note": "These scores use year-to-year changes, not the long climb. Ranking the years stops one wild year dominating. Same-direction is the share of years both rose or both fell. None of these is a cause.",
+            "pairs": [p for p in (_pair_payload(pair, values_map, years) for pair in PAIRS) if p],
+        },
+        "series": series_out,
+        "patterns": [p for p in (_pattern_payload(spec, series_out, years) for spec in PATTERNS) if p],
+        "system": {
+            "row_ids": [
+                "prc_crime_excl_fraud",
+                "prc_violence",
+                "prc_theft",
+                "prc_sexual_all",
+                "prc_rape_adult",
+                "prc_csa_contact",
+                "dfe_cin_sexual_abuse",
+                "dfe_cin_cse",
+                "dfe_cpp_sexual",
+                "csew_sexual_assault",
+                "csew_rape",
+                "ltim_net",
+                "ho_visas_non_visit",
+                "ho_illegal_entry",
+                "oms_prison_total",
+                "oms_prison_sexual_sentenced",
+                "oms_prison_foreign",
+            ],
+            "money_row_ids": [
+                "ho_asra_spend",
+                "ho_enforcement_spend",
+                "ho_border_force_spend",
+                "ho_resource_del",
+                "ho_asylum_supported",
+                "ho_asylum_hotels",
+                "ho_illegal_entry",
+                "ltim_net",
+            ],
+            "work_row_ids": [
+                "hmrc_paye_uk",
+                "hmrc_paye_eu",
+                "hmrc_paye_noneu",
+                "hmrc_paye_nonuk_share",
+                "awe_real_regular",
+                "hmrc_median_uk",
+                "hmrc_median_noneu",
+                "ho_visas_work",
+                "ltim_net",
+            ],
+            "benefits_row_ids": [
+                "uc_cta",
+                "uc_not_cta",
+                "uc_euss",
+                "uc_refugee",
+                "uc_cta_share",
+                "dwp_total_spend",
+                "dwp_pension_spend",
+                "dwp_uc_spend",
+                "dwp_pip_spend",
+                "ltim_net",
+            ],
+            "schools_row_ids": [
+                "dfe_eal_share",
+                "dfe_eal_headcount",
+                "dfe_pupils_total",
+                "dfe_capacity_excess",
+                "dfe_capacity_excess_pct",
+                "dfe_capacity_unfilled_pct",
+                "dfe_ks4_att8_eal",
+                "dfe_ks4_att8_english",
+                "ltim_net",
+            ],
+            "cohesion_row_ids": [
+                "cls_belonging",
+                "cls_get_along",
+                "cls_trust",
+                "ltim_net",
+            ],
+            "housing_row_ids": [
+                "mhclg_ta_households",
+                "mhclg_homeless_duty",
+                "ltim_net",
+            ],
+        },
+        "places": _places(years),
+    }
+    snapshot_path = CANONICAL / "uc_employment_snapshot.json"
+    snapshots: dict = {}
+    if snapshot_path.exists():
+        snapshots["uc_employment"] = json.loads(snapshot_path.read_text(encoding="utf-8"))
+    birth_path = CANONICAL / "census_overcrowd_birth_snapshot.json"
+    if birth_path.exists():
+        snapshots["overcrowd_birth"] = json.loads(birth_path.read_text(encoding="utf-8"))
+    if snapshots:
+        payload["snapshots"] = snapshots
+    payload["question"] = _question(
+        payload["association"], payload["places"], payload["patterns"], series_out, years,
+        snapshots,
+    )
+    CANONICAL.mkdir(parents=True, exist_ok=True)
+    dump_json(CANONICAL / "aligned.json", payload)
+    dump_json(WEB_DATA / "aligned.json", payload)
+    _write_wide_csv(years, series_out)
+    return payload
+
+
+def _norm_place(name: str) -> str:
+    return re.sub(r"\s+", " ", name.replace("&", "and")).strip().lower()
+
+
+def _pfa_resolver():
+    lookup_rows = _load(CANONICAL / "lad_csp_pfa.csv")
+    by_code = {row["lad_code"]: row for row in lookup_rows}
+    by_name = {_norm_place(row["lad_name"]): row for row in lookup_rows}
+    by_csp = {_norm_place(row["csp_name"]): row for row in lookup_rows}
+    by_pfa = {row["pfa_key"]: row for row in lookup_rows}
+    csp_to_force: dict[str, str] = {}
+    geo_path = RAW / "recrime-geo-pfa.csv"
+    if geo_path.exists():
+        for row in _load(geo_path):
+            csp_to_force[_norm_place(row["CSP Name"])] = norm_force(row["Force Name"])
+    aliases = {
+        "somerset west and taunton": "avon and somerset",
+        "mendip": "avon and somerset",
+        "south somerset": "avon and somerset",
+    }
+
+    def resolve(code: str, name: str) -> dict | None:
+        if code in by_code:
+            return by_code[code]
+        key = _norm_place(name)
+        if key in by_name:
+            return by_name[key]
+        if key in by_csp:
+            return by_csp[key]
+        force_key = csp_to_force.get(key) or aliases.get(key)
+        if force_key is None:
+            for geo_key, geo_force in csp_to_force.items():
+                if geo_key.endswith("_" + key):
+                    force_key = geo_force
+                    break
+        if force_key in by_pfa:
+            return by_pfa[force_key]
+        return None
+
+    return resolve
+
+
+def _places(years: list[str]) -> dict | None:
+    lookup_path = CANONICAL / "lad_csp_pfa.csv"
+    crime_path = CANONICAL / "prc_crime_pfa.csv"
+    pfa_path = CANONICAL / "prc_csa_pfa.csv"
+    children_path = CANONICAL / "mye_children_lad.csv"
+    people_path = CANONICAL / "mye_people_lad.csv"
+    census_path = CANONICAL / "census_birthplace_lad.csv"
+    needed = [lookup_path, pfa_path, children_path, census_path]
+    if not all(p.exists() for p in needed):
+        return None
+    resolve = _pfa_resolver()
+
+    def roll(path: Path, series_id: str, year: str | None = None) -> tuple[dict[str, float], dict[str, dict]]:
+        out: dict[str, float] = defaultdict(float)
+        meta: dict[str, dict] = {}
+        unmatched = 0
+        for row in _load(path):
+            if row["series_id"] != series_id:
+                continue
+            if year and row["ye_march"] != year:
+                continue
+            info = resolve(row["geo_code"], row["geo_name"])
+            if not info:
+                unmatched += 1
+                continue
+            key = info["pfa_key"]
+            out[key] += float(row["value"])
+            meta[key] = info
+        if unmatched:
+            print(f"unmatched {unmatched} {series_id} rows when rolling to police force")
+        return out, meta
+
+    def force_counts(path: Path, latest: str) -> tuple[dict[str, float], dict[str, str]]:
+        counts: dict[str, float] = defaultdict(float)
+        names: dict[str, str] = {}
+        for row in _load(path):
+            if row["ye_march"] != latest:
+                continue
+            key = norm_force(row["geo_name"])
+            if key == "british transport police":
+                continue
+            counts[key] += float(row["value"])
+            names[key] = row["geo_name"]
+        return counts, names
+
+    latest = years[-1]
+    children, meta = roll(children_path, "mye_children_0_15", latest)
+    people = {}
+    if people_path.exists():
+        people, people_meta = roll(people_path, "mye_people", latest)
+        meta = {**people_meta, **meta}
+    born, _ = roll(census_path, "census_born_outside_uk")
+    residents, _ = roll(census_path, "census_usual_residents")
+    csa, csa_names = force_counts(pfa_path, latest)
+    crime, crime_names = force_counts(crime_path, latest) if crime_path.exists() else ({}, {})
+
+    def layer_areas(counts: dict[str, float], names: dict[str, str], pop: dict[str, float], count_key: str, pop_key: str) -> list[dict]:
+        areas = []
+        for key, offences in counts.items():
+            denom = pop.get(key)
+            if not denom:
+                continue
+            info = meta.get(key) or {}
+            res = residents.get(key)
+            out_uk = born.get(key)
+            areas.append(
+                {
+                    "pfa_name": info.get("pfa_name") or names[key],
+                    "pfa_code": info.get("pfa_code") or "",
+                    count_key: int(round(offences)),
+                    pop_key: int(round(denom)),
+                    "rate_per_10k": round(10000.0 * offences / denom, 1),
+                    "pct_born_outside_uk_2021": round(100.0 * out_uk / res, 1) if res and out_uk is not None else None,
+                }
+            )
+        areas.sort(key=lambda row: row["rate_per_10k"], reverse=True)
+        return areas
+
+    csa_areas = layer_areas(csa, csa_names, children, "offences", "population")
+    crime_areas = layer_areas(crime, crime_names, people, "offences", "population") if people else []
+    birthplace = "Census 2021 usual residents born outside the UK, rolled from local authorities to police force areas. A stock on one day, not that year’s arrivals."
+    payload = {
+        "year": latest,
+        "birthplace": birthplace,
+        "crime": {
+            "label": "Recorded crime excluding fraud",
+            "rate_label": "Crimes per 10,000 residents",
+            "denominator": "ONS mid-year population, all ages, in the previous calendar year, rolled with the ONS LAD→CSP→PFA lookup. Mid-year 2024 is the denominator for year ending March 2025.",
+            "note": "A high recording rate and a high share born abroad in the same force is not evidence that one produced the other.",
+            "association": _place_association(
+                crime_areas,
+                "That is a pattern of places, not a statement about who offended. Recording practice, age mix, and urban/rural differences are not controlled.",
+                what="recorded crime",
+            ),
+            "areas": crime_areas,
+        },
+        "csa": {
+            "label": "In-person child sexual offences",
+            "rate_label": "CSA per 10,000 children aged 0–15",
+            "denominator": "ONS mid-year population aged 0–15 in the previous calendar year, rolled the same way.",
+            "note": "A high recording rate and a high share born abroad in the same force is not evidence that one produced the other.",
+            "association": _place_association(
+                csa_areas,
+                "That is a pattern of places, not a statement about who offended. Recording practice, age mix, and urban/rural differences are not controlled.",
+                what="recorded child sexual offences",
+            ),
+            "areas": csa_areas,
+        },
+    }
+    local = _local_areas(latest)
+    if local:
+        payload["local"] = local
+    return payload
+
+
+TINY_PLACES = {"london, city of", "city of london", "isles of scilly"}
+# Census 2021 lower-tier codes that were recoded or merged before April 2025.
+LAD_RECODES_2021_TO_2025 = {
+    "E08000016": "E08000038",  # Barnsley
+    "E08000019": "E08000039",  # Sheffield
+    "E07000026": "E06000063",  # Allerdale → Cumberland
+    "E07000028": "E06000063",  # Carlisle
+    "E07000029": "E06000063",  # Copeland
+    "E07000027": "E06000064",  # Barrow-in-Furness → Westmorland and Furness
+    "E07000030": "E06000064",  # Eden
+    "E07000031": "E06000064",  # South Lakeland
+    "E07000163": "E06000065",  # Craven → North Yorkshire
+    "E07000164": "E06000065",  # Hambleton
+    "E07000165": "E06000065",  # Harrogate
+    "E07000166": "E06000065",  # Richmondshire
+    "E07000167": "E06000065",  # Ryedale
+    "E07000168": "E06000065",  # Scarborough
+    "E07000169": "E06000065",  # Selby
+    "E07000187": "E06000066",  # Mendip → Somerset
+    "E07000188": "E06000066",  # Sedgemoor
+    "E07000246": "E06000066",  # Somerset West and Taunton
+    "E07000189": "E06000066",  # South Somerset
+}
+
+
+def _current_lad(code: str) -> str:
+    return LAD_RECODES_2021_TO_2025.get(code, code)
+
+
+def _area_name(row: dict) -> str:
+    return row.get("name") or row.get("pfa_name") or ""
+
+
+def _sum_geo(path: Path, series_id: str, year: str | None = None, recode: bool = True) -> tuple[dict[str, float], dict[str, str]]:
+    out: dict[str, float] = defaultdict(float)
+    names: dict[str, str] = {}
+    if not path.exists():
+        return out, names
+    for row in _load(path):
+        if row["series_id"] != series_id:
+            continue
+        if year and row["ye_march"] != year:
+            continue
+        code = _current_lad(row["geo_code"]) if recode else row["geo_code"]
+        if not code:
+            continue
+        out[code] += float(row["value"])
+        names[code] = row["geo_name"]
+    return out, names
+
+
+def _latest_geo_year(path: Path, series_id: str) -> str | None:
+    if not path.exists():
+        return None
+    years = [int(row["ye_march"]) for row in _load(path) if row["series_id"] == series_id]
+    return str(max(years)) if years else None
+
+
+def _local_areas(pfa_year: str) -> dict | None:
+    ctyua_path = CANONICAL / "lad_ctyua.csv"
+    census_path = CANONICAL / "census_birthplace_lad.csv"
+    people_path = CANONICAL / "mye_people_lad.csv"
+    eal_path = CANONICAL / "dfe_pupils_lad_ye_march.csv"
+    cap_path = CANONICAL / "dfe_capacity_lad_ye_march.csv"
+    asylum_path = CANONICAL / "ho_asylum_support_lad.csv"
+    csp_lookup_path = CANONICAL / "csp_lad_pfa.csv"
+    crime_path = CANONICAL / "prc_crime_csp.csv"
+    occ_path = CANONICAL / "census_occupancy_lad.csv"
+    ta_path = CANONICAL / "mhclg_ta_lad.csv"
+    if not census_path.exists():
+        return None
+    born, _ = _sum_geo(census_path, "census_born_outside_uk")
+    residents, _ = _sum_geo(census_path, "census_usual_residents")
+    people, people_names = _sum_geo(people_path, "mye_people", pfa_year)
+    ctyua_rows = _load(ctyua_path) if ctyua_path.exists() else []
+    lad_to_cty = {row["lad_code"]: row for row in ctyua_rows}
+
+    def to_ctyua(lad_values: dict[str, float]) -> tuple[dict[str, float], dict[str, str], int]:
+        rolled: dict[str, float] = defaultdict(float)
+        names: dict[str, str] = {}
+        unmatched = 0
+        for code, value in lad_values.items():
+            info = lad_to_cty.get(code)
+            if not info:
+                unmatched += 1
+                continue
+            key = info["ctyua_code"]
+            rolled[key] += value
+            names[key] = info["ctyua_name"]
+        return rolled, names, unmatched
+
+    born_utla, utla_names, miss_born = to_ctyua(born)
+    res_utla, _, miss_res = to_ctyua(residents)
+    if miss_born or miss_res:
+        print(f"unmatched census LAs rolling to county/unitary: born {miss_born}, residents {miss_res}")
+
+    def pct_abroad(code: str, born_map=born, res_map=residents) -> float | None:
+        out_uk = born_map.get(code)
+        res = res_map.get(code)
+        if not res or out_uk is None:
+            return None
+        return round(100.0 * out_uk / res, 1)
+
+    def scatter(
+        areas: list[dict],
+        year: str,
+        grain: str,
+        label: str,
+        y_label: str,
+        note: str,
+        assoc_note: str,
+        columns: list[dict],
+        what: str = "this measure",
+    ) -> dict:
+        areas = [row for row in areas if row.get("y") is not None]
+        areas.sort(key=lambda row: row["y"], reverse=True)
+        return {
+            "chart": "scatter",
+            "year": year,
+            "grain": grain,
+            "label": label,
+            "y_key": "y",
+            "y_label": y_label,
+            "x_label": "% born outside the UK, 2021",
+            "note": note,
+            "association": _place_association(
+                areas, assoc_note, y_key="y", name_key="name", what=what
+            ),
+            "columns": columns,
+            "areas": areas,
+        }
+
+    local: dict = {}
+    eal_year = _latest_geo_year(eal_path, "dfe_eal_share")
+    if eal_year:
+        eal_share, eal_names = _sum_geo(eal_path, "dfe_eal_share", eal_year, recode=False)
+        eal_n, _ = _sum_geo(eal_path, "dfe_eal_headcount", eal_year, recode=False)
+        areas = []
+        for code, share in eal_share.items():
+            abroad = pct_abroad(code, born_utla, res_utla)
+            areas.append(
+                {
+                    "name": eal_names.get(code) or utla_names.get(code) or code,
+                    "code": code,
+                    "y": share,
+                    "n": int(round(eal_n.get(code) or 0)),
+                    "pct_born_outside_uk_2021": abroad,
+                }
+            )
+        local["eal"] = scatter(
+            areas,
+            eal_year,
+            "Education authority, England",
+            "Pupils with English as an additional language",
+            "EAL share of pupils (%)",
+            "Each point is a local education authority. Horizontal is Census 2021 share born outside the UK, rolled up to the same authority. English as an additional language is still a language flag, not immigrant children.",
+            "English as an additional language is a language flag, not immigrant children. Two related stocks are not a count of harm.",
+            [
+                {"key": "name", "label": "Education authority"},
+                {"key": "y", "label": "EAL %"},
+                {"key": "n", "label": "EAL pupils"},
+                {"key": "pct_born_outside_uk_2021", "label": "Born outside UK, 2021"},
+            ],
+            "pupils who speak English as an additional language",
+        )
+    cap_year = _latest_geo_year(cap_path, "dfe_capacity_excess_pct")
+    if cap_year:
+        excess_pct, cap_names = _sum_geo(cap_path, "dfe_capacity_excess_pct", cap_year, recode=False)
+        excess_n, _ = _sum_geo(cap_path, "dfe_capacity_excess", cap_year, recode=False)
+        areas = []
+        for code, share in excess_pct.items():
+            abroad = pct_abroad(code, born_utla, res_utla)
+            areas.append(
+                {
+                    "name": cap_names.get(code) or utla_names.get(code) or code,
+                    "code": code,
+                    "y": share,
+                    "n": int(round(excess_n.get(code) or 0)),
+                    "pct_born_outside_uk_2021": abroad,
+                }
+            )
+        local["capacity"] = scatter(
+            areas,
+            cap_year,
+            "Education authority, England",
+            "Pupils in places above reported school capacity",
+            "Share of pupils over capacity (%)",
+            "Each point is a local education authority. DfE says pupils over reported capacity is not overcrowding. A local leftover can still be real where the England line is small.",
+            "That is a pattern of places, not a cause, and not a migrant-pupil count.",
+            [
+                {"key": "name", "label": "Education authority"},
+                {"key": "y", "label": "Over capacity %"},
+                {"key": "n", "label": "Pupils over capacity"},
+                {"key": "pct_born_outside_uk_2021", "label": "Born outside UK, 2021"},
+            ],
+            "pupils in schools over capacity",
+        )
+    asylum_year = _latest_geo_year(asylum_path, "ho_asylum_supported")
+    if asylum_year:
+        supported, asy_names = _sum_geo(asylum_path, "ho_asylum_supported", asylum_year)
+        areas = []
+        for code, n in supported.items():
+            denom = people.get(code)
+            if not denom:
+                continue
+            abroad = pct_abroad(code)
+            areas.append(
+                {
+                    "name": asy_names.get(code) or people_names.get(code) or code,
+                    "code": code,
+                    "y": round(10000.0 * n / denom, 1),
+                    "n": int(round(n)),
+                    "population": int(round(denom)),
+                    "pct_born_outside_uk_2021": abroad,
+                }
+            )
+        local["asylum"] = scatter(
+            areas,
+            asylum_year,
+            "Local authority, England and Wales",
+            "People on Home Office asylum support",
+            "People supported per 10,000 residents",
+            "Each point is a local authority of registered address at 31 March. This is Home Office support, not council housing, and not people here illegally as a stock.",
+            "Dispersal is a different map from the Census birthplace stock.",
+            [
+                {"key": "name", "label": "Local authority"},
+                {"key": "n", "label": "People supported"},
+                {"key": "y", "label": "Per 10,000"},
+                {"key": "pct_born_outside_uk_2021", "label": "Born outside UK, 2021"},
+            ],
+            "people on asylum support",
+        )
+    occ_year = _latest_geo_year(occ_path, "census_overcrowded_households")
+    if occ_year:
+        over_n, occ_names = _sum_geo(occ_path, "census_overcrowded_households", occ_year)
+        over_hh, _ = _sum_geo(occ_path, "census_households", occ_year)
+        areas = []
+        for code, n in over_n.items():
+            hh = over_hh.get(code)
+            if not hh:
+                continue
+            areas.append(
+                {
+                    "name": occ_names.get(code) or people_names.get(code) or code,
+                    "code": code,
+                    "y": round(100.0 * n / hh, 1),
+                    "n": int(round(n)),
+                    "pct_born_outside_uk_2021": pct_abroad(code),
+                }
+            )
+        local["overcrowd"] = scatter(
+            areas,
+            occ_year,
+            "Local authority, England and Wales",
+            "Households overcrowded on the bedroom standard",
+            "Overcrowded households (%)",
+            "Each point is a local authority on Census Day 2021. Horizontal is share of usual residents born outside the UK. Vertical is the share of households with fewer bedrooms than the bedroom standard. Households versus people, two stocks on the same day, not a cause.",
+            "That is two Census stocks, not who made whom overcrowded, and not immigration status.",
+            [
+                {"key": "name", "label": "Local authority"},
+                {"key": "y", "label": "Overcrowded %"},
+                {"key": "n", "label": "Overcrowded households"},
+                {"key": "pct_born_outside_uk_2021", "label": "Born outside UK, 2021"},
+            ],
+            "overcrowded homes",
+        )
+    ta_year = _latest_geo_year(ta_path, "mhclg_ta_households")
+    if ta_year:
+        ta_n, ta_names = _sum_geo(ta_path, "mhclg_ta_households", ta_year)
+        areas = []
+        for code, n in ta_n.items():
+            denom = people.get(code)
+            if not denom:
+                continue
+            areas.append(
+                {
+                    "name": ta_names.get(code) or people_names.get(code) or code,
+                    "code": code,
+                    "y": round(10000.0 * n / denom, 1),
+                    "n": int(round(n)),
+                    "population": int(round(denom)),
+                    "pct_born_outside_uk_2021": pct_abroad(code),
+                }
+            )
+        local["ta"] = scatter(
+            areas,
+            ta_year,
+            "Local authority, England",
+            "Households in temporary accommodation",
+            "Households in TA per 10,000 residents",
+            "Each point is the local authority that owes the homelessness duty at 31 March. That authority can place households out of area. This is not Home Office asylum hotels, and not immigration status.",
+            "That is a pattern of places, not who became homeless.",
+            [
+                {"key": "name", "label": "Local authority"},
+                {"key": "n", "label": "Households in TA"},
+                {"key": "y", "label": "Per 10,000"},
+                {"key": "pct_born_outside_uk_2021", "label": "Born outside UK, 2021"},
+            ],
+            "households in temporary accommodation",
+        )
+    if csp_lookup_path.exists() and crime_path.exists():
+        csp_rows = _load(csp_lookup_path)
+        by_csp_code = {row["csp_code"]: row for row in csp_rows if row.get("csp_code")}
+        by_csp_name = {_norm_place(row["csp_name"]): row for row in csp_rows}
+        by_lad_name = {_norm_place(row["lad_name"]): row for row in csp_rows}
+        csp_aliases = {
+            "kings lynn and west norfolk": "king's lynn and west norfolk",
+            "northern devon": "north devon",
+        }
+        crime_year = _latest_geo_year(crime_path, "prc_crime_excl_fraud") or pfa_year
+        counts: dict[str, float] = defaultdict(float)
+        names: dict[str, str] = {}
+        unmatched = 0
+        for row in _load(crime_path):
+            if row["series_id"] != "prc_crime_excl_fraud" or row["ye_march"] != crime_year:
+                continue
+            raw_name = row["geo_name"]
+            key = _norm_place(raw_name)
+            if key.startswith("unassigned") or "airport" in key:
+                continue
+            key = csp_aliases.get(key, key)
+            info = by_csp_code.get(row["geo_code"]) or by_csp_name.get(key) or by_lad_name.get(key)
+            if not info:
+                unmatched += 1
+                continue
+            key = info["lad_code"]
+            counts[key] += float(row["value"])
+            names[key] = info["lad_name"]
+        if unmatched:
+            print(f"unmatched {unmatched} CSP crime rows when rolling to local authority")
+        areas = []
+        for code, n in counts.items():
+            denom = people.get(code)
+            if not denom:
+                continue
+            areas.append(
+                {
+                    "name": names.get(code) or people_names.get(code) or code,
+                    "code": code,
+                    "y": round(10000.0 * n / denom, 1),
+                    "n": int(round(n)),
+                    "population": int(round(denom)),
+                    "pct_born_outside_uk_2021": pct_abroad(code),
+                }
+            )
+        local["crime"] = scatter(
+            areas,
+            crime_year,
+            "Local authority, England and Wales",
+            "Recorded crime excluding fraud",
+            "Crimes per 10,000 residents",
+            "Community safety partnership counts rolled to local authorities. A high recording rate and a high share born abroad in the same council is not evidence that one produced the other.",
+            "That is a pattern of places, not a statement about who offended.",
+            [
+                {"key": "name", "label": "Local authority"},
+                {"key": "n", "label": "Recorded"},
+                {"key": "y", "label": "Per 10,000"},
+                {"key": "pct_born_outside_uk_2021", "label": "Born outside UK, 2021"},
+            ],
+            "recorded crime",
+        )
+    return local or None
+
+
+def _place_plain(r: float | None, what: str) -> str:
+    if r is None:
+        return f"There are not enough places to compare {what} with how many people were born abroad."
+    if r >= 0.7:
+        return f"Places with more people born abroad clearly also have more {what}."
+    if r >= 0.2:
+        return f"Places with more people born abroad tend to have more {what}."
+    if r <= -0.7:
+        return f"Places with more people born abroad clearly have fewer {what}."
+    if r <= -0.2:
+        return f"Places with more people born abroad tend to have fewer {what}."
+    return f"There is no clear place pattern between {what} and how many people were born abroad."
+
+
+def _yoy_plain(r: float | None) -> str:
+    if r is None:
+        return "too few overlapping years to say whether the rises and falls match"
+    if r >= 0.7:
+        return "the rises and falls clearly go together"
+    if r >= 0.2:
+        return "the rises and falls tend to go together"
+    if r <= -0.7:
+        return "the rises and falls clearly go the other way"
+    if r <= -0.2:
+        return "the rises and falls often go the other way"
+    return "the rises and falls do not lock"
+
+
+def _place_association(
+    areas: list[dict],
+    note: str,
+    y_key: str = "rate_per_10k",
+    name_key: str = "pfa_name",
+    what: str = "this measure",
+) -> dict:
+    usable = []
+    for row in areas:
+        name = _norm_place(row.get(name_key) or _area_name(row))
+        if name in TINY_PLACES:
+            continue
+        if row.get("pct_born_outside_uk_2021") is None:
+            continue
+        if row.get(y_key) is None:
+            continue
+        usable.append(row)
+    if len(usable) < 5:
+        return {"n": len(usable), "note": note, "plain": _place_plain(None, what)}
+    xs = [row["pct_born_outside_uk_2021"] for row in usable]
+    ys = [row[y_key] for row in usable]
+    by_rate = sorted(usable, key=lambda row: -row[y_key])
+    by_abroad = sorted(usable, key=lambda row: -row["pct_born_outside_uk_2021"])
+    top_rate = [_area_name(row) for row in by_rate[:10]]
+    top_abroad = [_area_name(row) for row in by_abroad[:10]]
+    pearson = _pearson(xs, ys)
+    return {
+        "n": len(usable),
+        "pearson": pearson,
+        "spearman": _spearman(xs, ys),
+        "plain": _place_plain(pearson, what),
+        "top10_rate": top_rate,
+        "top10_born_abroad": top_abroad,
+        "top10_overlap": sorted(set(top_rate) & set(top_abroad)),
+        "highest_rate": {
+            "name": _area_name(by_rate[0]),
+            "rate_per_10k": by_rate[0].get("rate_per_10k", by_rate[0].get(y_key)),
+            "y": by_rate[0][y_key],
+            "pct_born_outside_uk_2021": by_rate[0]["pct_born_outside_uk_2021"],
+        },
+        "highest_abroad": {
+            "name": _area_name(by_abroad[0]),
+            "rate_per_10k": by_abroad[0].get("rate_per_10k", by_abroad[0].get(y_key)),
+            "y": by_abroad[0][y_key],
+            "pct_born_outside_uk_2021": by_abroad[0]["pct_born_outside_uk_2021"],
+        },
+        "note": note,
+    }
+
+
+def _place_degree(assoc: dict) -> tuple[str, str]:
+    r = assoc.get("pearson")
+    if r is None:
+        return "These tables don't cover that", "warning"
+    if r <= -0.2:
+        return "We see the reverse", "success"
+    if r >= 0.2:
+        return "Places move together, not a cause", "info"
+    return "No clear place pattern", "info"
+
+
+def _place_finding(
+    assoc: dict,
+    what: str,
+    grain: str = "police force areas",
+    unit: str = "per 10,000",
+) -> str:
+    if not assoc.get("n"):
+        return f"Not enough {grain} to compare."
+    overlap = assoc.get("top10_overlap") or []
+    overlap_text = "none" if not overlap else ", ".join(overlap)
+    hi_rate = assoc.get("highest_rate") or {}
+    hi_ab = assoc.get("highest_abroad") or {}
+    hi_y = hi_rate.get("y") if hi_rate.get("y") is not None else hi_rate.get("rate_per_10k")
+    ab_y = hi_ab.get("y") if hi_ab.get("y") is not None else hi_ab.get("rate_per_10k")
+    return (
+        f"{_place_plain(assoc.get('pearson'), what)} "
+        f"That is across {assoc.get('n', '—')} {grain}. "
+        f"The ten highest places and the ten highest born-abroad places overlap in {overlap_text}. "
+        f"{hi_rate.get('name', '—')} is highest "
+        f"({hi_y} {unit}) and "
+        f"{hi_rate.get('pct_born_outside_uk_2021', '—')}% born abroad. "
+        f"{hi_ab.get('name', '—')} has the highest share born abroad "
+        f"({hi_ab.get('pct_born_outside_uk_2021', '—')}%) and "
+        f"{ab_y} {unit}."
+    )
+
+
+def _question(
+    association: dict,
+    places: dict | None,
+    patterns: list[dict],
+    series_out: list[dict],
+    years: list[str],
+    snapshots: dict | None = None,
+) -> dict:
+    pairs = {pair["id"]: pair for pair in association.get("pairs") or []}
+    crime_mig = pairs.get("crime_vs_migration") or {}
+    violence_mig = pairs.get("violence_vs_migration") or {}
+    theft_mig = pairs.get("theft_vs_migration") or {}
+    sexual_mig = pairs.get("sexual_vs_migration") or {}
+    csew_mig = pairs.get("csew_vs_migration") or {}
+    rape_mig = pairs.get("rape_vs_migration") or {}
+    csew_rape_mig = pairs.get("csew_rape_vs_migration") or {}
+    csa_mig = pairs.get("csa_vs_migration") or {}
+    fno = pairs.get("migration_vs_fno") or {}
+    asylum_mig = pairs.get("asylum_vs_migration") or {}
+    asylum_det = pairs.get("asylum_vs_detections") or {}
+    uk_jobs_mig = pairs.get("uk_jobs_vs_migration") or {}
+    nonuk_jobs_mig = pairs.get("nonuk_jobs_vs_migration") or {}
+    wages_mig = pairs.get("wages_vs_migration") or {}
+    work_visa_mig = pairs.get("work_visas_vs_migration") or {}
+    uc_cta_mig = pairs.get("uc_cta_vs_migration") or {}
+    uc_other_mig = pairs.get("uc_other_vs_migration") or {}
+    dwp_bill_mig = pairs.get("dwp_bill_vs_migration") or {}
+    uc_spend_mig = pairs.get("uc_spend_vs_migration") or {}
+    eal_mig = pairs.get("eal_share_vs_migration") or {}
+    excess_mig = pairs.get("excess_vs_migration") or {}
+    belonging_mig = pairs.get("belonging_vs_migration") or {}
+    get_along_mig = pairs.get("get_along_vs_migration") or {}
+    trust_mig = pairs.get("trust_vs_migration") or {}
+    ta_mig = pairs.get("ta_vs_migration") or {}
+    duty_mig = pairs.get("duty_vs_migration") or {}
+    crime_place = ((places or {}).get("crime") or {}).get("association") or {}
+    csa_place = ((places or {}).get("csa") or {}).get("association") or {}
+    local = ((places or {}).get("local") or {})
+    eal_place = (local.get("eal") or {}).get("association") or {}
+    cap_place = (local.get("capacity") or {}).get("association") or {}
+    asylum_place = (local.get("asylum") or {}).get("association") or {}
+    crime_lad_place = (local.get("crime") or {}).get("association") or {}
+    overcrowd_place = (local.get("overcrowd") or {}).get("association") or {}
+    ta_place = (local.get("ta") or {}).get("association") or {}
+    crime_degree, crime_tone = _place_degree(crime_place)
+    csa_degree, csa_tone = _place_degree(csa_place)
+    cap_lad_degree, cap_lad_tone = _place_degree(cap_place)
+    asylum_lad_degree, asylum_lad_tone = _place_degree(asylum_place)
+    crime_lad_degree, crime_lad_tone = _place_degree(crime_lad_place)
+    overcrowd_lad_degree, overcrowd_lad_tone = _place_degree(overcrowd_place)
+    ta_lad_degree, ta_lad_tone = _place_degree(ta_place)
+    eal_r = eal_place.get("pearson")
+    if eal_r is None:
+        eal_lad_degree, eal_lad_tone = "These tables don't cover that", "warning"
+    elif eal_r >= 0.2:
+        eal_lad_degree, eal_lad_tone = "These move together — language, not a harm count", "info"
+    else:
+        eal_lad_degree, eal_lad_tone = _place_degree(eal_place)
+    by_pattern = {row["id"]: row for row in patterns}
+    doors = {row["id"]: row for row in (by_pattern.get("doors") or {}).get("rows") or []}
+    recording = {row["id"]: row for row in (by_pattern.get("recording") or {}).get("rows") or []}
+    rape_pat = {row["id"]: row for row in (by_pattern.get("rape_stages") or {}).get("rows") or []}
+    crime_mix = {row["id"]: row for row in (by_pattern.get("crime_mix") or {}).get("rows") or []}
+    inflows = {row["id"]: row for row in (by_pattern.get("inflows") or {}).get("rows") or []}
+    hotels_pat = {row["id"]: row for row in (by_pattern.get("asylum_hotels") or {}).get("rows") or []}
+    support_pat = {row["id"]: row for row in (by_pattern.get("asylum_support") or {}).get("rows") or []}
+    spend_pat = {row["id"]: row for row in (by_pattern.get("ho_spend") or {}).get("rows") or []}
+    paye_pat = {row["id"]: row for row in (by_pattern.get("paye_jobs") or {}).get("rows") or []}
+    wages_pat = {row["id"]: row for row in (by_pattern.get("wages") or {}).get("rows") or []}
+    work_visas_pat = {row["id"]: row for row in (by_pattern.get("work_visas") or {}).get("rows") or []}
+    uc_pat = {row["id"]: row for row in (by_pattern.get("uc_status") or {}).get("rows") or []}
+    bill_pat = {row["id"]: row for row in (by_pattern.get("dwp_bill") or {}).get("rows") or []}
+    eal_pat = {row["id"]: row for row in (by_pattern.get("eal_language") or {}).get("rows") or []}
+    cap_pat = {row["id"]: row for row in (by_pattern.get("school_capacity") or {}).get("rows") or []}
+    ks4_pat = {row["id"]: row for row in (by_pattern.get("ks4_language") or {}).get("rows") or []}
+    belong_pat = {row["id"]: row for row in (by_pattern.get("cls_belonging") or {}).get("rows") or []}
+    along_pat = {row["id"]: row for row in (by_pattern.get("cls_backgrounds") or {}).get("rows") or []}
+    trust_pat = {row["id"]: row for row in (by_pattern.get("cls_trust") or {}).get("rows") or []}
+    ta_pat = {row["id"]: row for row in (by_pattern.get("ta_stock") or {}).get("rows") or []}
+    duty_pat = {row["id"]: row for row in (by_pattern.get("homeless_duty") or {}).get("rows") or []}
+    by_id = {row["id"]: row for row in series_out}
+
+    def pct(row_id: str, group: dict) -> str:
+        row = group.get(row_id) or {}
+        change = row.get("change_pct")
+        if change is None:
+            return "—"
+        sign = "+" if change > 0 else ""
+        return f"{sign}{change}%"
+
+    def latest(series_id: str) -> tuple[str, float] | None:
+        src = by_id.get(series_id)
+        if not src:
+            return None
+        return _last_present(src["values"], years)
+
+    def at_year(series_id: str, year: str) -> float | None:
+        src = by_id.get(series_id)
+        if not src or year not in years:
+            return None
+        return src["values"][years.index(year)]
+
+    def people(value: float | None) -> str:
+        if value is None:
+            return "—"
+        return f"{int(round(value)):,}"
+
+    def billions(millions: float | None) -> str:
+        if millions is None:
+            return "—"
+        return f"£{millions / 1000:.2f}bn"
+
+    asra = latest("ho_asra_spend")
+    asra_2024 = at_year("ho_asra_spend", "2024")
+    del_latest = at_year("ho_resource_del", asra[0]) if asra else None
+    asra_share = None
+    if asra and del_latest:
+        asra_share = round(100.0 * asra[1] / del_latest, 1)
+    cta = latest("uc_cta")
+    not_cta = latest("uc_not_cta")
+    refugee = latest("uc_refugee")
+    euss = latest("uc_euss")
+    uc_den = None
+    cta_share = None
+    if cta and not_cta and cta[0] == not_cta[0]:
+        uc_den = cta[1] + not_cta[1]
+        cta_share = round(100.0 * cta[1] / uc_den, 1)
+    dwp_total = latest("dwp_total_spend")
+    dwp_uc = latest("dwp_uc_spend")
+    dwp_pension = latest("dwp_pension_spend")
+    dwp_pip = latest("dwp_pip_spend")
+    dwp_hb = latest("dwp_hb_spend")
+    dwp_2015 = at_year("dwp_total_spend", "2015")
+    pension_share = None
+    uc_spend_share = None
+    if dwp_total and dwp_pension and dwp_total[0] == dwp_pension[0]:
+        pension_share = round(100.0 * dwp_pension[1] / dwp_total[1], 1)
+    if dwp_total and dwp_uc and dwp_total[0] == dwp_uc[0]:
+        uc_spend_share = round(100.0 * dwp_uc[1] / dwp_total[1], 1)
+    work_snap = ((snapshots or {}).get("uc_employment") or {})
+    cta_work = work_snap.get("cta") or {}
+    other_work = work_snap.get("not_cta") or {}
+    refugee_work = work_snap.get("refugee") or {}
+    supported = latest("ho_asylum_supported")
+    hotels = latest("ho_asylum_hotels")
+    eal_share = latest("dfe_eal_share")
+    eal_n = latest("dfe_eal_headcount")
+    eal_2018 = at_year("dfe_eal_share", "2018")
+    pupils = latest("dfe_pupils_total")
+    excess = latest("dfe_capacity_excess")
+    excess_pct = latest("dfe_capacity_excess_pct")
+    unfilled = latest("dfe_capacity_unfilled_pct")
+    excess_2013 = at_year("dfe_capacity_excess", "2013")
+    att8_eal = latest("dfe_ks4_att8_eal")
+    att8_eng = latest("dfe_ks4_att8_english")
+    em95_eal = latest("dfe_ks4_em95_eal")
+    em95_eng = latest("dfe_ks4_em95_english")
+    belong = latest("cls_belonging")
+    belong_2019 = at_year("cls_belonging", "2019")
+    get_along = latest("cls_get_along")
+    get_along_2019 = at_year("cls_get_along", "2019")
+    trust = latest("cls_trust")
+    trust_2019 = at_year("cls_trust", "2019")
+    ta_hh = latest("mhclg_ta_households")
+    ta_2013 = at_year("mhclg_ta_households", "2013")
+    ta_2019 = at_year("mhclg_ta_households", "2019")
+    duty_hh = latest("mhclg_homeless_duty")
+    duty_2019 = at_year("mhclg_homeless_duty", "2019")
+    birth_snap = (snapshots or {}).get("overcrowd_birth") or {}
+    birth_groups = {row["id"]: row for row in birth_snap.get("groups") or []}
+    uk_crowd = birth_groups.get("uk") or {}
+    out_crowd = birth_groups.get("outside") or {}
+    mix_crowd = birth_groups.get("mixed") or {}
+    eng_crowd_n = sum(row.get("overcrowded") or 0 for row in birth_groups.values())
+    eng_crowd_hh = sum(row.get("households") or 0 for row in birth_groups.values())
+    eng_crowd_share = round(100.0 * eng_crowd_n / eng_crowd_hh, 1) if eng_crowd_hh else None
+
+    crime_chapter = {
+        "answer": (
+            "Not on crime — the first domain these series can answer. Recorded crime as a whole, "
+            "sexual abuse inside that total, and child sexual abuse inside sexual offences, do not lock "
+            "to net migration. That is not a clean bill of health for every other domain. "
+            "Public money, work, benefits, schools, cohesion, and housing are later open domains."
+        ),
+        "scope": (
+            "This chapter is crime. Year ending March, 2013–2025 where the series exist. "
+            "England and Wales for crime; United Kingdom for migration."
+        ),
+        "layers": [
+            {"id": "overall", "label": "Crime overall", "href": "#crime-overall"},
+            {"id": "sexual", "label": "Sexual abuse", "href": "#sexual-abuse"},
+            {"id": "csa", "label": "Child sexual abuse", "href": "#child-sexual-abuse"},
+        ],
+        "glossary": [
+            {
+                "term": "Recorded crime",
+                "text": "What police wrote down in England and Wales. Not a survey of how much crime happened. Fraud is left out of the headline total because it is collected separately.",
+            },
+            {
+                "term": "Sexual offences",
+                "text": "The sexual-crime slice of recorded crime, any age. Child sexual abuse is the part whose codes name a child.",
+            },
+            {
+                "term": "CSA",
+                "text": "Child sexual abuse. A subset of sexual offences — not a separate total beside them.",
+            },
+            {
+                "term": "Net migration",
+                "text": "People arriving to live in the UK, minus people leaving, for a year or more. Not how many people born abroad live here.",
+            },
+            {
+                "term": "Born outside the UK",
+                "text": "Share of usual residents on Census Day 2021. A stock, not that year’s migration, and not immigration status.",
+            },
+            {
+                "term": "CSEW",
+                "text": "Crime Survey for England and Wales. Here: share of adults aged 16–59 who say they were sexually assaulted, or raped, in the last year. Not children, not a police count, and not a conviction.",
+            },
+            {
+                "term": "Recorded rape",
+                "text": "Police writing-down of rape of a person aged 16+. A subset of sexual offences. Not the Crime Survey, not a guilty verdict, and not the offender’s immigration status. Child-named rape is inside CSA, not this line.",
+            },
+            {
+                "term": "Rate",
+                "text": "Recorded offences per 10,000 people living in that police force area. For CSA the denominator is children aged 0–15.",
+            },
+        ],
+        "claims": [
+            {
+                "id": "national_crime",
+                "group": "Crime overall",
+                "nest": 0,
+                "claim": "Net migration is driving recorded crime",
+                "finding": (
+                    f"Recorded crime and net migration: {_yoy_plain(crime_mig.get('yoy_r'))}. "
+                    f"Violence: {_yoy_plain(violence_mig.get('yoy_r'))}. Theft: {_yoy_plain(theft_mig.get('yoy_r'))}. "
+                    "Two long climbs can look related; the leftover wiggles do not lock."
+                ),
+                "degree": "The numbers don't back this",
+                "tone": "success",
+            },
+            {
+                "id": "places_crime",
+                "group": "Crime overall",
+                "nest": 0,
+                "claim": "Communities with more people born abroad have more recorded crime",
+                "finding": _place_finding(crime_place, "recorded crime"),
+                "degree": crime_degree,
+                "tone": crime_tone,
+            },
+            {
+                "id": "places_crime_lad",
+                "group": "Crime overall",
+                "nest": 0,
+                "claim": "Councils with more people born abroad have more recorded crime",
+                "finding": _place_finding(
+                    crime_lad_place,
+                    "recorded crime",
+                    grain="local authorities",
+                    unit="per 10,000",
+                ),
+                "degree": crime_lad_degree,
+                "tone": crime_lad_tone,
+            },
+            {
+                "id": "recording_crime",
+                "group": "Crime overall",
+                "nest": 0,
+                "claim": "The rise in recorded crime is a rise in crime, and immigration explains it",
+                "finding": (
+                    f"From 2013, recorded crime excluding fraud {pct('prc_crime_excl_fraud', crime_mix)}; "
+                    f"violence {pct('prc_violence', crime_mix)}; theft {pct('prc_theft', crime_mix)}. "
+                    "ONS already treats police-recorded crime as a poor guide to trends in incidence."
+                ),
+                "degree": "Looks like more recording, not a single crime wave",
+                "tone": "info",
+            },
+            {
+                "id": "prisons",
+                "group": "Crime overall",
+                "nest": 0,
+                "claim": "More arrivals mean more non-British prisoners",
+                "finding": (
+                    f"Non-British prisoners and net migration: {_yoy_plain(fno.get('yoy_r'))}. "
+                    "Nationality is not immigration status. Irish citizens and long-settled residents are in the foreign-national total."
+                ),
+                "degree": "The numbers don't back this",
+                "tone": "success",
+            },
+            {
+                "id": "detections",
+                "group": "Crime overall",
+                "nest": 0,
+                "claim": "Detected illegal entry is the crime problem in communities",
+                "finding": (
+                    f"From 2019, detections {pct('ho_illegal_entry', inflows)}. "
+                    "That is people found on or shortly after arrival, not a crime count. The Home Office does not publish an official stock of people here without permission."
+                ),
+                "degree": "That's not what this number counts",
+                "tone": "warning",
+            },
+            {
+                "id": "national_sexual",
+                "group": "Sexual abuse, inside crime",
+                "nest": 1,
+                "claim": "Net migration is driving sexual abuse",
+                "finding": (
+                    f"Police-recorded sexual offences and net migration: {_yoy_plain(sexual_mig.get('yoy_r'))}. "
+                    f"The adult survey of sexual assault: {_yoy_plain(csew_mig.get('yoy_r'))}."
+                ),
+                "degree": "The numbers don't back this",
+                "tone": "success",
+            },
+            {
+                "id": "recording_sexual",
+                "group": "Sexual abuse, inside crime",
+                "nest": 1,
+                "claim": "The rise in recorded sexual crime is a rise in abuse, and immigration explains it",
+                "finding": (
+                    f"From 2013, recorded sexual offences {pct('prc_sexual_all', recording)}; "
+                    f"Crime Survey adult sexual assault {pct('csew_sexual_assault', recording)}. "
+                    "ONS already treats police-recorded sexual offences as a poor guide to incidence."
+                ),
+                "degree": "Looks like more recording, not more abuse",
+                "tone": "info",
+            },
+            {
+                "id": "national_rape",
+                "group": "Sexual abuse, inside crime",
+                "nest": 1,
+                "claim": "Net migration is driving rape",
+                "finding": (
+                    f"Recorded rape of a person aged 16+ and net migration: {_yoy_plain(rape_mig.get('yoy_r'))}. "
+                    f"The adult survey of rape: {_yoy_plain(csew_rape_mig.get('yoy_r'))}. "
+                    "Neither series is convictions, and neither names who offended."
+                ),
+                "degree": "The numbers don't lock this to immigration",
+                "tone": "success",
+            },
+            {
+                "id": "recording_rape",
+                "group": "Sexual abuse, inside crime",
+                "nest": 1,
+                "claim": "The rise in recorded rape is a rise in rape, and immigration explains it",
+                "finding": (
+                    f"From 2013, recorded rape {pct('prc_rape_adult', rape_pat)}; "
+                    f"Crime Survey adult rape {pct('csew_rape', rape_pat)}. "
+                    "A police file can climb while a random sample of adults does not. That points at reporting and recording, not a single immigration-driven wave. "
+                    "This is still not a count of convicted rapists, and not a count by illegal status."
+                ),
+                "degree": "Looks like more recording, not a matching survey rise",
+                "tone": "info",
+            },
+            {
+                "id": "national_csa",
+                "group": "Child sexual abuse, inside sexual abuse",
+                "nest": 2,
+                "claim": "Net migration is driving police-recorded child sexual offences",
+                "finding": (
+                    f"Police-recorded child sexual offences and net migration: {_yoy_plain(csa_mig.get('yoy_r'))}. "
+                    "This is the child-named subset of sexual offences, not a separate epidemic beside them."
+                ),
+                "degree": "The numbers don't back this",
+                "tone": "success",
+            },
+            {
+                "id": "places_csa",
+                "group": "Child sexual abuse, inside sexual abuse",
+                "nest": 2,
+                "claim": "Communities with more people born abroad have more recorded CSA",
+                "finding": _place_finding(csa_place, "recorded child sexual offences"),
+                "degree": csa_degree,
+                "tone": csa_tone,
+            },
+            {
+                "id": "recording_csa",
+                "group": "Child sexual abuse, inside sexual abuse",
+                "nest": 2,
+                "claim": "The rise in recorded CSA is a rise in child abuse, and immigration explains it",
+                "finding": (
+                    f"From 2013, recorded in-person CSA {pct('prc_csa_contact', recording)}. "
+                    f"From 2016, social-care CSE {pct('dfe_cin_cse', doors)}; "
+                    f"sexual-category protection plans {pct('dfe_cpp_sexual', doors)}. "
+                    "Social care did not climb with police recording."
+                ),
+                "degree": "Looks like more recording, not more abuse",
+                "tone": "info",
+            },
+        ],
+    }
+
+    money_chapter = {
+        "answer": (
+            "Tax is spent on asylum support — a real Home Office bill, not a rumour. "
+            "These tables do not give a total for ‘immigrants’ across housing, the NHS and benefits, "
+            "and they do not give a spend figure for people here illegally. "
+            "State benefits are a later domain. What public money can count is named below."
+        ),
+        "scope": (
+            "This chapter is public money. Home Office outturn is financial years ending March. "
+            "Asylum support is a 31 March stock. State benefits — Universal Credit people and the DWP bill — are the next domain. "
+            "None of these is NHS spend by immigration status."
+        ),
+        "layers": [
+            {"id": "spend", "label": "Home Office spend", "href": "#public-money-spend"},
+            {"id": "housing", "label": "Asylum housing", "href": "#asylum-housing"},
+            {"id": "benefits", "label": "Benefits", "href": "#benefits-caseload"},
+            {"id": "nhs", "label": "NHS", "href": "#nhs-spend"},
+        ],
+        "glossary": [
+            {
+                "term": "ASRA",
+                "text": "Asylum Support, Resettlement and Accommodation. A Home Office Resource DEL line: money the department spent, not all UK tax. It includes resettlement, not only hotels.",
+            },
+            {
+                "term": "Asylum support",
+                "text": "People the Home Office is housing or giving subsistence to at 31 March, under Section 95, 98 or 4. A headcount, not a pound total. Not council housing.",
+            },
+            {
+                "term": "NRPF",
+                "text": "No recourse to public funds. Many people on visas, and people here without permission, cannot claim Universal Credit or similar benefits.",
+            },
+            {
+                "term": "Universal Credit status",
+                "text": "Who is on the caseload, by immigration status recorded on DWP systems. People, not pounds. Great Britain. Common Travel Area means UK, Ireland, or right of abode.",
+            },
+            {
+                "term": "IHS",
+                "text": "Immigration Health Surcharge. A fee many visa applicants pay. It is income, not an official NHS spend-on-migrants line.",
+            },
+        ],
+        "claims": [
+            {
+                "id": "asra_bill",
+                "group": "Home Office spend",
+                "nest": 0,
+                "claim": "Tax is being spent on immigration, especially asylum hotels",
+                "finding": (
+                    f"ASRA outturn was {billions(asra_2024)} in year ending March 2024, "
+                    f"then {billions(asra[1]) if asra else '—'} in {asra[0] if asra else '—'}"
+                    f"{f', {asra_share}% of Home Office Resource DEL' if asra_share is not None else ''}. "
+                    f"From 2024, ASRA {pct('ho_asra_spend', spend_pat)}. "
+                    "That is Home Office asylum support, resettlement and accommodation — not hotels only, "
+                    "not council housing, and not a share of all UK tax."
+                ),
+                "degree": "This spend is real, and it is not the whole tax bill",
+                "tone": "info",
+            },
+            {
+                "id": "enforcement_bill",
+                "group": "Home Office spend",
+                "nest": 0,
+                "claim": "The only immigration cost is supporting arrivals; enforcement is small",
+                "finding": (
+                    f"From 2024, Immigration Enforcement {pct('ho_enforcement_spend', spend_pat)}; "
+                    f"Border Force {pct('ho_border_force_spend', spend_pat)}; "
+                    f"whole Home Office Resource DEL {pct('ho_resource_del', spend_pat)}. "
+                    "These lines split out in 2023-24. They are still Home Office resource, not NHS or DWP."
+                ),
+                "degree": "Enforcement is a separate, smaller Home Office line",
+                "tone": "info",
+            },
+            {
+                "id": "asylum_hotels_claim",
+                "group": "Asylum housing",
+                "nest": 0,
+                "claim": "Asylum hotels are filling up and that is the housing crisis",
+                "finding": (
+                    f"People in contingency hotels {pct('ho_asylum_hotels', hotels_pat)} from 2023. "
+                    f"Latest, {hotels[0] if hotels else '—'}: {people(hotels[1]) if hotels else '—'} in hotels. "
+                    f"People on any asylum support {pct('ho_asylum_supported', support_pat)} from 2014; "
+                    f"latest {supported[0] if supported else '—'}: {people(supported[1]) if supported else '—'}. "
+                    "This is Home Office support, not social housing lets, and not people here illegally as a stock."
+                ),
+                "degree": "Hotel use fell after the peak; support is still a large stock",
+                "tone": "info",
+            },
+            {
+                "id": "places_asylum",
+                "group": "Asylum housing",
+                "nest": 0,
+                "claim": "Asylum support is dumped on communities that already have more people born abroad",
+                "finding": _place_finding(
+                    asylum_place,
+                    "people on asylum support",
+                    grain="local authorities in England and Wales",
+                    unit="per 10,000",
+                )
+                + " This is dispersal of people the Home Office is supporting, not council housing.",
+                "degree": asylum_lad_degree,
+                "tone": asylum_lad_tone,
+            },
+            {
+                "id": "asylum_vs_mig",
+                "group": "Asylum housing",
+                "nest": 0,
+                "claim": "Net migration is what fills asylum support",
+                "finding": (
+                    f"People on asylum support and net migration: {_yoy_plain(asylum_mig.get('yoy_r'))}. "
+                    f"Support and detected illegal entry: {_yoy_plain(asylum_det.get('yoy_r'))}. "
+                    "Support includes visa-route claimants as well as small-boat arrivals."
+                ),
+                "degree": "Related objects, not the same bill",
+                "tone": "info",
+            },
+            {
+                "id": "illegal_benefits",
+                "group": "Benefits",
+                "nest": 0,
+                "claim": "Illegal immigrants are costing billions in benefits",
+                "finding": (
+                    "People here without permission generally have no recourse to public funds. "
+                    "Universal Credit by immigration status, and the DWP benefits bill, are in the Benefits domain. "
+                    "This chapter does not add them to Home Office asylum spend."
+                ),
+                "degree": "That's a different object — see Benefits",
+                "tone": "info",
+            },
+            {
+                "id": "legal_benefits",
+                "group": "Benefits",
+                "nest": 0,
+                "claim": "Legal migrants are a drain on Universal Credit",
+                "finding": (
+                    "Universal Credit is people in Great Britain, not a pound total by status. "
+                    "The Benefits domain names the caseload and the DWP bill separately."
+                ),
+                "degree": "See the Benefits domain",
+                "tone": "info",
+            },
+            {
+                "id": "nhs_migrants",
+                "group": "NHS",
+                "nest": 0,
+                "claim": "Legal and illegal immigration is draining the NHS",
+                "finding": (
+                    "There is no official NHS spend-by-immigration-status series in these tables. "
+                    "The Immigration Health Surcharge is a fee many visa applicants pay — income, not an NHS cost line. "
+                    "Overseas visitor charging is a small recovery object, not migrant NHS use. "
+                    "Asylum support spend is Home Office, not the NHS."
+                ),
+                "degree": "These tables don't cover that",
+                "tone": "warning",
+            },
+            {
+                "id": "illegal_total",
+                "group": "NHS",
+                "nest": 0,
+                "claim": "We can add up the tax cost of people here illegally",
+                "finding": (
+                    "The Home Office does not publish an official stock of people here without permission. "
+                    "Detections are arrivals found on or shortly after entry. Asylum support is a different object. "
+                    "Without a stock, there is no official housing, NHS, or benefits total for that group."
+                ),
+                "degree": "These tables don't cover that",
+                "tone": "warning",
+            },
+        ],
+    }
+
+    uk_jobs = latest("hmrc_paye_uk")
+    nonuk_jobs = latest("hmrc_paye_nonuk")
+    eu_jobs = latest("hmrc_paye_eu")
+    noneu_jobs = latest("hmrc_paye_noneu")
+    nonuk_share = latest("hmrc_paye_nonuk_share")
+    median_uk = latest("hmrc_median_uk")
+    median_noneu = latest("hmrc_median_noneu")
+    real_pay = latest("awe_real_regular")
+    work_visas = latest("ho_visas_work")
+    visas_2024 = at_year("ho_visas_work", "2024")
+    uk_2015 = at_year("hmrc_paye_uk", "2015")
+    share_2015 = at_year("hmrc_paye_nonuk_share", "2015")
+
+    work_chapter = {
+        "answer": (
+            "Not as a wipeout of UK jobs, and not as a simple cut in whole-economy real pay. "
+            "Non-UK-national payroll jobs rose, and work visas spiked then fell. "
+            "These tables do not count illegal working, and they do not give a wage series by immigration status."
+        ),
+        "scope": (
+            "This chapter is work and wages. PAYE jobs and median pay are March snapshots, United Kingdom. "
+            "Average weekly earnings are Great Britain. Work visas are UK entry-clearance grants, year ending March. "
+            "Nationality at National Insurance registration is not immigration status."
+        ),
+        "layers": [
+            {"id": "jobs", "label": "Jobs", "href": "#work-jobs"},
+            {"id": "wages", "label": "Wages", "href": "#work-wages"},
+            {"id": "visas", "label": "Work visas", "href": "#work-visas"},
+            {"id": "illegal-work", "label": "Illegal working", "href": "#work-illegal"},
+        ],
+        "glossary": [
+            {
+                "term": "PAYE employment",
+                "text": "A job on an employer’s payroll, from HMRC Real Time Information. One person can have more than one. Not a Labour Force Survey count of people.",
+            },
+            {
+                "term": "Nationality at NI registration",
+                "text": "What someone told HMRC when they got a National Insurance number. Later British citizenship is not updated, so the non-UK count runs high. Not visa status, and not ‘born abroad’.",
+            },
+            {
+                "term": "AWE",
+                "text": "Average weekly earnings. Whole-economy regular pay in Great Britain. Real terms take out inflation. Not a migrant wage series.",
+            },
+            {
+                "term": "Work visa",
+                "text": "An entry-clearance grant to work. A flow of permissions, not a count of people in jobs.",
+            },
+        ],
+        "claims": [
+            {
+                "id": "took_jobs",
+                "group": "Jobs",
+                "nest": 0,
+                "claim": "Immigrants are taking British jobs",
+                "finding": (
+                    f"UK-national payroll jobs {pct('hmrc_paye_uk', paye_pat)} from 2015; "
+                    f"latest {uk_jobs[0] if uk_jobs else '—'}: {people(uk_jobs[1]) if uk_jobs else '—'}"
+                    f"{f' (from {people(uk_2015)} in 2015)' if uk_2015 else ''}. "
+                    f"Non-UK-national payroll jobs {pct('hmrc_paye_nonuk', paye_pat)}; "
+                    f"EU {pct('hmrc_paye_eu', paye_pat)}; non-EU {pct('hmrc_paye_noneu', paye_pat)}. "
+                    f"Non-UK share {share_2015 if share_2015 is not None else '—'}% in 2015, "
+                    f"{nonuk_share[1] if nonuk_share else '—'}% in {nonuk_share[0] if nonuk_share else '—'}. "
+                    "These are jobs on payroll, nationality at NI registration, not people displaced."
+                ),
+                "degree": "UK payroll jobs did not collapse",
+                "tone": "info",
+            },
+            {
+                "id": "jobs_lock",
+                "group": "Jobs",
+                "nest": 0,
+                "claim": "Net migration is what moves UK and non-UK jobs year to year",
+                "finding": (
+                    f"UK-national payroll jobs and net migration: {_yoy_plain(uk_jobs_mig.get('yoy_r'))}. "
+                    f"Non-UK-national payroll jobs: {_yoy_plain(nonuk_jobs_mig.get('yoy_r'))}. "
+                    "A matching wiggle is still not a cause."
+                ),
+                "degree": "UK payroll jobs move with the inflow more than non-UK jobs do — still not a cause",
+                "tone": "info",
+            },
+            {
+                "id": "wage_cut",
+                "group": "Wages",
+                "nest": 0,
+                "claim": "Immigration is cutting wages",
+                "finding": (
+                    f"Whole-economy real regular weekly pay {pct('awe_real_regular', wages_pat)} from 2015; "
+                    f"latest {real_pay[0] if real_pay else '—'}: £{real_pay[1] if real_pay else '—'} a week (Great Britain, CPIH). "
+                    f"Median monthly payroll pay, UK nationals {pct('hmrc_median_uk', wages_pat)}; "
+                    f"non-EU nationals {pct('hmrc_median_noneu', wages_pat)}. "
+                    f"In {median_uk[0] if median_uk else '—'}, UK median £{people(median_uk[1]) if median_uk else '—'}; "
+                    f"non-EU median £{people(median_noneu[1]) if median_noneu else '—'}. "
+                    "AWE is not pay by immigration status. A median is not a typical new arrival."
+                ),
+                "degree": "No simple undercut in these pay series",
+                "tone": "info",
+            },
+            {
+                "id": "wage_lock",
+                "group": "Wages",
+                "nest": 0,
+                "claim": "When net migration rises, real pay falls",
+                "finding": (
+                    f"Real regular weekly pay and net migration: {_yoy_plain(wages_mig.get('yoy_r'))}."
+                ),
+                "degree": "The wiggles often went opposite ways — not a cause",
+                "tone": "info",
+            },
+            {
+                "id": "visa_flood",
+                "group": "Work visas",
+                "nest": 0,
+                "claim": "Work visas flooded the labour market and that is the jobs story",
+                "finding": (
+                    f"Work visa grants {pct('ho_visas_work', work_visas_pat)} from 2015"
+                    f"{f'; they peaked at {people(visas_2024)} in 2024' if visas_2024 else ''}. "
+                    f"Latest {work_visas[0] if work_visas else '—'}: {people(work_visas[1]) if work_visas else '—'}. "
+                    f"Work visa grants and net migration: {_yoy_plain(work_visa_mig.get('yoy_r'))}. "
+                    "A grant is a permission, not a job. PAYE non-EU employments are the stock on payroll."
+                ),
+                "degree": "Visas spiked, then fell; that is not the payroll stock",
+                "tone": "info",
+            },
+            {
+                "id": "illegal_jobs",
+                "group": "Illegal working",
+                "nest": 0,
+                "claim": "Illegal workers are taking jobs and undercutting wages",
+                "finding": (
+                    "PAYE is legal payroll. Nationality at NI registration is not ‘here illegally’. "
+                    "Detected illegal entry is arrivals found on or shortly after entry, not people in work. "
+                    "The Home Office does not publish an official stock of people working without permission, "
+                    "and there is no official wage series for that group."
+                ),
+                "degree": "These tables don't cover that",
+                "tone": "warning",
+            },
+        ],
+    }
+
+    benefits_chapter = {
+        "answer": (
+            "Not as a migrant takeover of Universal Credit, and not as an official ‘immigrants’ bill. "
+            "Most people on Universal Credit are British, Irish, or have right of abode. "
+            "The DWP benefits bill is real, and most of it is State Pension. "
+            "These tables do not split that bill by immigration status, and they do not count people here illegally on benefits."
+        ),
+        "scope": (
+            "This chapter is state benefits. Universal Credit is people in Great Britain each February. "
+            "Employment on UC is a January snapshot. DWP expenditure is financial-year outturn, pounds, not by status. "
+            "No recourse to public funds keeps many people without permission, and many recent migrants, off this caseload."
+        ),
+        "layers": [
+            {"id": "caseload", "label": "Universal Credit", "href": "#benefits-caseload"},
+            {"id": "work", "label": "In work", "href": "#benefits-work"},
+            {"id": "bill", "label": "The bill", "href": "#benefits-spend"},
+            {"id": "nrpf", "label": "Who is excluded", "href": "#benefits-nrpf"},
+        ],
+        "glossary": [
+            {
+                "term": "Universal Credit status",
+                "text": "Who is on the caseload, by immigration status recorded on DWP systems. People, not pounds. Great Britain. Common Travel Area means UK, Ireland, or right of abode.",
+            },
+            {
+                "term": "NRPF",
+                "text": "No recourse to public funds. Many people on visas, and people here without permission, cannot claim Universal Credit or similar benefits.",
+            },
+            {
+                "term": "DWP outturn",
+                "text": "What was spent, in pounds, in a financial year ending March. Not a forecast, and not a split by immigration status.",
+            },
+            {
+                "term": "State Pension",
+                "text": "Usually paid from National Insurance contributions. It is the largest line in the benefits bill. It is not Universal Credit, and it is not a count of recent arrivals.",
+            },
+        ],
+        "claims": [
+            {
+                "id": "illegal_uc",
+                "group": "Universal Credit",
+                "nest": 0,
+                "claim": "Illegal immigrants are costing billions in benefits",
+                "finding": (
+                    "People here without permission generally have no recourse to public funds. "
+                    f"In {cta[0] if cta else 'February'}, {people(cta[1]) if cta else '—'} people on Universal Credit "
+                    f"were UK, Irish, or right of abode"
+                    f"{f' ({cta_share}% of those with a recorded status)' if cta_share is not None else ''}. "
+                    f"{people(not_cta[1]) if not_cta else '—'} had another recorded status, including EU settled status "
+                    f"and indefinite leave. Refugees: {people(refugee[1]) if refugee else '—'}. "
+                    "This is a headcount in Great Britain, not pounds, and not people here illegally."
+                ),
+                "degree": "That's not what these numbers count",
+                "tone": "warning",
+            },
+            {
+                "id": "legal_uc",
+                "group": "Universal Credit",
+                "nest": 0,
+                "claim": "Legal migrants are a drain on Universal Credit",
+                "finding": (
+                    f"From 2023, CTA caseload {pct('uc_cta', uc_pat)}; other recorded statuses {pct('uc_not_cta', uc_pat)}. "
+                    f"EU Settlement Scheme: {people(euss[1]) if euss else '—'}. "
+                    f"Non-CTA recorded statuses together: {people(not_cta[1]) if not_cta else '—'}. "
+                    "Settled status and indefinite leave are people already allowed to live here, not this year’s arrivals. "
+                    "There is no official UC spend series by immigration status in these files."
+                ),
+                "degree": "People on UC, not a migrant benefits bill",
+                "tone": "info",
+            },
+            {
+                "id": "uc_lock",
+                "group": "Universal Credit",
+                "nest": 0,
+                "claim": "Net migration is what fills Universal Credit year to year",
+                "finding": (
+                    f"UK, Irish and CTA caseload and net migration: {_yoy_plain(uc_cta_mig.get('yoy_r'))}. "
+                    f"Other recorded statuses: {_yoy_plain(uc_other_mig.get('yoy_r'))}. "
+                    "The immigration-status tables only have a few Februaries, so a short series is not a hidden cause."
+                ),
+                "degree": "Too short a series to treat as a law",
+                "tone": "info",
+            },
+            {
+                "id": "uc_jobs",
+                "group": "In work",
+                "nest": 0,
+                "claim": "Migrants on Universal Credit are not working",
+                "finding": (
+                    f"In {work_snap.get('period_label', 'January')}, "
+                    f"{cta_work.get('in_work_share', '—')}% of CTA claimants were in PAYE or self-employment "
+                    f"({people(cta_work.get('in_work'))} in work, {people(cta_work.get('out_of_work'))} not). "
+                    f"Other recorded statuses: {other_work.get('in_work_share', '—')}% in work "
+                    f"({people(other_work.get('in_work'))} in work, {people(other_work.get('out_of_work'))} not). "
+                    f"Refugees: {refugee_work.get('in_work_share', '—')}% in work. "
+                    "Universal Credit is designed to be claimed in work. This is not people here illegally."
+                ),
+                "degree": "A large share of non-CTA claimants are in work",
+                "tone": "info",
+            },
+            {
+                "id": "dwp_bill_claim",
+                "group": "The bill",
+                "nest": 0,
+                "claim": "Immigration is blowing up the benefits bill",
+                "finding": (
+                    f"Total benefit expenditure {pct('dwp_total_spend', bill_pat)} from 2015; "
+                    f"latest {dwp_total[0] if dwp_total else '—'}: {billions(dwp_total[1]) if dwp_total else '—'}"
+                    f"{f' (from {billions(dwp_2015)} in 2015)' if dwp_2015 else ''}. "
+                    f"State Pension {pct('dwp_pension_spend', bill_pat)}; "
+                    f"{billions(dwp_pension[1]) if dwp_pension else '—'}"
+                    f"{f', {pension_share}% of the total' if pension_share is not None else ''}. "
+                    f"Universal Credit spend {billions(dwp_uc[1]) if dwp_uc else '—'}"
+                    f"{f', {uc_spend_share}% of the total' if uc_spend_share is not None else ''}. "
+                    f"The benefits bill and net migration: {_yoy_plain(dwp_bill_mig.get('yoy_r'))}. "
+                    f"Universal Credit spend: {_yoy_plain(uc_spend_mig.get('yoy_r'))}. "
+                    "This is the DWP bill, not a split by immigration status."
+                ),
+                "degree": "The bill is real; these tables do not name who received it",
+                "tone": "info",
+            },
+            {
+                "id": "other_benefits",
+                "group": "The bill",
+                "nest": 0,
+                "claim": "Housing Benefit, PIP and the State Pension are migrant costs too",
+                "finding": (
+                    f"Housing Benefit excluding Universal Credit, latest {dwp_hb[0] if dwp_hb else '—'}: "
+                    f"{billions(dwp_hb[1]) if dwp_hb else '—'}. "
+                    f"PIP: {billions(dwp_pip[1]) if dwp_pip else '—'}. "
+                    f"State Pension: {billions(dwp_pension[1]) if dwp_pension else '—'}. "
+                    "None of these lines is published by immigration status. DWP stopped the old nationality-at-NI-registration claimant series because it was not nationality at the point of claiming."
+                ),
+                "degree": "These tables don't cover that split",
+                "tone": "warning",
+            },
+            {
+                "id": "nrpf_gap",
+                "group": "Who is excluded",
+                "nest": 0,
+                "claim": "People here illegally are still claiming the full range of state benefits",
+                "finding": (
+                    "No recourse to public funds is a legal exclusion, not a count of zero cost. "
+                    "Asylum support is Home Office, not DWP. Child Benefit, tax credits and Northern Ireland are not in the UC table. "
+                    "There is no official benefits spend for people here without permission, because there is no official stock of that group."
+                ),
+                "degree": "These tables don't cover that",
+                "tone": "warning",
+            },
+        ],
+    }
+
+    schools_chapter = {
+        "answer": (
+            "Not as an official count of immigrant pupils, and not as national overcrowding. "
+            "English as an additional language is a language-at-home flag, not immigration. "
+            "Pupils in excess of capacity are a small share of places, and that leftover is smaller than it was. "
+            "Pupils with English as an additional language had higher Attainment 8 than pupils with English as a first language. "
+            "These tables do not count nationality, illegal status, or asylum children in schools."
+        ),
+        "scope": (
+            "This chapter is schools in England. The January census is lined up with year ending March. "
+            "Capacity is 1 May. GCSEs are the summer of that academic year. "
+            "First language is not immigration status. Independent schools are left out of the language totals."
+        ),
+        "layers": [
+            {"id": "language", "label": "Language", "href": "#schools-language"},
+            {"id": "capacity", "label": "Places", "href": "#schools-places"},
+            {"id": "exams", "label": "Exams", "href": "#schools-exams"},
+            {"id": "gap", "label": "What is missing", "href": "#schools-gap"},
+        ],
+        "glossary": [
+            {
+                "term": "EAL",
+                "text": "English as an additional language. The school census flag for a first language other than English at home. Not English proficiency, not nationality, and not a good proxy for recent immigration.",
+            },
+            {
+                "term": "January census",
+                "text": "A count of pupils in state-funded schools in England in January. Academic year 2025/26 is January 2026, lined up with year ending March 2026.",
+            },
+            {
+                "term": "Excess capacity",
+                "text": "Pupils in places that exceed a school’s reported capacity on 1 May. The Department for Education says this is not overcrowding. Unfilled places are a larger leftover.",
+            },
+            {
+                "term": "Attainment 8",
+                "text": "An average point score across eight GCSEs. First language is not immigration status. 2020–2022 exams were disrupted.",
+            },
+        ],
+        "claims": [
+            {
+                "id": "eal_immigrants",
+                "group": "Language",
+                "nest": 0,
+                "claim": "One in five pupils is an immigrant, and that share is soaring",
+                "finding": (
+                    f"In {eal_share[0] if eal_share else '—'}, {eal_share[1] if eal_share else '—'}% of pupils had a first language other than English"
+                    f"{f', {people(eal_n[1])} children' if eal_n else ''}"
+                    f"{f', up from {eal_2018}% in 2018' if eal_2018 is not None else ''}. "
+                    f"From 2018, EAL share {pct('dfe_eal_share', eal_pat)}; EAL headcount {pct('dfe_eal_headcount', eal_pat)}. "
+                    "That is a language flag. DfE says it is not a good proxy for recent immigration. Independent schools are excluded."
+                ),
+                "degree": "A language count, not immigrant pupils",
+                "tone": "info",
+            },
+            {
+                "id": "eal_lock",
+                "group": "Language",
+                "nest": 0,
+                "claim": "Net migration is driving the rise in pupils who do not speak English at home",
+                "finding": (
+                    f"Pupils with English as an additional language and net migration: {_yoy_plain(eal_mig.get('yoy_r'))}. "
+                    "Two slow climbs can look related. The leftover wiggles do not make this a cause, and the object is still language, not immigration."
+                ),
+                "degree": "The numbers don't lock this to immigration",
+                "tone": "success",
+            },
+            {
+                "id": "overcrowding",
+                "group": "Places",
+                "nest": 0,
+                "claim": "Immigration has overcrowded English schools",
+                "finding": (
+                    f"In {excess[0] if excess else '—'}, {people(excess[1]) if excess else '—'} pupils were in places above reported capacity"
+                    f"{f' ({excess_pct[1]}% of pupils)' if excess_pct else ''}"
+                    f"{f', down from {people(excess_2013)} in 2013' if excess_2013 is not None else ''}. "
+                    f"{f'Unfilled places were {unfilled[1]}%.' if unfilled else ''} "
+                    f"Pupils over capacity and net migration: {_yoy_plain(excess_mig.get('yoy_r'))}. "
+                    "A matching wiggle does not turn half a percent into overcrowding. "
+                    "DfE says excess is not overcrowding. This is not a migrant-pupil count. 2020 is missing because the survey was cancelled."
+                ),
+                "degree": "Not national overcrowding",
+                "tone": "success",
+            },
+            {
+                "id": "places_eal",
+                "group": "Language",
+                "nest": 0,
+                "claim": "Local authorities with more people born abroad have more immigrant children in school",
+                "finding": _place_finding(
+                    eal_place,
+                    "pupils who speak English as an additional language",
+                    grain="education authorities in England",
+                    unit="%",
+                )
+                + " English as an additional language is a language-at-home flag, not immigrant children.",
+                "degree": eal_lad_degree,
+                "tone": eal_lad_tone,
+            },
+            {
+                "id": "places_capacity",
+                "group": "Places",
+                "nest": 0,
+                "claim": "Schools are overcrowded in communities with more people born abroad",
+                "finding": _place_finding(
+                    cap_place,
+                    "pupils in schools over capacity",
+                    grain="education authorities in England",
+                    unit="%",
+                )
+                + " DfE says this leftover is not overcrowding.",
+                "degree": cap_lad_degree,
+                "tone": cap_lad_tone,
+            },
+            {
+                "id": "eal_results",
+                "group": "Exams",
+                "nest": 0,
+                "claim": "Pupils who do not speak English at home are dragging down GCSE results",
+                "finding": (
+                    f"In {att8_eal[0] if att8_eal else '—'}, average Attainment 8 was {att8_eal[1] if att8_eal else '—'} for EAL pupils "
+                    f"and {att8_eng[1] if att8_eng else '—'} for pupils with English as a first language. "
+                    f"{f'Grade 5 or above in English and maths: {em95_eal[1]}% EAL, {em95_eng[1]}% English first language. ' if em95_eal and em95_eng else ''}"
+                    f"From 2019, EAL Attainment 8 {pct('dfe_ks4_att8_eal', ks4_pat)}; English first language {pct('dfe_ks4_att8_english', ks4_pat)}. "
+                    "First language is not immigration status. 2020–2022 exams were a different system."
+                ),
+                "degree": "EAL pupils scored higher, not lower",
+                "tone": "success",
+            },
+            {
+                "id": "schools_gap",
+                "group": "What is missing",
+                "nest": 0,
+                "claim": "We can still count immigrant children, illegal pupils, and asylum children in schools",
+                "finding": (
+                    "These files do not give nationality, immigration status, or an illegal-pupil total. "
+                    "They do not give a separate official count of children seeking asylum on the school roll. "
+                    "Ethnicity is not immigration. Local leftover in places is tested against Census birthplace in this chapter; it is still not a migrant-pupil count."
+                ),
+                "degree": "These tables don't cover that",
+                "tone": "warning",
+            },
+        ],
+    }
+
+    cohesion_chapter = {
+        "answer": (
+            "Not as an official immigration measure, and not as a collapse in belonging. "
+            "About six in ten adults in England still say they belong to their neighbourhood. "
+            "About eight in ten still say people from different backgrounds get on well locally. "
+            "About four in ten say many neighbours can be trusted. Those shares have not crashed. "
+            "The questions are not about immigration status, and 2022/23 is missing."
+        ),
+        "scope": (
+            "This chapter is community life in England, adults aged 16+. "
+            "Recent survey years cover October to March, lined up with year ending March of the end year. "
+            "2022/23 is not on this timeseries. Different backgrounds is not immigration."
+        ),
+        "layers": [
+            {"id": "belonging", "label": "Belonging", "href": "#cohesion-belonging"},
+            {"id": "backgrounds", "label": "Different backgrounds", "href": "#cohesion-backgrounds"},
+            {"id": "trust", "label": "Trust", "href": "#cohesion-trust"},
+            {"id": "gap", "label": "What is missing", "href": "#cohesion-gap"},
+        ],
+        "glossary": [
+            {
+                "term": "Belonging",
+                "text": "Share who feel they belong very or fairly strongly to their immediate neighbourhood. England, adults 16+. Not an immigration question.",
+            },
+            {
+                "term": "Different backgrounds",
+                "text": "The official cohesion question: whether people from different backgrounds get on well in the local area. Not visa status, and not ‘immigrants’. People who say everyone locally is from the same background are left out of this percentage.",
+            },
+            {
+                "term": "Neighbourhood trust",
+                "text": "Share who say many people in the neighbourhood can be trusted. Not trust in migrants.",
+            },
+            {
+                "term": "Community Life Survey",
+                "text": "A DCMS survey of adults in England. Method and questionnaire changes, and a missing 2022/23 year, mean the long run is related years rather than one series.",
+            },
+        ],
+        "claims": [
+            {
+                "id": "belonging_collapse",
+                "group": "Belonging",
+                "nest": 0,
+                "claim": "Immigration has destroyed people’s sense of belonging",
+                "finding": (
+                    f"In {belong[0] if belong else '—'}, {belong[1] if belong else '—'}% felt they belonged very or fairly strongly"
+                    f"{f', compared with {belong_2019}% in 2019' if belong_2019 is not None else ''}. "
+                    f"From 2019, belonging {pct('cls_belonging', belong_pat)}. "
+                    f"Belonging and net migration: {_yoy_plain(belonging_mig.get('yoy_r'))}. "
+                    "This is a neighbourhood question in England, not an immigration status split. 2023 is missing."
+                ),
+                "degree": "Belonging did not collapse",
+                "tone": "success",
+            },
+            {
+                "id": "backgrounds_fail",
+                "group": "Different backgrounds",
+                "nest": 0,
+                "claim": "People from different backgrounds no longer get on in our communities",
+                "finding": (
+                    f"In {get_along[0] if get_along else '—'}, {get_along[1] if get_along else '—'}% agreed that people from different backgrounds get on well locally"
+                    f"{f', compared with {get_along_2019}% in 2019' if get_along_2019 is not None else ''}. "
+                    f"From 2019, that share {pct('cls_get_along', along_pat)}. "
+                    f"That share and net migration: {_yoy_plain(get_along_mig.get('yoy_r'))}. "
+                    "Different backgrounds is not immigration. People who say everyone locally is from the same background are excluded from this percentage."
+                ),
+                "degree": "Most people still say they get on",
+                "tone": "success",
+            },
+            {
+                "id": "trust_collapse",
+                "group": "Trust",
+                "nest": 0,
+                "claim": "Neighbourhood trust has collapsed because of immigration",
+                "finding": (
+                    f"In {trust[0] if trust else '—'}, {trust[1] if trust else '—'}% said many people in the neighbourhood can be trusted"
+                    f"{f', compared with {trust_2019}% in 2019' if trust_2019 is not None else ''}. "
+                    f"From 2019, that share {pct('cls_trust', trust_pat)}. "
+                    f"Trust and net migration: {_yoy_plain(trust_mig.get('yoy_r'))}. "
+                    "This is trust in neighbours, not a migrant-trust series."
+                ),
+                "degree": "Trust did not collapse",
+                "tone": "success",
+            },
+            {
+                "id": "cohesion_gap",
+                "group": "What is missing",
+                "nest": 0,
+                "claim": "This proves immigration has, or has not, broken community life",
+                "finding": (
+                    "These questions are not about immigration status, visas, or people here without permission. "
+                    "England only, adults 16+. Method changes and a missing 2022/23 year mean this is not one clean run. "
+                    "A local-authority boost exists for recent years only; it is not joined here to Census share born abroad. "
+                    "Feeling unsafe walking after dark is a different survey (the Crime Survey), not this chapter."
+                ),
+                "degree": "These tables don't cover that",
+                "tone": "warning",
+            },
+        ],
+    }
+
+    housing_chapter = {
+        "answer": (
+            "Temporary accommodation in England is a real leftover, and it has climbed. "
+            "That stock is households English councils were housing on 31 March, not Home Office asylum hotels, "
+            "and not a count of immigrant households. "
+            "Census overcrowding is higher in places with more people born abroad, and higher still in mixed-birth households. "
+            "Country of birth is not immigration status. These tables do not count people here illegally in housing."
+        ),
+        "scope": (
+            "This chapter is housing pressure that official tables can name. "
+            "Temporary accommodation is a 31 March stock in England. Homelessness duties are a financial-year flow from 2018/19. "
+            "Census overcrowding is the bedroom standard on 21 March 2021. "
+            "Asylum hotels stay in Public money. Social lettings by nationality are not in these files."
+        ),
+        "layers": [
+            {"id": "ta", "label": "Temporary accommodation", "href": "#housing-ta"},
+            {"id": "overcrowd", "label": "Overcrowding", "href": "#housing-overcrowd"},
+            {"id": "birth", "label": "Who lives crowded", "href": "#housing-birth"},
+            {"id": "gap", "label": "What is missing", "href": "#housing-gap"},
+        ],
+        "glossary": [
+            {
+                "term": "Temporary accommodation",
+                "text": "Households English councils were housing on 31 March under a statutory homelessness duty. Not people, not Home Office asylum hotels, and not the unauthorised population. The duty-owing authority can place households out of area.",
+            },
+            {
+                "term": "Homelessness duty",
+                "text": "Households assessed as owed a prevention or relief duty in the financial year. A flow of assessments, not the stock in temporary accommodation. H-CLIC from 2018/19.",
+            },
+            {
+                "term": "Bedroom standard",
+                "text": "Census occupancy rating for bedrooms. −1 or less means fewer bedrooms than the standard says the household needs. Households, not people.",
+            },
+            {
+                "term": "Mixed-birth household",
+                "text": "A household with both UK-born and born-abroad members. That includes UK-born children. It is not an ‘immigrant household’ and not immigration status.",
+            },
+        ],
+        "claims": [
+            {
+                "id": "ta_crisis",
+                "group": "Temporary accommodation",
+                "nest": 0,
+                "claim": "Immigration has created a temporary-accommodation crisis",
+                "finding": (
+                    f"In {ta_hh[0] if ta_hh else '—'}, {people(ta_hh[1]) if ta_hh else '—'} households were in temporary accommodation in England"
+                    f"{f', up from {people(ta_2013)} in 2013' if ta_2013 is not None else ''}"
+                    f"{f' and {people(ta_2019)} in 2019' if ta_2019 is not None else ''}. "
+                    f"From 2019, that stock {pct('mhclg_ta_households', ta_pat)}. "
+                    "This is a 31 March household stock under a homelessness duty. It is not asylum hotels, not people, and not immigration status. "
+                    "H-CLIC replaced P1E after March 2018."
+                ),
+                "degree": "The leftover is real",
+                "tone": "info",
+            },
+            {
+                "id": "ta_lock",
+                "group": "Temporary accommodation",
+                "nest": 0,
+                "claim": "Net migration is what fills temporary accommodation year to year",
+                "finding": (
+                    f"Temporary accommodation and net migration: {_yoy_plain(ta_mig.get('yoy_r'))}. "
+                    f"Households owed a homelessness duty {pct('mhclg_homeless_duty', duty_pat)} from 2019"
+                    f"{f'; latest {duty_hh[0]}: {people(duty_hh[1])}' if duty_hh else ''}. "
+                    f"Duty owed and net migration: {_yoy_plain(duty_mig.get('yoy_r'))}. "
+                    "Two climbs can look related. That is still not a cause, and the object is still a council duty, not immigrant households."
+                ),
+                "degree": "The numbers don't lock this to immigration",
+                "tone": "success",
+            },
+            {
+                "id": "places_ta",
+                "group": "Temporary accommodation",
+                "nest": 0,
+                "claim": "Councils with more people born abroad are dumping households into temporary accommodation",
+                "finding": _place_finding(
+                    ta_place,
+                    "households in temporary accommodation",
+                    grain="local authorities in England",
+                    unit="per 10,000",
+                )
+                + " The authority that owes the duty can place households out of area. This is not Home Office asylum support.",
+                "degree": ta_lad_degree,
+                "tone": ta_lad_tone,
+            },
+            {
+                "id": "overcrowd_national",
+                "group": "Overcrowding",
+                "nest": 0,
+                "claim": "Immigration has overcrowded English homes",
+                "finding": (
+                    f"On Census Day 2021, {eng_crowd_share}% of households in England were overcrowded on the bedroom standard"
+                    f"{f' ({people(eng_crowd_n)} of {people(eng_crowd_hh)} households)' if eng_crowd_hh else ''}. "
+                    "That is households with fewer bedrooms than the standard, not people sleeping in shifts, and not this year’s arrivals. "
+                    "English Housing Survey overcrowding is a different, three-year combined estimate and is not on this clock."
+                ),
+                "degree": "A household stock on one day, not a migrant count",
+                "tone": "info",
+            },
+            {
+                "id": "places_overcrowd",
+                "group": "Overcrowding",
+                "nest": 0,
+                "claim": "Communities with more people born abroad are the overcrowded ones",
+                "finding": _place_finding(
+                    overcrowd_place,
+                    "overcrowded homes",
+                    grain="local authorities in England and Wales",
+                    unit="%",
+                )
+                + " Two Census stocks on the same day. Households versus people. Not a cause, and not immigration status.",
+                "degree": overcrowd_lad_degree,
+                "tone": overcrowd_lad_tone,
+            },
+            {
+                "id": "birth_mix",
+                "group": "Who lives crowded",
+                "nest": 0,
+                "claim": "Immigrant households are the overcrowded ones",
+                "finding": (
+                    f"In England, {uk_crowd.get('share', '—')}% of households where everyone was born in the UK were overcrowded. "
+                    f"{out_crowd.get('share', '—')}% where everyone was born outside the UK. "
+                    f"{mix_crowd.get('share', '—')}% of mixed-birth households. "
+                    "Mixed is the highest, and mixed includes UK-born members — often children. "
+                    "Country of birth is not visa status. Tenure, household size, and London sit under this and are not controlled."
+                ),
+                "degree": "A real Census cross, not an immigrant-household count",
+                "tone": "info",
+            },
+            {
+                "id": "housing_gap",
+                "group": "What is missing",
+                "nest": 0,
+                "claim": "This is the housing taken by people here illegally, and the social-housing queue",
+                "finding": (
+                    "These files do not split temporary accommodation or overcrowding by immigration status. "
+                    "They do not count people here illegally in housing. "
+                    "Social lettings by nationality, private rents, and waiting lists are not in this chapter. "
+                    "Asylum hotels are Home Office support, in Public money, not council housing."
+                ),
+                "degree": "These tables don't cover that",
+                "tone": "warning",
+            },
+        ],
+    }
+
+    open_domain = "housing"
+    open_chapter = housing_chapter
+    brief = {
+        "title": "In short",
+        "lede": (
+            "Official figures do not show immigration wrecking the country. "
+            "They also do not give it a clean bill of health. "
+            "Some costs are real. Some popular claims measure the wrong thing. "
+            "At council level, schools are not overcrowded where more people were born abroad, "
+            "and asylum support is not dumped on those same places. "
+            "Homes are more overcrowded there, and more households sit in temporary accommodation. "
+            "That is a pattern of places, not a cause. "
+            "Nationally, temporary accommodation climbed; it does not lock to net migration year to year."
+        ),
+        "items": [
+            {
+                "id": "crime",
+                "href": "#crime-overall",
+                "label": "Crime",
+                "text": (
+                    "Recorded crime went up. It does not lock to net migration. "
+                    "Recorded rape rose; the adult survey of rape did not climb with it. "
+                    "Police-force areas with more people born abroad do not have more crime. "
+                    "Councils only weakly do — still not who offended."
+                ),
+            },
+            {
+                "id": "money",
+                "href": "#public-money-spend",
+                "label": "Public money",
+                "text": (
+                    f"Asylum support is a real Home Office bill"
+                    f"{f': £{asra[1] / 1000:.1f}bn in {asra[0]}' if asra else ''}. "
+                    "That is not all UK tax. "
+                    "Councils with more people born abroad are not clearly the ones with more people on support. "
+                    "There is no official NHS cost split by immigration status."
+                ),
+            },
+            {
+                "id": "work",
+                "href": "#work-jobs",
+                "label": "Work",
+                "text": "UK-national payroll jobs did not collapse. Real pay is up. These files do not count illegal working.",
+            },
+            {
+                "id": "benefits",
+                "href": "#benefits-caseload",
+                "label": "Benefits",
+                "text": (
+                    f"About {round(cta_share)}% of Universal Credit is British, Irish, or right of abode. "
+                    if cta_share is not None
+                    else "Most people on Universal Credit are British, Irish, or right of abode. "
+                )
+                + "The big benefits bill is mostly the State Pension.",
+            },
+            {
+                "id": "schools",
+                "href": "#schools-language",
+                "label": "Schools",
+                "text": (
+                    f"{eal_share[1]}% of pupils speak another language at home. That is not immigrant children. "
+                    if eal_share
+                    else "A language spoken at home is not the same as being an immigrant child. "
+                )
+                + (
+                    f"{excess_pct[1]:.1f}% of pupils are in places above capacity nationally. "
+                    if excess_pct
+                    else "Schools are not nationally overcrowded. "
+                )
+                + "That leftover does not rise in authorities with more people born abroad. "
+                "The language flag does track birthplace — two related stocks, not overcrowding.",
+            },
+            {
+                "id": "cohesion",
+                "href": "#cohesion-belonging",
+                "label": "Cohesion",
+                "text": (
+                    f"{belong[1]:.0f}% still feel they belong to their neighbourhood. "
+                    if belong
+                    else "Most people still feel they belong to their neighbourhood. "
+                )
+                + (
+                    f"{get_along[1]:.0f}% say different backgrounds get on well. "
+                    if get_along
+                    else ""
+                )
+                + "Those questions are not about immigration, and they are still England-only, not councils.",
+            },
+            {
+                "id": "housing",
+                "href": "#housing-ta",
+                "label": "Housing",
+                "text": (
+                    (
+                        f"{people(ta_hh[1])} households were in temporary accommodation in England in {ta_hh[0]}"
+                        + (
+                            f", {pct('mhclg_ta_households', ta_pat)} from 2019. "
+                            if ta_pat.get("mhclg_ta_households")
+                            else ". "
+                        )
+                        if ta_hh
+                        else "Temporary accommodation in England has climbed. "
+                    )
+                    + (
+                        "That climb does not follow net migration year to year. "
+                        if ta_hh
+                        else ""
+                    )
+                    + (
+                        f"Census overcrowding was {eng_crowd_share}% of households. "
+                        if eng_crowd_share is not None
+                        else ""
+                    )
+                    + "Councils with more people born abroad also have more overcrowded homes and more households in temporary accommodation. "
+                    + (
+                        f"Mixed-birth households were the most overcrowded ({mix_crowd.get('share')}%). Households where everyone was born in the UK were the least ({uk_crowd.get('share')}%). "
+                        if mix_crowd.get("share") is not None and uk_crowd.get("share") is not None
+                        else ""
+                    )
+                    + "That is a pattern of places, not a cause. Not asylum hotels, and not immigration status."
+                ),
+            },
+        ],
+        "missing": (
+            "These files do not count people here illegally, illegal working, or NHS spend by immigration status. "
+            "They do not split housing by immigration status. "
+            "A place pattern is not a cause."
+        ),
+    }
+    return {
+        "asked": "Is immigration negatively impacting the UK and our communities?",
+        "can_take": (
+            "Where official series can be lined up on the same clock, does immigration — "
+            "named as net migration, legal visas, or people born abroad — show up as worse crime, "
+            "weaker pay, a migrant benefits takeover, overcrowded schools, collapsing belonging, "
+            "or a housing squeeze in temporary accommodation and overcrowded homes? "
+            "What do those series still fail to count, especially people here illegally?"
+        ),
+        "title": "Is immigration negatively impacting the UK and our communities?",
+        "open_domain": open_domain,
+        "brief": brief,
+        "answer": open_chapter["answer"],
+        "scope": open_chapter["scope"],
+        "domains": [
+            {"id": "crime", "label": "Crime", "status": "open", "href": "#crime-overall"},
+            {"id": "money", "label": "Public money", "status": "open", "href": "#public-money-spend"},
+            {"id": "work", "label": "Work and wages", "status": "open", "href": "#work-jobs"},
+            {"id": "benefits", "label": "Benefits", "status": "open", "href": "#benefits-caseload"},
+            {"id": "schools", "label": "Schools", "status": "open", "href": "#schools-language"},
+            {"id": "cohesion", "label": "Cohesion", "status": "open", "href": "#cohesion-belonging"},
+            {"id": "housing", "label": "Housing", "status": "open", "href": "#housing-ta"},
+        ],
+        "layers": open_chapter["layers"],
+        "glossary": open_chapter["glossary"],
+        "claims": open_chapter["claims"],
+        "chapters": {
+            "crime": crime_chapter,
+            "money": money_chapter,
+            "work": work_chapter,
+            "benefits": benefits_chapter,
+            "schools": schools_chapter,
+            "cohesion": cohesion_chapter,
+            "housing": housing_chapter,
+        },
+    }
+
+def _write_wide_csv(years: list[str], series_out: list[dict]) -> None:
+    path = CANONICAL / "aligned_wide.csv"
+    fieldnames = ["ye_march"] + [s["id"] for s in series_out]
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        for i, year in enumerate(years):
+            row = {"ye_march": year}
+            for series in series_out:
+                value = series["values"][i]
+                row[series["id"]] = "" if value is None else int(value) if value == int(value) else value
+            writer.writerow(row)

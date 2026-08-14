@@ -1,0 +1,663 @@
+series_id,period_label,ye_march,geo_code,geo_name,geo_type,value,unit,source_id
+census_born_outside_uk,Census Day 2021,2021,E06000001,Hartlepool,lad,3665,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000001,Hartlepool,lad,92340,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000002,Middlesbrough,lad,17683,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000002,Middlesbrough,lad,143925,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000003,Redcar and Cleveland,lad,3982,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000003,Redcar and Cleveland,lad,136532,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000004,Stockton-on-Tees,lad,12255,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000004,Stockton-on-Tees,lad,196583,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000005,Darlington,lad,8434,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000005,Darlington,lad,107807,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000006,Halton,lad,6131,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000006,Halton,lad,128481,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000007,Warrington,lad,19748,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000007,Warrington,lad,210974,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000008,Blackburn with Darwen,lad,27990,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000008,Blackburn with Darwen,lad,154736,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000009,Blackpool,lad,11134,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000009,Blackpool,lad,141037,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000010,Kingston upon Hull,lad,34964,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000010,Kingston upon Hull,lad,267013,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000011,East Riding of Yorkshire,lad,16990,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000011,East Riding of Yorkshire,lad,342220,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000012,North East Lincolnshire,lad,10307,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000012,North East Lincolnshire,lad,156965,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000013,North Lincolnshire,lad,15976,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000013,North Lincolnshire,lad,169684,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000014,York,lad,21858,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000014,York,lad,202822,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000015,Derby,lad,51195,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000015,Derby,lad,261365,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000016,Leicester,lad,151492,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000016,Leicester,lad,368571,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000017,Rutland,lad,3396,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000017,Rutland,lad,41054,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000018,Nottingham,lad,79500,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000018,Nottingham,lad,323633,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000019,Herefordshire,lad,16076,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000019,Herefordshire,lad,187035,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000020,Telford and Wrekin,lad,21110,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000020,Telford and Wrekin,lad,185542,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000021,Stoke-on-Trent,lad,33836,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000021,Stoke-on-Trent,lad,258368,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000022,Bath and North East Somerset,lad,23321,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000022,Bath and North East Somerset,lad,193411,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000023,Bristol,lad,88966,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000023,Bristol,lad,472461,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000024,North Somerset,lad,18195,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000024,North Somerset,lad,216730,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000025,South Gloucestershire,lad,30666,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000025,South Gloucestershire,lad,290423,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000026,Plymouth,lad,24347,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000026,Plymouth,lad,264692,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000027,Torbay,lad,9902,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000027,Torbay,lad,139325,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000030,Swindon,lad,47656,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000030,Swindon,lad,233410,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000031,Peterborough,lad,60892,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000031,Peterborough,lad,215678,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000032,Luton,lad,86580,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000032,Luton,lad,225255,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000033,Southend-on-Sea,lad,22588,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000033,Southend-on-Sea,lad,180689,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000034,Thurrock,lad,36941,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000034,Thurrock,lad,176000,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000035,Medway,lad,38659,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000035,Medway,lad,279778,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000036,Bracknell Forest,lad,21646,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000036,Bracknell Forest,lad,124610,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000037,West Berkshire,lad,19450,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000037,West Berkshire,lad,161446,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000038,Reading,lad,58327,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000038,Reading,lad,174221,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000039,Slough,lad,69692,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000039,Slough,lad,158498,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000040,Windsor and Maidenhead,lad,33257,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000040,Windsor and Maidenhead,lad,153499,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000041,Wokingham,lad,33608,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000041,Wokingham,lad,177499,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000042,Milton Keynes,lad,73843,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000042,Milton Keynes,lad,287060,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000043,Brighton and Hove,lad,54344,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000043,Brighton and Hove,lad,277106,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000044,Portsmouth,lad,35235,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000044,Portsmouth,lad,207998,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000045,Southampton,lad,60099,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000045,Southampton,lad,248922,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000046,Isle of Wight,lad,8609,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000046,Isle of Wight,lad,140461,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000047,County Durham,lad,22890,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000047,County Durham,lad,522064,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000049,Cheshire East,lad,33133,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000049,Cheshire East,lad,398771,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000050,Cheshire West and Chester,lad,26212,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000050,Cheshire West and Chester,lad,357153,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000051,Shropshire,lad,19134,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000051,Shropshire,lad,323605,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000052,Cornwall,lad,30151,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000052,Cornwall,lad,570299,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000053,Isles of Scilly,lad,115,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000053,Isles of Scilly,lad,2055,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000054,Wiltshire,lad,50527,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000054,Wiltshire,lad,510330,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000055,Bedford,lad,39646,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000055,Bedford,lad,185232,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000056,Central Bedfordshire,lad,32493,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000056,Central Bedfordshire,lad,294255,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000057,Northumberland,lad,11250,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000057,Northumberland,lad,320565,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000058,"Bournemouth, Christchurch and Poole",lad,61949,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000058,"Bournemouth, Christchurch and Poole",lad,400197,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000059,Dorset,lad,24723,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000059,Dorset,lad,379575,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000060,Buckinghamshire,lad,92052,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000060,Buckinghamshire,lad,553083,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000061,North Northamptonshire,lad,55571,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000061,North Northamptonshire,lad,359521,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E06000062,West Northamptonshire,lad,79988,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E06000062,West Northamptonshire,lad,425723,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000008,Cambridge,lad,55288,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000008,Cambridge,lad,145676,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000009,East Cambridgeshire,lad,10364,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000009,East Cambridgeshire,lad,87759,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000010,Fenland,lad,12770,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000010,Fenland,lad,102461,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000011,Huntingdonshire,lad,22404,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000011,Huntingdonshire,lad,180834,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000012,South Cambridgeshire,lad,26194,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000012,South Cambridgeshire,lad,162118,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000026,Allerdale,lad,3122,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000026,Allerdale,lad,96157,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000027,Barrow-in-Furness,lad,2573,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000027,Barrow-in-Furness,lad,67405,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000028,Carlisle,lad,7373,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000028,Carlisle,lad,110027,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000029,Copeland,lad,1961,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000029,Copeland,lad,67077,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000030,Eden,lad,2777,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000030,Eden,lad,54741,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000031,South Lakeland,lad,6322,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000031,South Lakeland,lad,104446,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000032,Amber Valley,lad,4725,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000032,Amber Valley,lad,126206,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000033,Bolsover,lad,4612,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000033,Bolsover,lad,80275,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000034,Chesterfield,lad,5065,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000034,Chesterfield,lad,103563,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000035,Derbyshire Dales,lad,2692,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000035,Derbyshire Dales,lad,71539,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000036,Erewash,lad,5941,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000036,Erewash,lad,112913,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000037,High Peak,lad,3784,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000037,High Peak,lad,90941,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000038,North East Derbyshire,lad,3168,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000038,North East Derbyshire,lad,101997,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000039,South Derbyshire,lad,6416,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000039,South Derbyshire,lad,107202,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000040,East Devon,lad,9296,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000040,East Devon,lad,150826,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000041,Exeter,lad,19599,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000041,Exeter,lad,130703,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000042,Mid Devon,lad,5178,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000042,Mid Devon,lad,82854,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000043,North Devon,lad,5411,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000043,North Devon,lad,98607,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000044,South Hams,lad,5537,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000044,South Hams,lad,88623,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000045,Teignbridge,lad,6989,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000045,Teignbridge,lad,134812,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000046,Torridge,lad,2729,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000046,Torridge,lad,68113,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000047,West Devon,lad,3112,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000047,West Devon,lad,57101,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000061,Eastbourne,lad,15455,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000061,Eastbourne,lad,101693,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000062,Hastings,lad,10336,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000062,Hastings,lad,90989,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000063,Lewes,lad,8845,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000063,Lewes,lad,99904,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000064,Rother,lad,7032,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000064,Rother,lad,93121,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000065,Wealden,lad,12163,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000065,Wealden,lad,160149,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000066,Basildon,lad,22159,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000066,Basildon,lad,187566,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000067,Braintree,lad,11195,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000067,Braintree,lad,155272,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000068,Brentwood,lad,8643,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000068,Brentwood,lad,77035,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000069,Castle Point,lad,4290,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000069,Castle Point,lad,89593,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000070,Chelmsford,lad,21607,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000070,Chelmsford,lad,181521,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000071,Colchester,lad,28005,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000071,Colchester,lad,192710,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000072,Epping Forest,lad,18702,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000072,Epping Forest,lad,134979,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000073,Harlow,lad,17071,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000073,Harlow,lad,93326,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000074,Maldon,lad,2950,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000074,Maldon,lad,66205,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000075,Rochford,lad,3457,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000075,Rochford,lad,85662,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000076,Tendring,lad,7471,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000076,Tendring,lad,148292,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000077,Uttlesford,lad,7944,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000077,Uttlesford,lad,91341,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000078,Cheltenham,lad,17298,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000078,Cheltenham,lad,118840,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000079,Cotswold,lad,8003,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000079,Cotswold,lad,90836,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000080,Forest of Dean,lad,4433,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000080,Forest of Dean,lad,87002,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000081,Gloucester,lad,19079,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000081,Gloucester,lad,132422,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000082,Stroud,lad,7945,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000082,Stroud,lad,121104,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000083,Tewkesbury,lad,7772,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000083,Tewkesbury,lad,94886,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000084,Basingstoke and Deane,lad,27649,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000084,Basingstoke and Deane,lad,185151,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000085,East Hampshire,lad,12008,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000085,East Hampshire,lad,125746,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000086,Eastleigh,lad,12732,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000086,Eastleigh,lad,136445,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000087,Fareham,lad,7775,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000087,Fareham,lad,114515,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000088,Gosport,lad,5953,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000088,Gosport,lad,81952,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000089,Hart,lad,11640,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000089,Hart,lad,99410,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000090,Havant,lad,8002,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000090,Havant,lad,124203,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000091,New Forest,lad,12093,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000091,New Forest,lad,175784,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000092,Rushmoor,lad,23787,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000092,Rushmoor,lad,99754,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000093,Test Valley,lad,14510,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000093,Test Valley,lad,130492,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000094,Winchester,lad,13967,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000094,Winchester,lad,127443,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000095,Broxbourne,lad,17692,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000095,Broxbourne,lad,99003,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000096,Dacorum,lad,22199,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000096,Dacorum,lad,155082,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000098,Hertsmere,lad,24675,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000098,Hertsmere,lad,107825,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000099,North Hertfordshire,lad,15415,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000099,North Hertfordshire,lad,133208,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000102,Three Rivers,lad,17820,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000102,Three Rivers,lad,93773,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000103,Watford,lad,34717,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000103,Watford,lad,102245,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000105,Ashford,lad,17807,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000105,Ashford,lad,132749,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000106,Canterbury,lad,20302,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000106,Canterbury,lad,157430,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000107,Dartford,lad,22978,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000107,Dartford,lad,116755,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000108,Dover,lad,9834,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000108,Dover,lad,116410,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000109,Gravesham,lad,20567,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000109,Gravesham,lad,106895,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000110,Maidstone,lad,24545,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000110,Maidstone,lad,175782,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000111,Sevenoaks,lad,13276,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000111,Sevenoaks,lad,120511,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000112,Folkestone and Hythe,lad,11473,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000112,Folkestone and Hythe,lad,109756,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000113,Swale,lad,12145,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000113,Swale,lad,151678,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000114,Thanet,lad,13721,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000114,Thanet,lad,140583,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000115,Tonbridge and Malling,lad,11841,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000115,Tonbridge and Malling,lad,132197,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000116,Tunbridge Wells,lad,15583,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000116,Tunbridge Wells,lad,115311,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000117,Burnley,lad,12058,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000117,Burnley,lad,94637,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000118,Chorley,lad,5831,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000118,Chorley,lad,117733,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000119,Fylde,lad,4848,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000119,Fylde,lad,81378,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000120,Hyndburn,lad,7364,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000120,Hyndburn,lad,82236,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000121,Lancaster,lad,13586,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000121,Lancaster,lad,142932,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000122,Pendle,lad,16904,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000122,Pendle,lad,95757,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000123,Preston,lad,28494,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000123,Preston,lad,147833,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000124,Ribble Valley,lad,2587,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000124,Ribble Valley,lad,61558,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000125,Rossendale,lad,3540,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000125,Rossendale,lad,70869,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000126,South Ribble,lad,5510,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000126,South Ribble,lad,111033,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000127,West Lancashire,lad,6986,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000127,West Lancashire,lad,117426,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000128,Wyre,lad,4195,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000128,Wyre,lad,111943,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000129,Blaby,lad,9895,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000129,Blaby,lad,102921,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000130,Charnwood,lad,24112,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000130,Charnwood,lad,183969,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000131,Harborough,lad,7010,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000131,Harborough,lad,97627,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000132,Hinckley and Bosworth,lad,7056,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000132,Hinckley and Bosworth,lad,113643,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000133,Melton,lad,3238,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000133,Melton,lad,51752,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000134,North West Leicestershire,lad,6385,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000134,North West Leicestershire,lad,104708,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000135,Oadby and Wigston,lad,11182,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000135,Oadby and Wigston,lad,57748,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000136,Boston,lad,16673,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000136,Boston,lad,70503,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000137,East Lindsey,lad,5879,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000137,East Lindsey,lad,142300,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000138,Lincoln,lad,15657,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000138,Lincoln,lad,103809,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000139,North Kesteven,lad,7236,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000139,North Kesteven,lad,118071,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000140,South Holland,lad,13910,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000140,South Holland,lad,95125,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000141,South Kesteven,lad,12789,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000141,South Kesteven,lad,143404,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000142,West Lindsey,lad,4684,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000142,West Lindsey,lad,95154,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000143,Breckland,lad,15305,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000143,Breckland,lad,141480,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000144,Broadland,lad,7429,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000144,Broadland,lad,131726,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000145,Great Yarmouth,lad,9747,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000145,Great Yarmouth,lad,99740,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000146,King's Lynn and West Norfolk,lad,15948,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000146,King's Lynn and West Norfolk,lad,154324,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000147,North Norfolk,lad,4691,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000147,North Norfolk,lad,102982,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000148,Norwich,lad,25318,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000148,Norwich,lad,143918,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000149,South Norfolk,lad,9994,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000149,South Norfolk,lad,141944,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000163,Craven,lad,2633,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000163,Craven,lad,56928,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000164,Hambleton,lad,4462,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000164,Hambleton,lad,90697,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000165,Harrogate,lad,14555,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000165,Harrogate,lad,162668,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000166,Richmondshire,lad,4363,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000166,Richmondshire,lad,49768,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000167,Ryedale,lad,2853,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000167,Ryedale,lad,54706,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000168,Scarborough,lad,6646,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000168,Scarborough,lad,108738,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000169,Selby,lad,5024,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000169,Selby,lad,91982,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000170,Ashfield,lad,7214,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000170,Ashfield,lad,126300,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000171,Bassetlaw,lad,7906,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000171,Bassetlaw,lad,117801,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000172,Broxtowe,lad,11351,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000172,Broxtowe,lad,110940,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000173,Gedling,lad,8927,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000173,Gedling,lad,117264,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000174,Mansfield,lad,11905,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000174,Mansfield,lad,110476,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000175,Newark and Sherwood,lad,8932,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000175,Newark and Sherwood,lad,122960,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000176,Rushcliffe,lad,9897,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000176,Rushcliffe,lad,119074,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000177,Cherwell,lad,28332,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000177,Cherwell,lad,161017,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000178,Oxford,lad,56655,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000178,Oxford,lad,162042,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000179,South Oxfordshire,lad,18950,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000179,South Oxfordshire,lad,149086,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000180,Vale of White Horse,lad,19664,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000180,Vale of White Horse,lad,138909,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000181,West Oxfordshire,lad,12113,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000181,West Oxfordshire,lad,114238,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000187,Mendip,lad,9157,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000187,Mendip,lad,116090,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000188,Sedgemoor,lad,10627,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000188,Sedgemoor,lad,125350,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000189,South Somerset,lad,14526,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000189,South Somerset,lad,172666,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000192,Cannock Chase,lad,3603,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000192,Cannock Chase,lad,100522,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000193,East Staffordshire,lad,17269,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000193,East Staffordshire,lad,124024,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000194,Lichfield,lad,5122,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000194,Lichfield,lad,106429,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000195,Newcastle-under-Lyme,lad,8372,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000195,Newcastle-under-Lyme,lad,123301,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000196,South Staffordshire,lad,3629,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000196,South Staffordshire,lad,110469,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000197,Stafford,lad,10247,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000197,Stafford,lad,136872,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000198,Staffordshire Moorlands,lad,2457,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000198,Staffordshire Moorlands,lad,95850,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000199,Tamworth,lad,5305,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000199,Tamworth,lad,78644,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000200,Babergh,lad,5290,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000200,Babergh,lad,92347,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000202,Ipswich,lad,24777,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000202,Ipswich,lad,139638,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000203,Mid Suffolk,lad,5786,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000203,Mid Suffolk,lad,102697,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000207,Elmbridge,lad,29702,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000207,Elmbridge,lad,138750,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000208,Epsom and Ewell,lad,17393,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000208,Epsom and Ewell,lad,80933,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000209,Guildford,lad,27485,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000209,Guildford,lad,143645,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000210,Mole Valley,lad,10812,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000210,Mole Valley,lad,87390,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000211,Reigate and Banstead,lad,24626,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000211,Reigate and Banstead,lad,150842,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000212,Runnymede,lad,17526,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000212,Runnymede,lad,88080,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000213,Spelthorne,lad,21492,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000213,Spelthorne,lad,102961,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000214,Surrey Heath,lad,15427,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000214,Surrey Heath,lad,90456,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000215,Tandridge,lad,9682,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000215,Tandridge,lad,87875,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000216,Waverley,lad,16336,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000216,Waverley,lad,128236,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000217,Woking,lad,25150,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000217,Woking,lad,103947,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000218,North Warwickshire,lad,2802,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000218,North Warwickshire,lad,65036,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000219,Nuneaton and Bedworth,lad,15439,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000219,Nuneaton and Bedworth,lad,134197,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000220,Rugby,lad,20895,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000220,Rugby,lad,114365,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000221,Stratford-on-Avon,lad,11365,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000221,Stratford-on-Avon,lad,134723,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000222,Warwick,lad,24199,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000222,Warwick,lad,148464,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000223,Adur,lad,5241,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000223,Adur,lad,64541,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000224,Arun,lad,17674,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000224,Arun,lad,164892,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000225,Chichester,lad,12494,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000225,Chichester,lad,124072,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000226,Crawley,lad,31754,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000226,Crawley,lad,118497,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000227,Horsham,lad,15106,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000227,Horsham,lad,146779,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000228,Mid Sussex,lad,18168,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000228,Mid Sussex,lad,152563,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000229,Worthing,lad,13488,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000229,Worthing,lad,111334,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000234,Bromsgrove,lad,4801,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000234,Bromsgrove,lad,99181,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000235,Malvern Hills,lad,4612,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000235,Malvern Hills,lad,79484,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000236,Redditch,lad,9937,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000236,Redditch,lad,87037,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000237,Worcester,lad,13281,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000237,Worcester,lad,103866,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000238,Wychavon,lad,10800,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000238,Wychavon,lad,132486,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000239,Wyre Forest,lad,5052,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000239,Wyre Forest,lad,101607,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000240,St Albans,lad,25208,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000240,St Albans,lad,148166,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000241,Welwyn Hatfield,lad,26370,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000241,Welwyn Hatfield,lad,119836,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000242,East Hertfordshire,lad,16261,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000242,East Hertfordshire,lad,150154,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000243,Stevenage,lad,14750,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000243,Stevenage,lad,89495,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000244,East Suffolk,lad,14674,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000244,East Suffolk,lad,246058,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000245,West Suffolk,lad,30622,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000245,West Suffolk,lad,179947,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E07000246,Somerset West and Taunton,lad,14491,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E07000246,Somerset West and Taunton,lad,157448,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000001,Bolton,lad,50057,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000001,Bolton,lad,295964,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000002,Bury,lad,23408,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000002,Bury,lad,193852,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000003,Manchester,lad,173206,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000003,Manchester,lad,551936,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000004,Oldham,lad,40261,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000004,Oldham,lad,242086,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000005,Rochdale,lad,34648,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000005,Rochdale,lad,223770,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000006,Salford,lad,51310,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000006,Salford,lad,269928,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000007,Stockport,lad,27854,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000007,Stockport,lad,294772,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000008,Tameside,lad,23868,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000008,Tameside,lad,231069,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000009,Trafford,lad,34943,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000009,Trafford,lad,235059,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000010,Wigan,lad,20472,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000010,Wigan,lad,329329,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000011,Knowsley,lad,7970,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000011,Knowsley,lad,154522,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000012,Liverpool,lad,72454,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000012,Liverpool,lad,486090,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000013,St. Helens,lad,9200,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000013,St. Helens,lad,183258,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000014,Sefton,lad,17978,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000014,Sefton,lad,279242,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000015,Wirral,lad,17407,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000015,Wirral,lad,320196,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000016,Barnsley,lad,15737,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000016,Barnsley,lad,244579,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000017,Doncaster,lad,32116,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000017,Doncaster,lad,308103,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000018,Rotherham,lad,18198,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000018,Rotherham,lad,265810,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000019,Sheffield,lad,83203,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000019,Sheffield,lad,556516,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000021,Newcastle upon Tyne,lad,52338,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000021,Newcastle upon Tyne,lad,300130,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000022,North Tyneside,lad,11541,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000022,North Tyneside,lad,208970,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000023,South Tyneside,lad,6555,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000023,South Tyneside,lad,147779,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000024,Sunderland,lad,13985,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000024,Sunderland,lad,274175,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000025,Birmingham,lad,305960,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000025,Birmingham,lad,1144919,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000026,Coventry,lad,96333,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000026,Coventry,lad,345323,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000027,Dudley,lad,25557,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000027,Dudley,lad,323487,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000028,Sandwell,lad,80622,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000028,Sandwell,lad,341835,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000029,Solihull,lad,22248,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000029,Solihull,lad,216239,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000030,Walsall,lad,41961,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000030,Walsall,lad,284123,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000031,Wolverhampton,lad,60417,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000031,Wolverhampton,lad,263729,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000032,Bradford,lad,101938,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000032,Bradford,lad,546416,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000033,Calderdale,lad,17592,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000033,Calderdale,lad,206629,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000034,Kirklees,lad,54509,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000034,Kirklees,lad,433217,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000035,Leeds,lad,128271,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000035,Leeds,lad,811952,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000036,Wakefield,lad,30076,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000036,Wakefield,lad,353371,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E08000037,Gateshead,lad,14572,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E08000037,Gateshead,lad,196150,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000001,City of London,lad,4252,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000001,City of London,lad,8579,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000002,Barking and Dagenham,lad,90387,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000002,Barking and Dagenham,lad,218870,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000003,Barnet,lad,168049,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000003,Barnet,lad,389342,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000004,Bexley,lad,51759,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000004,Bexley,lad,246472,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000005,Brent,lad,190575,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000005,Brent,lad,339817,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000006,Bromley,lad,66932,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000006,Bromley,lad,329984,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000007,Camden,lad,95488,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000007,Camden,lad,210135,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000008,Croydon,lad,136183,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000008,Croydon,lad,390719,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000009,Ealing,lad,186555,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000009,Ealing,lad,367116,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000010,Enfield,lad,133163,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000010,Enfield,lad,329987,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000011,Greenwich,lad,108494,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000011,Greenwich,lad,289073,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000012,Hackney,lad,102928,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000012,Hackney,lad,259147,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000013,Hammersmith and Fulham,lad,83333,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000013,Hammersmith and Fulham,lad,183149,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000014,Haringey,lad,121119,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000014,Haringey,lad,264236,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000015,Harrow,lad,133591,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000015,Harrow,lad,261201,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000016,Havering,lad,50891,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000016,Havering,lad,262058,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000017,Hillingdon,lad,117652,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000017,Hillingdon,lad,305912,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000018,Hounslow,lad,142622,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000018,Hounslow,lad,288177,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000019,Islington,lad,86376,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000019,Islington,lad,216589,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000020,Kensington and Chelsea,lad,77312,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000020,Kensington and Chelsea,lad,143375,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000021,Kingston upon Thames,lad,56651,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000021,Kingston upon Thames,lad,168064,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000022,Lambeth,lad,122563,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000022,Lambeth,lad,317654,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000023,Lewisham,lad,107073,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000023,Lewisham,lad,300556,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000024,Merton,lad,87939,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000024,Merton,lad,215184,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000025,Newham,lad,188594,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000025,Newham,lad,351041,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000026,Redbridge,lad,135294,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000026,Redbridge,lad,310257,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000027,Richmond upon Thames,lad,56224,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000027,Richmond upon Thames,lad,195277,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000028,Southwark,lad,125240,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000028,Southwark,lad,307632,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000029,Sutton,lad,58192,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000029,Sutton,lad,209640,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000030,Tower Hamlets,lad,145225,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000030,Tower Hamlets,lad,310304,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000031,Waltham Forest,lad,107346,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000031,Waltham Forest,lad,278417,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000032,Wandsworth,lad,124181,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000032,Wandsworth,lad,327502,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,E09000033,Westminster,lad,113536,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,E09000033,Westminster,lad,204238,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000001,Isle of Anglesey,lad,2295,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000001,Isle of Anglesey,lad,68879,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000002,Gwynedd,lad,6365,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000002,Gwynedd,lad,117399,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000003,Conwy,lad,5939,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000003,Conwy,lad,114740,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000004,Denbighshire,lad,4512,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000004,Denbighshire,lad,95815,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000005,Flintshire,lad,10011,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000005,Flintshire,lad,154962,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000006,Wrexham,lad,10643,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000006,Wrexham,lad,135119,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000008,Ceredigion,lad,5052,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000008,Ceredigion,lad,71483,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000009,Pembrokeshire,lad,5960,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000009,Pembrokeshire,lad,123368,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000010,Carmarthenshire,lad,9503,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000010,Carmarthenshire,lad,187888,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000011,Swansea,lad,22469,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000011,Swansea,lad,238488,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000012,Neath Port Talbot,lad,5171,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000012,Neath Port Talbot,lad,142286,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000013,Bridgend,lad,6265,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000013,Bridgend,lad,145492,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000014,Vale of Glamorgan,lad,7627,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000014,Vale of Glamorgan,lad,131942,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000015,Cardiff,lad,59850,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000015,Cardiff,lad,362310,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000016,Rhondda Cynon Taf,lad,8896,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000016,Rhondda Cynon Taf,lad,237648,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000018,Caerphilly,lad,5183,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000018,Caerphilly,lad,175955,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000019,Blaenau Gwent,lad,2148,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000019,Blaenau Gwent,lad,66905,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000020,Torfaen,lad,3285,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000020,Torfaen,lad,92275,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000021,Monmouthshire,lad,5115,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000021,Monmouthshire,lad,92959,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000022,Newport,lad,19419,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000022,Newport,lad,159593,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000023,Powys,lad,6455,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000023,Powys,lad,133165,usual_residents,census_ts012
+census_born_outside_uk,Census Day 2021,2021,W06000024,Merthyr Tydfil,lad,3283,usual_residents,census_ts012
+census_usual_residents,Census Day 2021,2021,W06000024,Merthyr Tydfil,lad,58836,usual_residents,census_ts012

@@ -1,0 +1,994 @@
+series_id,period_label,ye_march,geo_code,geo_name,geo_type,value,unit,source_id
+census_overcrowded_households,Census Day 2021,2021,E06000001,Hartlepool,lad,765,households,census_ts052
+census_households,Census Day 2021,2021,E06000001,Hartlepool,lad,40932,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000001,Hartlepool,lad,1.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000002,Middlesbrough,lad,2059,households,census_ts052
+census_households,Census Day 2021,2021,E06000002,Middlesbrough,lad,60262,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000002,Middlesbrough,lad,3.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000003,Redcar and Cleveland,lad,1094,households,census_ts052
+census_households,Census Day 2021,2021,E06000003,Redcar and Cleveland,lad,61638,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000003,Redcar and Cleveland,lad,1.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000004,Stockton-on-Tees,lad,1681,households,census_ts052
+census_households,Census Day 2021,2021,E06000004,Stockton-on-Tees,lad,83757,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000004,Stockton-on-Tees,lad,2.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000005,Darlington,lad,997,households,census_ts052
+census_households,Census Day 2021,2021,E06000005,Darlington,lad,48917,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000005,Darlington,lad,2.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000006,Halton,lad,1203,households,census_ts052
+census_households,Census Day 2021,2021,E06000006,Halton,lad,55952,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000006,Halton,lad,2.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000007,Warrington,lad,1980,households,census_ts052
+census_households,Census Day 2021,2021,E06000007,Warrington,lad,90538,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000007,Warrington,lad,2.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000008,Blackburn with Darwen,lad,3720,households,census_ts052
+census_households,Census Day 2021,2021,E06000008,Blackburn with Darwen,lad,58766,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000008,Blackburn with Darwen,lad,6.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000009,Blackpool,lad,1490,households,census_ts052
+census_households,Census Day 2021,2021,E06000009,Blackpool,lad,64791,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000009,Blackpool,lad,2.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000010,Kingston upon Hull,lad,4146,households,census_ts052
+census_households,Census Day 2021,2021,E06000010,Kingston upon Hull,lad,115472,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000010,Kingston upon Hull,lad,3.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000011,East Riding of Yorkshire,lad,1901,households,census_ts052
+census_households,Census Day 2021,2021,E06000011,East Riding of Yorkshire,lad,152066,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000011,East Riding of Yorkshire,lad,1.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000012,North East Lincolnshire,lad,1249,households,census_ts052
+census_households,Census Day 2021,2021,E06000012,North East Lincolnshire,lad,69826,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000012,North East Lincolnshire,lad,1.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000013,North Lincolnshire,lad,1501,households,census_ts052
+census_households,Census Day 2021,2021,E06000013,North Lincolnshire,lad,73173,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000013,North Lincolnshire,lad,2.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000014,York,lad,1580,households,census_ts052
+census_households,Census Day 2021,2021,E06000014,York,lad,85459,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000014,York,lad,1.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000015,Derby,lad,5271,households,census_ts052
+census_households,Census Day 2021,2021,E06000015,Derby,lad,105652,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000015,Derby,lad,5.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000016,Leicester,lad,15753,households,census_ts052
+census_households,Census Day 2021,2021,E06000016,Leicester,lad,127388,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000016,Leicester,lad,12.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000017,Rutland,lad,165,households,census_ts052
+census_households,Census Day 2021,2021,E06000017,Rutland,lad,16694,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000017,Rutland,lad,1.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000018,Nottingham,lad,7533,households,census_ts052
+census_households,Census Day 2021,2021,E06000018,Nottingham,lad,124745,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000018,Nottingham,lad,6.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000019,Herefordshire,lad,1471,households,census_ts052
+census_households,Census Day 2021,2021,E06000019,Herefordshire,lad,82827,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000019,Herefordshire,lad,1.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000020,Telford and Wrekin,lad,1938,households,census_ts052
+census_households,Census Day 2021,2021,E06000020,Telford and Wrekin,lad,76510,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000020,Telford and Wrekin,lad,2.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000021,Stoke-on-Trent,lad,4784,households,census_ts052
+census_households,Census Day 2021,2021,E06000021,Stoke-on-Trent,lad,110400,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000021,Stoke-on-Trent,lad,4.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000022,Bath and North East Somerset,lad,1720,households,census_ts052
+census_households,Census Day 2021,2021,E06000022,Bath and North East Somerset,lad,79250,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000022,Bath and North East Somerset,lad,2.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000023,Bristol,lad,9684,households,census_ts052
+census_households,Census Day 2021,2021,E06000023,Bristol,lad,191637,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000023,Bristol,lad,5.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000024,North Somerset,lad,1696,households,census_ts052
+census_households,Census Day 2021,2021,E06000024,North Somerset,lad,94648,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000024,North Somerset,lad,1.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000025,South Gloucestershire,lad,2609,households,census_ts052
+census_households,Census Day 2021,2021,E06000025,South Gloucestershire,lad,118101,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000025,South Gloucestershire,lad,2.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000026,Plymouth,lad,3040,households,census_ts052
+census_households,Census Day 2021,2021,E06000026,Plymouth,lad,114557,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000026,Plymouth,lad,2.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000027,Torbay,lad,1516,households,census_ts052
+census_households,Census Day 2021,2021,E06000027,Torbay,lad,62994,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000027,Torbay,lad,2.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000030,Swindon,lad,4110,households,census_ts052
+census_households,Census Day 2021,2021,E06000030,Swindon,lad,95862,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000030,Swindon,lad,4.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000031,Peterborough,lad,5128,households,census_ts052
+census_households,Census Day 2021,2021,E06000031,Peterborough,lad,84533,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000031,Peterborough,lad,6.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000032,Luton,lad,9608,households,census_ts052
+census_households,Census Day 2021,2021,E06000032,Luton,lad,78940,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000032,Luton,lad,12.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000033,Southend-on-Sea,lad,3304,households,census_ts052
+census_households,Census Day 2021,2021,E06000033,Southend-on-Sea,lad,78344,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000033,Southend-on-Sea,lad,4.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000034,Thurrock,lad,4522,households,census_ts052
+census_households,Census Day 2021,2021,E06000034,Thurrock,lad,66377,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000034,Thurrock,lad,6.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000035,Medway,lad,5049,households,census_ts052
+census_households,Census Day 2021,2021,E06000035,Medway,lad,111458,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000035,Medway,lad,4.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000036,Bracknell Forest,lad,1575,households,census_ts052
+census_households,Census Day 2021,2021,E06000036,Bracknell Forest,lad,50248,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000036,Bracknell Forest,lad,3.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000037,West Berkshire,lad,1531,households,census_ts052
+census_households,Census Day 2021,2021,E06000037,West Berkshire,lad,66657,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000037,West Berkshire,lad,2.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000038,Reading,lad,4774,households,census_ts052
+census_households,Census Day 2021,2021,E06000038,Reading,lad,67683,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000038,Reading,lad,7.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000039,Slough,lad,8287,households,census_ts052
+census_households,Census Day 2021,2021,E06000039,Slough,lad,52423,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000039,Slough,lad,15.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000040,Windsor and Maidenhead,lad,2072,households,census_ts052
+census_households,Census Day 2021,2021,E06000040,Windsor and Maidenhead,lad,60932,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000040,Windsor and Maidenhead,lad,3.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000041,Wokingham,lad,1372,households,census_ts052
+census_households,Census Day 2021,2021,E06000041,Wokingham,lad,69164,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000041,Wokingham,lad,2.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000042,Milton Keynes,lad,6118,households,census_ts052
+census_households,Census Day 2021,2021,E06000042,Milton Keynes,lad,113102,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000042,Milton Keynes,lad,5.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000043,Brighton and Hove,lad,5416,households,census_ts052
+census_households,Census Day 2021,2021,E06000043,Brighton and Hove,lad,121402,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000043,Brighton and Hove,lad,4.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000044,Portsmouth,lad,3767,households,census_ts052
+census_households,Census Day 2021,2021,E06000044,Portsmouth,lad,86155,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000044,Portsmouth,lad,4.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000045,Southampton,lad,5952,households,census_ts052
+census_households,Census Day 2021,2021,E06000045,Southampton,lad,102291,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000045,Southampton,lad,5.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000046,Isle of Wight,lad,1355,households,census_ts052
+census_households,Census Day 2021,2021,E06000046,Isle of Wight,lad,64775,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000046,Isle of Wight,lad,2.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000047,County Durham,lad,3616,households,census_ts052
+census_households,Census Day 2021,2021,E06000047,County Durham,lad,234761,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000047,County Durham,lad,1.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000049,Cheshire East,lad,2673,households,census_ts052
+census_households,Census Day 2021,2021,E06000049,Cheshire East,lad,174856,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000049,Cheshire East,lad,1.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000050,Cheshire West and Chester,lad,2597,households,census_ts052
+census_households,Census Day 2021,2021,E06000050,Cheshire West and Chester,lad,155155,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000050,Cheshire West and Chester,lad,1.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000051,Shropshire,lad,2463,households,census_ts052
+census_households,Census Day 2021,2021,E06000051,Shropshire,lad,139579,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000051,Shropshire,lad,1.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000052,Cornwall,lad,5168,households,census_ts052
+census_households,Census Day 2021,2021,E06000052,Cornwall,lad,250535,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000052,Cornwall,lad,2.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000053,Isles of Scilly,lad,13,households,census_ts052
+census_households,Census Day 2021,2021,E06000053,Isles of Scilly,lad,942,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000053,Isles of Scilly,lad,1.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000054,Wiltshire,lad,3893,households,census_ts052
+census_households,Census Day 2021,2021,E06000054,Wiltshire,lad,215083,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000054,Wiltshire,lad,1.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000055,Bedford,lad,3146,households,census_ts052
+census_households,Census Day 2021,2021,E06000055,Bedford,lad,74950,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000055,Bedford,lad,4.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000056,Central Bedfordshire,lad,2831,households,census_ts052
+census_households,Census Day 2021,2021,E06000056,Central Bedfordshire,lad,120755,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000056,Central Bedfordshire,lad,2.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000057,Northumberland,lad,1853,households,census_ts052
+census_households,Census Day 2021,2021,E06000057,Northumberland,lad,146922,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000057,Northumberland,lad,1.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000058,"Bournemouth, Christchurch and Poole",lad,5957,households,census_ts052
+census_households,Census Day 2021,2021,E06000058,"Bournemouth, Christchurch and Poole",lad,173842,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000058,"Bournemouth, Christchurch and Poole",lad,3.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000059,Dorset,lad,2811,households,census_ts052
+census_households,Census Day 2021,2021,E06000059,Dorset,lad,169261,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000059,Dorset,lad,1.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000060,Buckinghamshire,lad,7000,households,census_ts052
+census_households,Census Day 2021,2021,E06000060,Buckinghamshire,lad,220329,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000060,Buckinghamshire,lad,3.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000061,North Northamptonshire,lad,4002,households,census_ts052
+census_households,Census Day 2021,2021,E06000061,North Northamptonshire,lad,148918,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000061,North Northamptonshire,lad,2.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E06000062,West Northamptonshire,lad,6616,households,census_ts052
+census_households,Census Day 2021,2021,E06000062,West Northamptonshire,lad,172640,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E06000062,West Northamptonshire,lad,3.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000008,Cambridge,lad,2351,households,census_ts052
+census_households,Census Day 2021,2021,E07000008,Cambridge,lad,52472,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000008,Cambridge,lad,4.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000009,East Cambridgeshire,lad,666,households,census_ts052
+census_households,Census Day 2021,2021,E07000009,East Cambridgeshire,lad,37203,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000009,East Cambridgeshire,lad,1.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000010,Fenland,lad,1298,households,census_ts052
+census_households,Census Day 2021,2021,E07000010,Fenland,lad,44083,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000010,Fenland,lad,2.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000011,Huntingdonshire,lad,1432,households,census_ts052
+census_households,Census Day 2021,2021,E07000011,Huntingdonshire,lad,76881,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000011,Huntingdonshire,lad,1.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000012,South Cambridgeshire,lad,968,households,census_ts052
+census_households,Census Day 2021,2021,E07000012,South Cambridgeshire,lad,66995,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000012,South Cambridgeshire,lad,1.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000026,Allerdale,lad,468,households,census_ts052
+census_households,Census Day 2021,2021,E07000026,Allerdale,lad,43973,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000026,Allerdale,lad,1.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000027,Barrow-in-Furness,lad,575,households,census_ts052
+census_households,Census Day 2021,2021,E07000027,Barrow-in-Furness,lad,31259,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000027,Barrow-in-Furness,lad,1.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000028,Carlisle,lad,711,households,census_ts052
+census_households,Census Day 2021,2021,E07000028,Carlisle,lad,50663,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000028,Carlisle,lad,1.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000029,Copeland,lad,347,households,census_ts052
+census_households,Census Day 2021,2021,E07000029,Copeland,lad,30789,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000029,Copeland,lad,1.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000030,Eden,lad,290,households,census_ts052
+census_households,Census Day 2021,2021,E07000030,Eden,lad,24615,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000030,Eden,lad,1.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000031,South Lakeland,lad,544,households,census_ts052
+census_households,Census Day 2021,2021,E07000031,South Lakeland,lad,47657,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000031,South Lakeland,lad,1.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000032,Amber Valley,lad,879,households,census_ts052
+census_households,Census Day 2021,2021,E07000032,Amber Valley,lad,56277,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000032,Amber Valley,lad,1.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000033,Bolsover,lad,683,households,census_ts052
+census_households,Census Day 2021,2021,E07000033,Bolsover,lad,35262,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000033,Bolsover,lad,1.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000034,Chesterfield,lad,934,households,census_ts052
+census_households,Census Day 2021,2021,E07000034,Chesterfield,lad,48057,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000034,Chesterfield,lad,1.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000035,Derbyshire Dales,lad,312,households,census_ts052
+census_households,Census Day 2021,2021,E07000035,Derbyshire Dales,lad,32282,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000035,Derbyshire Dales,lad,1.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000036,Erewash,lad,918,households,census_ts052
+census_households,Census Day 2021,2021,E07000036,Erewash,lad,50334,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000036,Erewash,lad,1.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000037,High Peak,lad,678,households,census_ts052
+census_households,Census Day 2021,2021,E07000037,High Peak,lad,40772,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000037,High Peak,lad,1.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000038,North East Derbyshire,lad,579,households,census_ts052
+census_households,Census Day 2021,2021,E07000038,North East Derbyshire,lad,45987,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000038,North East Derbyshire,lad,1.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000039,South Derbyshire,lad,683,households,census_ts052
+census_households,Census Day 2021,2021,E07000039,South Derbyshire,lad,45240,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000039,South Derbyshire,lad,1.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000040,East Devon,lad,999,households,census_ts052
+census_households,Census Day 2021,2021,E07000040,East Devon,lad,66789,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000040,East Devon,lad,1.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000041,Exeter,lad,1326,households,census_ts052
+census_households,Census Day 2021,2021,E07000041,Exeter,lad,52554,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000041,Exeter,lad,2.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000042,Mid Devon,lad,635,households,census_ts052
+census_households,Census Day 2021,2021,E07000042,Mid Devon,lad,35633,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000042,Mid Devon,lad,1.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000043,North Devon,lad,665,households,census_ts052
+census_households,Census Day 2021,2021,E07000043,North Devon,lad,43197,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000043,North Devon,lad,1.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000044,South Hams,lad,497,households,census_ts052
+census_households,Census Day 2021,2021,E07000044,South Hams,lad,39335,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000044,South Hams,lad,1.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000045,Teignbridge,lad,882,households,census_ts052
+census_households,Census Day 2021,2021,E07000045,Teignbridge,lad,59838,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000045,Teignbridge,lad,1.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000046,Torridge,lad,439,households,census_ts052
+census_households,Census Day 2021,2021,E07000046,Torridge,lad,30457,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000046,Torridge,lad,1.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000047,West Devon,lad,365,households,census_ts052
+census_households,Census Day 2021,2021,E07000047,West Devon,lad,24818,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000047,West Devon,lad,1.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000061,Eastbourne,lad,1812,households,census_ts052
+census_households,Census Day 2021,2021,E07000061,Eastbourne,lad,45610,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000061,Eastbourne,lad,4.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000062,Hastings,lad,1573,households,census_ts052
+census_households,Census Day 2021,2021,E07000062,Hastings,lad,40452,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000062,Hastings,lad,3.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000063,Lewes,lad,1059,households,census_ts052
+census_households,Census Day 2021,2021,E07000063,Lewes,lad,43688,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000063,Lewes,lad,2.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000064,Rother,lad,988,households,census_ts052
+census_households,Census Day 2021,2021,E07000064,Rother,lad,42102,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000064,Rother,lad,2.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000065,Wealden,lad,1127,households,census_ts052
+census_households,Census Day 2021,2021,E07000065,Wealden,lad,68267,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000065,Wealden,lad,1.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000066,Basildon,lad,3406,households,census_ts052
+census_households,Census Day 2021,2021,E07000066,Basildon,lad,76362,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000066,Basildon,lad,4.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000067,Braintree,lad,1515,households,census_ts052
+census_households,Census Day 2021,2021,E07000067,Braintree,lad,64985,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000067,Braintree,lad,2.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000068,Brentwood,lad,1024,households,census_ts052
+census_households,Census Day 2021,2021,E07000068,Brentwood,lad,32342,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000068,Brentwood,lad,3.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000069,Castle Point,lad,1020,households,census_ts052
+census_households,Census Day 2021,2021,E07000069,Castle Point,lad,37389,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000069,Castle Point,lad,2.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000070,Chelmsford,lad,2011,households,census_ts052
+census_households,Census Day 2021,2021,E07000070,Chelmsford,lad,75403,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000070,Chelmsford,lad,2.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000071,Colchester,lad,2294,households,census_ts052
+census_households,Census Day 2021,2021,E07000071,Colchester,lad,79709,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000071,Colchester,lad,2.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000072,Epping Forest,lad,2207,households,census_ts052
+census_households,Census Day 2021,2021,E07000072,Epping Forest,lad,54557,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000072,Epping Forest,lad,4.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000073,Harlow,lad,2958,households,census_ts052
+census_households,Census Day 2021,2021,E07000073,Harlow,lad,37855,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000073,Harlow,lad,7.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000074,Maldon,lad,543,households,census_ts052
+census_households,Census Day 2021,2021,E07000074,Maldon,lad,27900,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000074,Maldon,lad,1.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000075,Rochford,lad,717,households,census_ts052
+census_households,Census Day 2021,2021,E07000075,Rochford,lad,35557,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000075,Rochford,lad,2.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000076,Tendring,lad,1656,households,census_ts052
+census_households,Census Day 2021,2021,E07000076,Tendring,lad,67451,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000076,Tendring,lad,2.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000077,Uttlesford,lad,523,households,census_ts052
+census_households,Census Day 2021,2021,E07000077,Uttlesford,lad,36958,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000077,Uttlesford,lad,1.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000078,Cheltenham,lad,1029,households,census_ts052
+census_households,Census Day 2021,2021,E07000078,Cheltenham,lad,52898,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000078,Cheltenham,lad,1.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000079,Cotswold,lad,501,households,census_ts052
+census_households,Census Day 2021,2021,E07000079,Cotswold,lad,40595,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000079,Cotswold,lad,1.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000080,Forest of Dean,lad,655,households,census_ts052
+census_households,Census Day 2021,2021,E07000080,Forest of Dean,lad,37217,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000080,Forest of Dean,lad,1.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000081,Gloucester,lad,1936,households,census_ts052
+census_households,Census Day 2021,2021,E07000081,Gloucester,lad,55407,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000081,Gloucester,lad,3.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000082,Stroud,lad,814,households,census_ts052
+census_households,Census Day 2021,2021,E07000082,Stroud,lad,52378,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000082,Stroud,lad,1.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000083,Tewkesbury,lad,588,households,census_ts052
+census_households,Census Day 2021,2021,E07000083,Tewkesbury,lad,40931,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000083,Tewkesbury,lad,1.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000084,Basingstoke and Deane,lad,1938,households,census_ts052
+census_households,Census Day 2021,2021,E07000084,Basingstoke and Deane,lad,76645,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000084,Basingstoke and Deane,lad,2.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000085,East Hampshire,lad,980,households,census_ts052
+census_households,Census Day 2021,2021,E07000085,East Hampshire,lad,52718,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000085,East Hampshire,lad,1.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000086,Eastleigh,lad,1098,households,census_ts052
+census_households,Census Day 2021,2021,E07000086,Eastleigh,lad,56925,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000086,Eastleigh,lad,1.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000087,Fareham,lad,698,households,census_ts052
+census_households,Census Day 2021,2021,E07000087,Fareham,lad,48639,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000087,Fareham,lad,1.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000088,Gosport,lad,978,households,census_ts052
+census_households,Census Day 2021,2021,E07000088,Gosport,lad,35920,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000088,Gosport,lad,2.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000089,Hart,lad,565,households,census_ts052
+census_households,Census Day 2021,2021,E07000089,Hart,lad,39964,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000089,Hart,lad,1.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000090,Havant,lad,1603,households,census_ts052
+census_households,Census Day 2021,2021,E07000090,Havant,lad,53589,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000090,Havant,lad,3.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000091,New Forest,lad,1318,households,census_ts052
+census_households,Census Day 2021,2021,E07000091,New Forest,lad,77566,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000091,New Forest,lad,1.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000092,Rushmoor,lad,2100,households,census_ts052
+census_households,Census Day 2021,2021,E07000092,Rushmoor,lad,39303,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000092,Rushmoor,lad,5.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000093,Test Valley,lad,947,households,census_ts052
+census_households,Census Day 2021,2021,E07000093,Test Valley,lad,54708,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000093,Test Valley,lad,1.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000094,Winchester,lad,853,households,census_ts052
+census_households,Census Day 2021,2021,E07000094,Winchester,lad,51715,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000094,Winchester,lad,1.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000095,Broxbourne,lad,2400,households,census_ts052
+census_households,Census Day 2021,2021,E07000095,Broxbourne,lad,39851,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000095,Broxbourne,lad,6.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000096,Dacorum,lad,1977,households,census_ts052
+census_households,Census Day 2021,2021,E07000096,Dacorum,lad,63412,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000096,Dacorum,lad,3.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000098,Hertsmere,lad,2239,households,census_ts052
+census_households,Census Day 2021,2021,E07000098,Hertsmere,lad,42682,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000098,Hertsmere,lad,5.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000099,North Hertfordshire,lad,1246,households,census_ts052
+census_households,Census Day 2021,2021,E07000099,North Hertfordshire,lad,56732,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000099,North Hertfordshire,lad,2.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000102,Three Rivers,lad,1281,households,census_ts052
+census_households,Census Day 2021,2021,E07000102,Three Rivers,lad,36858,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000102,Three Rivers,lad,3.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000103,Watford,lad,3445,households,census_ts052
+census_households,Census Day 2021,2021,E07000103,Watford,lad,39628,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000103,Watford,lad,8.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000105,Ashford,lad,1821,households,census_ts052
+census_households,Census Day 2021,2021,E07000105,Ashford,lad,53583,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000105,Ashford,lad,3.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000106,Canterbury,lad,1951,households,census_ts052
+census_households,Census Day 2021,2021,E07000106,Canterbury,lad,63790,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000106,Canterbury,lad,3.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000107,Dartford,lad,2581,households,census_ts052
+census_households,Census Day 2021,2021,E07000107,Dartford,lad,45694,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000107,Dartford,lad,5.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000108,Dover,lad,1590,households,census_ts052
+census_households,Census Day 2021,2021,E07000108,Dover,lad,50545,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000108,Dover,lad,3.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000109,Gravesham,lad,2512,households,census_ts052
+census_households,Census Day 2021,2021,E07000109,Gravesham,lad,41724,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000109,Gravesham,lad,6.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000110,Maidstone,lad,2425,households,census_ts052
+census_households,Census Day 2021,2021,E07000110,Maidstone,lad,71207,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000110,Maidstone,lad,3.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000111,Sevenoaks,lad,1240,households,census_ts052
+census_households,Census Day 2021,2021,E07000111,Sevenoaks,lad,49013,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000111,Sevenoaks,lad,2.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000112,Folkestone and Hythe,lad,1516,households,census_ts052
+census_households,Census Day 2021,2021,E07000112,Folkestone and Hythe,lad,48338,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000112,Folkestone and Hythe,lad,3.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000113,Swale,lad,2421,households,census_ts052
+census_households,Census Day 2021,2021,E07000113,Swale,lad,60497,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000113,Swale,lad,4.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000114,Thanet,lad,2307,households,census_ts052
+census_households,Census Day 2021,2021,E07000114,Thanet,lad,62200,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000114,Thanet,lad,3.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000115,Tonbridge and Malling,lad,1344,households,census_ts052
+census_households,Census Day 2021,2021,E07000115,Tonbridge and Malling,lad,53573,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000115,Tonbridge and Malling,lad,2.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000116,Tunbridge Wells,lad,1382,households,census_ts052
+census_households,Census Day 2021,2021,E07000116,Tunbridge Wells,lad,48223,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000116,Tunbridge Wells,lad,2.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000117,Burnley,lad,1909,households,census_ts052
+census_households,Census Day 2021,2021,E07000117,Burnley,lad,39872,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000117,Burnley,lad,4.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000118,Chorley,lad,760,households,census_ts052
+census_households,Census Day 2021,2021,E07000118,Chorley,lad,50132,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000118,Chorley,lad,1.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000119,Fylde,lad,432,households,census_ts052
+census_households,Census Day 2021,2021,E07000119,Fylde,lad,37605,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000119,Fylde,lad,1.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000120,Hyndburn,lad,1627,households,census_ts052
+census_households,Census Day 2021,2021,E07000120,Hyndburn,lad,34790,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000120,Hyndburn,lad,4.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000121,Lancaster,lad,1149,households,census_ts052
+census_households,Census Day 2021,2021,E07000121,Lancaster,lad,59980,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000121,Lancaster,lad,1.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000122,Pendle,lad,2341,households,census_ts052
+census_households,Census Day 2021,2021,E07000122,Pendle,lad,38066,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000122,Pendle,lad,6.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000123,Preston,lad,2369,households,census_ts052
+census_households,Census Day 2021,2021,E07000123,Preston,lad,59607,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000123,Preston,lad,4.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000124,Ribble Valley,lad,291,households,census_ts052
+census_households,Census Day 2021,2021,E07000124,Ribble Valley,lad,26747,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000124,Ribble Valley,lad,1.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000125,Rossendale,lad,798,households,census_ts052
+census_households,Census Day 2021,2021,E07000125,Rossendale,lad,30561,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000125,Rossendale,lad,2.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000126,South Ribble,lad,657,households,census_ts052
+census_households,Census Day 2021,2021,E07000126,South Ribble,lad,48586,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000126,South Ribble,lad,1.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000127,West Lancashire,lad,771,households,census_ts052
+census_households,Census Day 2021,2021,E07000127,West Lancashire,lad,48534,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000127,West Lancashire,lad,1.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000128,Wyre,lad,651,households,census_ts052
+census_households,Census Day 2021,2021,E07000128,Wyre,lad,50767,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000128,Wyre,lad,1.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000129,Blaby,lad,746,households,census_ts052
+census_households,Census Day 2021,2021,E07000129,Blaby,lad,42575,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000129,Blaby,lad,1.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000130,Charnwood,lad,1726,households,census_ts052
+census_households,Census Day 2021,2021,E07000130,Charnwood,lad,73785,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000130,Charnwood,lad,2.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000131,Harborough,lad,568,households,census_ts052
+census_households,Census Day 2021,2021,E07000131,Harborough,lad,40413,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000131,Harborough,lad,1.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000132,Hinckley and Bosworth,lad,756,households,census_ts052
+census_households,Census Day 2021,2021,E07000132,Hinckley and Bosworth,lad,49447,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000132,Hinckley and Bosworth,lad,1.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000133,Melton,lad,297,households,census_ts052
+census_households,Census Day 2021,2021,E07000133,Melton,lad,22600,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000133,Melton,lad,1.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000134,North West Leicestershire,lad,694,households,census_ts052
+census_households,Census Day 2021,2021,E07000134,North West Leicestershire,lad,44973,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000134,North West Leicestershire,lad,1.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000135,Oadby and Wigston,lad,675,households,census_ts052
+census_households,Census Day 2021,2021,E07000135,Oadby and Wigston,lad,22617,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000135,Oadby and Wigston,lad,3.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000136,Boston,lad,1176,households,census_ts052
+census_households,Census Day 2021,2021,E07000136,Boston,lad,29404,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000136,Boston,lad,4.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000137,East Lindsey,lad,1134,households,census_ts052
+census_households,Census Day 2021,2021,E07000137,East Lindsey,lad,64754,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000137,East Lindsey,lad,1.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000138,Lincoln,lad,1649,households,census_ts052
+census_households,Census Day 2021,2021,E07000138,Lincoln,lad,42505,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000138,Lincoln,lad,3.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000139,North Kesteven,lad,474,households,census_ts052
+census_households,Census Day 2021,2021,E07000139,North Kesteven,lad,50989,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000139,North Kesteven,lad,0.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000140,South Holland,lad,985,households,census_ts052
+census_households,Census Day 2021,2021,E07000140,South Holland,lad,40702,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000140,South Holland,lad,2.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000141,South Kesteven,lad,876,households,census_ts052
+census_households,Census Day 2021,2021,E07000141,South Kesteven,lad,62850,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000141,South Kesteven,lad,1.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000142,West Lindsey,lad,505,households,census_ts052
+census_households,Census Day 2021,2021,E07000142,West Lindsey,lad,42345,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000142,West Lindsey,lad,1.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000143,Breckland,lad,1309,households,census_ts052
+census_households,Census Day 2021,2021,E07000143,Breckland,lad,60359,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000143,Breckland,lad,2.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000144,Broadland,lad,621,households,census_ts052
+census_households,Census Day 2021,2021,E07000144,Broadland,lad,57760,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000144,Broadland,lad,1.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000145,Great Yarmouth,lad,1374,households,census_ts052
+census_households,Census Day 2021,2021,E07000145,Great Yarmouth,lad,44544,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000145,Great Yarmouth,lad,3.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000146,King's Lynn and West Norfolk,lad,1440,households,census_ts052
+census_households,Census Day 2021,2021,E07000146,King's Lynn and West Norfolk,lad,67464,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000146,King's Lynn and West Norfolk,lad,2.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000147,North Norfolk,lad,790,households,census_ts052
+census_households,Census Day 2021,2021,E07000147,North Norfolk,lad,48375,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000147,North Norfolk,lad,1.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000148,Norwich,lad,1786,households,census_ts052
+census_households,Census Day 2021,2021,E07000148,Norwich,lad,64459,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000148,Norwich,lad,2.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000149,South Norfolk,lad,790,households,census_ts052
+census_households,Census Day 2021,2021,E07000149,South Norfolk,lad,61383,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000149,South Norfolk,lad,1.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000163,Craven,lad,267,households,census_ts052
+census_households,Census Day 2021,2021,E07000163,Craven,lad,26069,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000163,Craven,lad,1.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000164,Hambleton,lad,387,households,census_ts052
+census_households,Census Day 2021,2021,E07000164,Hambleton,lad,40802,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000164,Hambleton,lad,0.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000165,Harrogate,lad,819,households,census_ts052
+census_households,Census Day 2021,2021,E07000165,Harrogate,lad,71169,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000165,Harrogate,lad,1.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000166,Richmondshire,lad,242,households,census_ts052
+census_households,Census Day 2021,2021,E07000166,Richmondshire,lad,20945,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000166,Richmondshire,lad,1.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000167,Ryedale,lad,279,households,census_ts052
+census_households,Census Day 2021,2021,E07000167,Ryedale,lad,24714,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000167,Ryedale,lad,1.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000168,Scarborough,lad,849,households,census_ts052
+census_households,Census Day 2021,2021,E07000168,Scarborough,lad,51123,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000168,Scarborough,lad,1.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000169,Selby,lad,484,households,census_ts052
+census_households,Census Day 2021,2021,E07000169,Selby,lad,39560,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000169,Selby,lad,1.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000170,Ashfield,lad,1224,households,census_ts052
+census_households,Census Day 2021,2021,E07000170,Ashfield,lad,54510,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000170,Ashfield,lad,2.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000171,Bassetlaw,lad,843,households,census_ts052
+census_households,Census Day 2021,2021,E07000171,Bassetlaw,lad,51458,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000171,Bassetlaw,lad,1.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000172,Broxtowe,lad,909,households,census_ts052
+census_households,Census Day 2021,2021,E07000172,Broxtowe,lad,48366,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000172,Broxtowe,lad,1.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000173,Gedling,lad,911,households,census_ts052
+census_households,Census Day 2021,2021,E07000173,Gedling,lad,51552,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000173,Gedling,lad,1.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000174,Mansfield,lad,1294,households,census_ts052
+census_households,Census Day 2021,2021,E07000174,Mansfield,lad,48030,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000174,Mansfield,lad,2.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000175,Newark and Sherwood,lad,841,households,census_ts052
+census_households,Census Day 2021,2021,E07000175,Newark and Sherwood,lad,53331,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000175,Newark and Sherwood,lad,1.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000176,Rushcliffe,lad,466,households,census_ts052
+census_households,Census Day 2021,2021,E07000176,Rushcliffe,lad,49884,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000176,Rushcliffe,lad,0.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000177,Cherwell,lad,1694,households,census_ts052
+census_households,Census Day 2021,2021,E07000177,Cherwell,lad,65894,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000177,Cherwell,lad,2.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000178,Oxford,lad,3453,households,census_ts052
+census_households,Census Day 2021,2021,E07000178,Oxford,lad,55238,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000178,Oxford,lad,6.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000179,South Oxfordshire,lad,1099,households,census_ts052
+census_households,Census Day 2021,2021,E07000179,South Oxfordshire,lad,61495,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000179,South Oxfordshire,lad,1.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000180,Vale of White Horse,lad,914,households,census_ts052
+census_households,Census Day 2021,2021,E07000180,Vale of White Horse,lad,57498,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000180,Vale of White Horse,lad,1.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000181,West Oxfordshire,lad,782,households,census_ts052
+census_households,Census Day 2021,2021,E07000181,West Oxfordshire,lad,47979,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000181,West Oxfordshire,lad,1.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000187,Mendip,lad,943,households,census_ts052
+census_households,Census Day 2021,2021,E07000187,Mendip,lad,50293,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000187,Mendip,lad,1.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000188,Sedgemoor,lad,1207,households,census_ts052
+census_households,Census Day 2021,2021,E07000188,Sedgemoor,lad,53903,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000188,Sedgemoor,lad,2.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000189,South Somerset,lad,1418,households,census_ts052
+census_households,Census Day 2021,2021,E07000189,South Somerset,lad,75936,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000189,South Somerset,lad,1.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000192,Cannock Chase,lad,949,households,census_ts052
+census_households,Census Day 2021,2021,E07000192,Cannock Chase,lad,43459,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000192,Cannock Chase,lad,2.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000193,East Staffordshire,lad,1538,households,census_ts052
+census_households,Census Day 2021,2021,E07000193,East Staffordshire,lad,51293,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000193,East Staffordshire,lad,3.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000194,Lichfield,lad,664,households,census_ts052
+census_households,Census Day 2021,2021,E07000194,Lichfield,lad,45629,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000194,Lichfield,lad,1.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000195,Newcastle-under-Lyme,lad,1100,households,census_ts052
+census_households,Census Day 2021,2021,E07000195,Newcastle-under-Lyme,lad,53423,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000195,Newcastle-under-Lyme,lad,2.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000196,South Staffordshire,lad,661,households,census_ts052
+census_households,Census Day 2021,2021,E07000196,South Staffordshire,lad,46120,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000196,South Staffordshire,lad,1.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000197,Stafford,lad,835,households,census_ts052
+census_households,Census Day 2021,2021,E07000197,Stafford,lad,60047,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000197,Stafford,lad,1.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000198,Staffordshire Moorlands,lad,620,households,census_ts052
+census_households,Census Day 2021,2021,E07000198,Staffordshire Moorlands,lad,42354,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000198,Staffordshire Moorlands,lad,1.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000199,Tamworth,lad,798,households,census_ts052
+census_households,Census Day 2021,2021,E07000199,Tamworth,lad,32895,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000199,Tamworth,lad,2.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000200,Babergh,lad,617,households,census_ts052
+census_households,Census Day 2021,2021,E07000200,Babergh,lad,40199,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000200,Babergh,lad,1.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000202,Ipswich,lad,2484,households,census_ts052
+census_households,Census Day 2021,2021,E07000202,Ipswich,lad,59507,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000202,Ipswich,lad,4.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000203,Mid Suffolk,lad,620,households,census_ts052
+census_households,Census Day 2021,2021,E07000203,Mid Suffolk,lad,44343,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000203,Mid Suffolk,lad,1.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000207,Elmbridge,lad,1460,households,census_ts052
+census_households,Census Day 2021,2021,E07000207,Elmbridge,lad,55591,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000207,Elmbridge,lad,2.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000208,Epsom and Ewell,lad,1143,households,census_ts052
+census_households,Census Day 2021,2021,E07000208,Epsom and Ewell,lad,31322,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000208,Epsom and Ewell,lad,3.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000209,Guildford,lad,1682,households,census_ts052
+census_households,Census Day 2021,2021,E07000209,Guildford,lad,55760,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000209,Guildford,lad,3.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000210,Mole Valley,lad,855,households,census_ts052
+census_households,Census Day 2021,2021,E07000210,Mole Valley,lad,37140,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000210,Mole Valley,lad,2.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000211,Reigate and Banstead,lad,2164,households,census_ts052
+census_households,Census Day 2021,2021,E07000211,Reigate and Banstead,lad,59848,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000211,Reigate and Banstead,lad,3.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000212,Runnymede,lad,1249,households,census_ts052
+census_households,Census Day 2021,2021,E07000212,Runnymede,lad,34838,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000212,Runnymede,lad,3.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000213,Spelthorne,lad,2114,households,census_ts052
+census_households,Census Day 2021,2021,E07000213,Spelthorne,lad,41805,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000213,Spelthorne,lad,5.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000214,Surrey Heath,lad,897,households,census_ts052
+census_households,Census Day 2021,2021,E07000214,Surrey Heath,lad,36008,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000214,Surrey Heath,lad,2.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000215,Tandridge,lad,1002,households,census_ts052
+census_households,Census Day 2021,2021,E07000215,Tandridge,lad,35621,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000215,Tandridge,lad,2.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000216,Waverley,lad,1001,households,census_ts052
+census_households,Census Day 2021,2021,E07000216,Waverley,lad,52451,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000216,Waverley,lad,1.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000217,Woking,lad,1763,households,census_ts052
+census_households,Census Day 2021,2021,E07000217,Woking,lad,41437,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000217,Woking,lad,4.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000218,North Warwickshire,lad,531,households,census_ts052
+census_households,Census Day 2021,2021,E07000218,North Warwickshire,lad,27579,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000218,North Warwickshire,lad,1.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000219,Nuneaton and Bedworth,lad,1634,households,census_ts052
+census_households,Census Day 2021,2021,E07000219,Nuneaton and Bedworth,lad,56585,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000219,Nuneaton and Bedworth,lad,2.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000220,Rugby,lad,1302,households,census_ts052
+census_households,Census Day 2021,2021,E07000220,Rugby,lad,47013,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000220,Rugby,lad,2.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000221,Stratford-on-Avon,lad,646,households,census_ts052
+census_households,Census Day 2021,2021,E07000221,Stratford-on-Avon,lad,59466,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000221,Stratford-on-Avon,lad,1.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000222,Warwick,lad,1086,households,census_ts052
+census_households,Census Day 2021,2021,E07000222,Warwick,lad,62619,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000222,Warwick,lad,1.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000223,Adur,lad,833,households,census_ts052
+census_households,Census Day 2021,2021,E07000223,Adur,lad,27678,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000223,Adur,lad,3.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000224,Arun,lad,2168,households,census_ts052
+census_households,Census Day 2021,2021,E07000224,Arun,lad,72661,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000224,Arun,lad,3.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000225,Chichester,lad,1008,households,census_ts052
+census_households,Census Day 2021,2021,E07000225,Chichester,lad,54118,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000225,Chichester,lad,1.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000226,Crawley,lad,3072,households,census_ts052
+census_households,Census Day 2021,2021,E07000226,Crawley,lad,45502,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000226,Crawley,lad,6.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000227,Horsham,lad,1019,households,census_ts052
+census_households,Census Day 2021,2021,E07000227,Horsham,lad,62370,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000227,Horsham,lad,1.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000228,Mid Sussex,lad,1333,households,census_ts052
+census_households,Census Day 2021,2021,E07000228,Mid Sussex,lad,63349,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000228,Mid Sussex,lad,2.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000229,Worthing,lad,1645,households,census_ts052
+census_households,Census Day 2021,2021,E07000229,Worthing,lad,49537,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000229,Worthing,lad,3.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000234,Bromsgrove,lad,583,households,census_ts052
+census_households,Census Day 2021,2021,E07000234,Bromsgrove,lad,41266,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000234,Bromsgrove,lad,1.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000235,Malvern Hills,lad,474,households,census_ts052
+census_households,Census Day 2021,2021,E07000235,Malvern Hills,lad,34892,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000235,Malvern Hills,lad,1.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000236,Redditch,lad,1216,households,census_ts052
+census_households,Census Day 2021,2021,E07000236,Redditch,lad,36377,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000236,Redditch,lad,3.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000237,Worcester,lad,1169,households,census_ts052
+census_households,Census Day 2021,2021,E07000237,Worcester,lad,44720,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000237,Worcester,lad,2.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000238,Wychavon,lad,1023,households,census_ts052
+census_households,Census Day 2021,2021,E07000238,Wychavon,lad,57356,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000238,Wychavon,lad,1.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000239,Wyre Forest,lad,945,households,census_ts052
+census_households,Census Day 2021,2021,E07000239,Wyre Forest,lad,45323,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000239,Wyre Forest,lad,2.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000240,St Albans,lad,1813,households,census_ts052
+census_households,Census Day 2021,2021,E07000240,St Albans,lad,58990,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000240,St Albans,lad,3.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000241,Welwyn Hatfield,lad,1910,households,census_ts052
+census_households,Census Day 2021,2021,E07000241,Welwyn Hatfield,lad,46211,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000241,Welwyn Hatfield,lad,4.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000242,East Hertfordshire,lad,1562,households,census_ts052
+census_households,Census Day 2021,2021,E07000242,East Hertfordshire,lad,62021,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000242,East Hertfordshire,lad,2.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000243,Stevenage,lad,1765,households,census_ts052
+census_households,Census Day 2021,2021,E07000243,Stevenage,lad,36511,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000243,Stevenage,lad,4.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000244,East Suffolk,lad,1711,households,census_ts052
+census_households,Census Day 2021,2021,E07000244,East Suffolk,lad,110747,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000244,East Suffolk,lad,1.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000245,West Suffolk,lad,1455,households,census_ts052
+census_households,Census Day 2021,2021,E07000245,West Suffolk,lad,78746,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000245,West Suffolk,lad,1.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E07000246,Somerset West and Taunton,lad,1304,households,census_ts052
+census_households,Census Day 2021,2021,E07000246,Somerset West and Taunton,lad,69986,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E07000246,Somerset West and Taunton,lad,1.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000001,Bolton,lad,6814,households,census_ts052
+census_households,Census Day 2021,2021,E08000001,Bolton,lad,118790,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000001,Bolton,lad,5.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000002,Bury,lad,3078,households,census_ts052
+census_households,Census Day 2021,2021,E08000002,Bury,lad,80695,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000002,Bury,lad,3.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000003,Manchester,lad,16953,households,census_ts052
+census_households,Census Day 2021,2021,E08000003,Manchester,lad,214731,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000003,Manchester,lad,7.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000004,Oldham,lad,6995,households,census_ts052
+census_households,Census Day 2021,2021,E08000004,Oldham,lad,93139,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000004,Oldham,lad,7.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000005,Rochdale,lad,5101,households,census_ts052
+census_households,Census Day 2021,2021,E08000005,Rochdale,lad,90223,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000005,Rochdale,lad,5.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000006,Salford,lad,5323,households,census_ts052
+census_households,Census Day 2021,2021,E08000006,Salford,lad,115116,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000006,Salford,lad,4.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000007,Stockport,lad,3307,households,census_ts052
+census_households,Census Day 2021,2021,E08000007,Stockport,lad,126648,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000007,Stockport,lad,2.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000008,Tameside,lad,4106,households,census_ts052
+census_households,Census Day 2021,2021,E08000008,Tameside,lad,99527,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000008,Tameside,lad,4.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000009,Trafford,lad,2779,households,census_ts052
+census_households,Census Day 2021,2021,E08000009,Trafford,lad,96268,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000009,Trafford,lad,2.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000010,Wigan,lad,3410,households,census_ts052
+census_households,Census Day 2021,2021,E08000010,Wigan,lad,143105,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000010,Wigan,lad,2.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000011,Knowsley,lad,1892,households,census_ts052
+census_households,Census Day 2021,2021,E08000011,Knowsley,lad,66073,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000011,Knowsley,lad,2.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000012,Liverpool,lad,7352,households,census_ts052
+census_households,Census Day 2021,2021,E08000012,Liverpool,lad,207491,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000012,Liverpool,lad,3.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000013,St. Helens,lad,1888,households,census_ts052
+census_households,Census Day 2021,2021,E08000013,St. Helens,lad,81011,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000013,St. Helens,lad,2.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000014,Sefton,lad,2700,households,census_ts052
+census_households,Census Day 2021,2021,E08000014,Sefton,lad,123073,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000014,Sefton,lad,2.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000015,Wirral,lad,2355,households,census_ts052
+census_households,Census Day 2021,2021,E08000015,Wirral,lad,143251,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000015,Wirral,lad,1.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000016,Barnsley,lad,2213,households,census_ts052
+census_households,Census Day 2021,2021,E08000016,Barnsley,lad,108053,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000016,Barnsley,lad,2.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000017,Doncaster,lad,3263,households,census_ts052
+census_households,Census Day 2021,2021,E08000017,Doncaster,lad,133480,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000017,Doncaster,lad,2.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000018,Rotherham,lad,2977,households,census_ts052
+census_households,Census Day 2021,2021,E08000018,Rotherham,lad,113925,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000018,Rotherham,lad,2.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000019,Sheffield,lad,8825,households,census_ts052
+census_households,Census Day 2021,2021,E08000019,Sheffield,lad,231950,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000019,Sheffield,lad,3.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000021,Newcastle upon Tyne,lad,4011,households,census_ts052
+census_households,Census Day 2021,2021,E08000021,Newcastle upon Tyne,lad,122797,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000021,Newcastle upon Tyne,lad,3.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000022,North Tyneside,lad,1496,households,census_ts052
+census_households,Census Day 2021,2021,E08000022,North Tyneside,lad,96234,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000022,North Tyneside,lad,1.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000023,South Tyneside,lad,1331,households,census_ts052
+census_households,Census Day 2021,2021,E08000023,South Tyneside,lad,68287,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000023,South Tyneside,lad,1.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000024,Sunderland,lad,2782,households,census_ts052
+census_households,Census Day 2021,2021,E08000024,Sunderland,lad,122177,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000024,Sunderland,lad,2.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000025,Birmingham,lad,39625,households,census_ts052
+census_households,Census Day 2021,2021,E08000025,Birmingham,lad,423456,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000025,Birmingham,lad,9.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000026,Coventry,lad,7779,households,census_ts052
+census_households,Census Day 2021,2021,E08000026,Coventry,lad,134143,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000026,Coventry,lad,5.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000027,Dudley,lad,4490,households,census_ts052
+census_households,Census Day 2021,2021,E08000027,Dudley,lad,137069,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000027,Dudley,lad,3.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000028,Sandwell,lad,9633,households,census_ts052
+census_households,Census Day 2021,2021,E08000028,Sandwell,lad,130246,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000028,Sandwell,lad,7.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000029,Solihull,lad,2349,households,census_ts052
+census_households,Census Day 2021,2021,E08000029,Solihull,lad,89483,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000029,Solihull,lad,2.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000030,Walsall,lad,5825,households,census_ts052
+census_households,Census Day 2021,2021,E08000030,Walsall,lad,112226,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000030,Walsall,lad,5.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000031,Wolverhampton,lad,6056,households,census_ts052
+census_households,Census Day 2021,2021,E08000031,Wolverhampton,lad,105140,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000031,Wolverhampton,lad,5.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000032,Bradford,lad,11452,households,census_ts052
+census_households,Census Day 2021,2021,E08000032,Bradford,lad,209866,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000032,Bradford,lad,5.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000033,Calderdale,lad,2583,households,census_ts052
+census_households,Census Day 2021,2021,E08000033,Calderdale,lad,90476,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000033,Calderdale,lad,2.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000034,Kirklees,lad,7740,households,census_ts052
+census_households,Census Day 2021,2021,E08000034,Kirklees,lad,177989,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000034,Kirklees,lad,4.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000035,Leeds,lad,12777,households,census_ts052
+census_households,Census Day 2021,2021,E08000035,Leeds,lad,341466,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000035,Leeds,lad,3.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000036,Wakefield,lad,3718,households,census_ts052
+census_households,Census Day 2021,2021,E08000036,Wakefield,lad,153075,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000036,Wakefield,lad,2.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E08000037,Gateshead,lad,2008,households,census_ts052
+census_households,Census Day 2021,2021,E08000037,Gateshead,lad,88999,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E08000037,Gateshead,lad,2.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000001,City of London,lad,233,households,census_ts052
+census_households,Census Day 2021,2021,E09000001,City of London,lad,4914,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000001,City of London,lad,4.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000002,Barking and Dagenham,lad,13141,households,census_ts052
+census_households,Census Day 2021,2021,E09000002,Barking and Dagenham,lad,73902,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000002,Barking and Dagenham,lad,17.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000003,Barnet,lad,13966,households,census_ts052
+census_households,Census Day 2021,2021,E09000003,Barnet,lad,148917,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000003,Barnet,lad,9.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000004,Bexley,lad,5832,households,census_ts052
+census_households,Census Day 2021,2021,E09000004,Bexley,lad,95300,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000004,Bexley,lad,6.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000005,Brent,lad,20053,households,census_ts052
+census_households,Census Day 2021,2021,E09000005,Brent,lad,118612,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000005,Brent,lad,16.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000006,Bromley,lad,6120,households,census_ts052
+census_households,Census Day 2021,2021,E09000006,Bromley,lad,135828,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000006,Bromley,lad,4.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000007,Camden,lad,8835,households,census_ts052
+census_households,Census Day 2021,2021,E09000007,Camden,lad,92756,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000007,Camden,lad,9.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000008,Croydon,lad,15868,households,census_ts052
+census_households,Census Day 2021,2021,E09000008,Croydon,lad,152946,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000008,Croydon,lad,10.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000009,Ealing,lad,17628,households,census_ts052
+census_households,Census Day 2021,2021,E09000009,Ealing,lad,133659,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000009,Ealing,lad,13.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000010,Enfield,lad,15630,households,census_ts052
+census_households,Census Day 2021,2021,E09000010,Enfield,lad,120925,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000010,Enfield,lad,12.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000011,Greenwich,lad,12219,households,census_ts052
+census_households,Census Day 2021,2021,E09000011,Greenwich,lad,114053,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000011,Greenwich,lad,10.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000012,Hackney,lad,13470,households,census_ts052
+census_households,Census Day 2021,2021,E09000012,Hackney,lad,106081,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000012,Hackney,lad,12.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000013,Hammersmith and Fulham,lad,7393,households,census_ts052
+census_households,Census Day 2021,2021,E09000013,Hammersmith and Fulham,lad,81244,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000013,Hammersmith and Fulham,lad,9.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000014,Haringey,lad,14145,households,census_ts052
+census_households,Census Day 2021,2021,E09000014,Haringey,lad,105092,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000014,Haringey,lad,13.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000015,Harrow,lad,10934,households,census_ts052
+census_households,Census Day 2021,2021,E09000015,Harrow,lad,89643,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000015,Harrow,lad,12.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000016,Havering,lad,6125,households,census_ts052
+census_households,Census Day 2021,2021,E09000016,Havering,lad,101277,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000016,Havering,lad,6.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000017,Hillingdon,lad,12389,households,census_ts052
+census_households,Census Day 2021,2021,E09000017,Hillingdon,lad,109228,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000017,Hillingdon,lad,11.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000018,Hounslow,lad,14989,households,census_ts052
+census_households,Census Day 2021,2021,E09000018,Hounslow,lad,102961,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000018,Hounslow,lad,14.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000019,Islington,lad,9048,households,census_ts052
+census_households,Census Day 2021,2021,E09000019,Islington,lad,96496,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000019,Islington,lad,9.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000020,Kensington and Chelsea,lad,5424,households,census_ts052
+census_households,Census Day 2021,2021,E09000020,Kensington and Chelsea,lad,66884,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000020,Kensington and Chelsea,lad,8.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000021,Kingston upon Thames,lad,3938,households,census_ts052
+census_households,Census Day 2021,2021,E09000021,Kingston upon Thames,lad,65626,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000021,Kingston upon Thames,lad,6.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000022,Lambeth,lad,14223,households,census_ts052
+census_households,Census Day 2021,2021,E09000022,Lambeth,lad,134689,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000022,Lambeth,lad,10.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000023,Lewisham,lad,13961,households,census_ts052
+census_households,Census Day 2021,2021,E09000023,Lewisham,lad,122392,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000023,Lewisham,lad,11.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000024,Merton,lad,7678,households,census_ts052
+census_households,Census Day 2021,2021,E09000024,Merton,lad,81729,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000024,Merton,lad,9.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000025,Newham,lad,24863,households,census_ts052
+census_households,Census Day 2021,2021,E09000025,Newham,lad,115507,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000025,Newham,lad,21.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000026,Redbridge,lad,13630,households,census_ts052
+census_households,Census Day 2021,2021,E09000026,Redbridge,lad,103714,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000026,Redbridge,lad,13.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000027,Richmond upon Thames,lad,3221,households,census_ts052
+census_households,Census Day 2021,2021,E09000027,Richmond upon Thames,lad,80705,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000027,Richmond upon Thames,lad,4.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000028,Southwark,lad,15970,households,census_ts052
+census_households,Census Day 2021,2021,E09000028,Southwark,lad,130818,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000028,Southwark,lad,12.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000029,Sutton,lad,5931,households,census_ts052
+census_households,Census Day 2021,2021,E09000029,Sutton,lad,82348,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000029,Sutton,lad,7.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000030,Tower Hamlets,lad,19130,households,census_ts052
+census_households,Census Day 2021,2021,E09000030,Tower Hamlets,lad,120539,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000030,Tower Hamlets,lad,15.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000031,Waltham Forest,lad,13833,households,census_ts052
+census_households,Census Day 2021,2021,E09000031,Waltham Forest,lad,102903,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000031,Waltham Forest,lad,13.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000032,Wandsworth,lad,10340,households,census_ts052
+census_households,Census Day 2021,2021,E09000032,Wandsworth,lad,137393,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000032,Wandsworth,lad,7.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,E09000033,Westminster,lad,9711,households,census_ts052
+census_households,Census Day 2021,2021,E09000033,Westminster,lad,94814,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,E09000033,Westminster,lad,10.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000001,Isle of Anglesey,lad,502,households,census_ts052
+census_households,Census Day 2021,2021,W06000001,Isle of Anglesey,lad,30822,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000001,Isle of Anglesey,lad,1.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000002,Gwynedd,lad,989,households,census_ts052
+census_households,Census Day 2021,2021,W06000002,Gwynedd,lad,51105,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000002,Gwynedd,lad,1.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000003,Conwy,lad,1064,households,census_ts052
+census_households,Census Day 2021,2021,W06000003,Conwy,lad,52233,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000003,Conwy,lad,2.0,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000004,Denbighshire,lad,884,households,census_ts052
+census_households,Census Day 2021,2021,W06000004,Denbighshire,lad,42387,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000004,Denbighshire,lad,2.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000005,Flintshire,lad,1225,households,census_ts052
+census_households,Census Day 2021,2021,W06000005,Flintshire,lad,66911,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000005,Flintshire,lad,1.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000006,Wrexham,lad,1443,households,census_ts052
+census_households,Census Day 2021,2021,W06000006,Wrexham,lad,57914,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000006,Wrexham,lad,2.5,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000008,Ceredigion,lad,431,households,census_ts052
+census_households,Census Day 2021,2021,W06000008,Ceredigion,lad,30894,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000008,Ceredigion,lad,1.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000009,Pembrokeshire,lad,959,households,census_ts052
+census_households,Census Day 2021,2021,W06000009,Pembrokeshire,lad,55485,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000009,Pembrokeshire,lad,1.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000010,Carmarthenshire,lad,1362,households,census_ts052
+census_households,Census Day 2021,2021,W06000010,Carmarthenshire,lad,81759,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000010,Carmarthenshire,lad,1.7,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000011,Swansea,lad,2376,households,census_ts052
+census_households,Census Day 2021,2021,W06000011,Swansea,lad,104962,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000011,Swansea,lad,2.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000012,Neath Port Talbot,lad,1131,households,census_ts052
+census_households,Census Day 2021,2021,W06000012,Neath Port Talbot,lad,62375,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000012,Neath Port Talbot,lad,1.8,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000013,Bridgend,lad,1170,households,census_ts052
+census_households,Census Day 2021,2021,W06000013,Bridgend,lad,62360,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000013,Bridgend,lad,1.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000014,Vale of Glamorgan,lad,926,households,census_ts052
+census_households,Census Day 2021,2021,W06000014,Vale of Glamorgan,lad,57450,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000014,Vale of Glamorgan,lad,1.6,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000015,Cardiff,lad,5806,households,census_ts052
+census_households,Census Day 2021,2021,W06000015,Cardiff,lad,147332,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000015,Cardiff,lad,3.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000016,Rhondda Cynon Taf,lad,2015,households,census_ts052
+census_households,Census Day 2021,2021,W06000016,Rhondda Cynon Taf,lad,103339,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000016,Rhondda Cynon Taf,lad,1.9,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000018,Caerphilly,lad,1614,households,census_ts052
+census_households,Census Day 2021,2021,W06000018,Caerphilly,lad,76257,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000018,Caerphilly,lad,2.1,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000019,Blaenau Gwent,lad,678,households,census_ts052
+census_households,Census Day 2021,2021,W06000019,Blaenau Gwent,lad,30340,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000019,Blaenau Gwent,lad,2.2,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000020,Torfaen,lad,916,households,census_ts052
+census_households,Census Day 2021,2021,W06000020,Torfaen,lad,40241,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000020,Torfaen,lad,2.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000021,Monmouthshire,lad,548,households,census_ts052
+census_households,Census Day 2021,2021,W06000021,Monmouthshire,lad,40924,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000021,Monmouthshire,lad,1.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000022,Newport,lad,2267,households,census_ts052
+census_households,Census Day 2021,2021,W06000022,Newport,lad,66054,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000022,Newport,lad,3.4,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000023,Powys,lad,776,households,census_ts052
+census_households,Census Day 2021,2021,W06000023,Powys,lad,60182,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000023,Powys,lad,1.3,percent,census_ts052
+census_overcrowded_households,Census Day 2021,2021,W06000024,Merthyr Tydfil,lad,645,households,census_ts052
+census_households,Census Day 2021,2021,W06000024,Merthyr Tydfil,lad,25783,households,census_ts052
+census_overcrowd_share,Census Day 2021,2021,W06000024,Merthyr Tydfil,lad,2.5,percent,census_ts052

@@ -1,0 +1,45 @@
+# Home Office offence codes used to build "identifiable" child sexual abuse.
+# Matches the CSA Centre / Home Office grouping used in official trend reports.
+# Sexual assault and rape of people aged 16+ are excluded from the CSA total:
+# those codes mix adults with 13–15 year olds and cannot be split in the open data.
+# Overall sexual offences are not a code list: they are every row whose Offence
+# Group is "Sexual offences". CSA contact codes sit inside that group.
+
+identifiable_contact:
+  description: Offence codes that name a child victim or a child-specific sexual offence.
+  codes:
+    - {code: "17B", label: "Sexual assault on a male child under 13"}
+    - {code: "19D", label: "Rape of a female child under 16"}
+    - {code: "19E", label: "Rape of a female child under 13"}
+    - {code: "19G", label: "Rape of a male child under 16"}
+    - {code: "19H", label: "Rape of a male child under 13"}
+    - {code: "20B", label: "Sexual assault on a female child under 13"}
+    - {code: "21", label: "Sexual activity involving a child under 13"}
+    - {code: "22", label: "Unlawful sexual intercourse with a girl under 16 (legacy)"}
+    - {code: "22B", label: "Sexual activity involving child under 16"}
+    - {code: "71", label: "Abuse of children through sexual exploitation"}
+    - {code: "73", label: "Abuse of position of trust of a sexual nature"}
+    - {code: "74", label: "Gross indecency with a child (legacy)"}
+    - {code: "88A", label: "Sexual grooming"}
+
+image_related:
+  description: >
+    Obscene publications. The CSA Centre includes this in the headline total,
+    with the caveat that a share of these offences are not images of children.
+  codes:
+    - {code: "86", label: "Obscene publications etc"}
+
+excluded_mixed_age:
+  description: Codes that mix child and adult victims; not used in CSA or adult-rape totals.
+  codes:
+    - {code: "17A", label: "Sexual assault on a male aged 13 and over"}
+    - {code: "20A", label: "Sexual assault on a female aged 13 and over"}
+    - {code: "23", label: "Incest or familial sexual offences"}
+
+adult_rape:
+  description: >
+    Rape of a person aged 16 or over. Not the Crime Survey, not convictions,
+    and not the child-named rape codes already inside CSA.
+  codes:
+    - {code: "19C", label: "Rape of a female aged 16 and over"}
+    - {code: "19F", label: "Rape of a male aged 16 and over"}

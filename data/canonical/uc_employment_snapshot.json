@@ -1,0 +1,38 @@
+{
+  "period_label": "Jan 2026",
+  "ye_march": "2026",
+  "geo_name": "Great Britain",
+  "note": "Employment is published with a one-month lag, so January is lined up with February caseload and year ending March. In work is PAYE, self-employment, or both. Not people here illegally.",
+  "cta": {
+    "out_of_work": 4522394,
+    "in_work": 2511925,
+    "paye_only": 2020446,
+    "self_employed": 491479,
+    "total": 7034319,
+    "in_work_share": 35.7
+  },
+  "not_cta": {
+    "out_of_work": 638369,
+    "in_work": 624976,
+    "paye_only": 477807,
+    "self_employed": 147169,
+    "total": 1263345,
+    "in_work_share": 49.5
+  },
+  "refugee": {
+    "out_of_work": 89871,
+    "in_work": 39531,
+    "paye_only": 32346,
+    "self_employed": 7185,
+    "total": 129402,
+    "in_work_share": 30.5
+  },
+  "euss": {
+    "out_of_work": 319790,
+    "in_work": 429174,
+    "paye_only": 324263,
+    "self_employed": 104911,
+    "total": 748964,
+    "in_work_share": 57.3
+  }
+}

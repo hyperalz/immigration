@@ -1,0 +1,617 @@
+series_id,period_label,ye_march,geo_code,geo_name,geo_type,value,unit,source_id
+prc_csa_contact,2012/13,2013,,Avon and Somerset,pfa,522,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Bedfordshire,pfa,133,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,British Transport Police,pfa,19,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Cambridgeshire,pfa,241,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Cheshire,pfa,297,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Cleveland,pfa,203,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Cumbria,pfa,134,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Derbyshire,pfa,256,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Devon and Cornwall,pfa,698,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Dorset,pfa,138,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Durham,pfa,182,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Dyfed-Powys,pfa,189,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Essex,pfa,489,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Gloucestershire,pfa,172,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Greater Manchester,pfa,934,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Gwent,pfa,207,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Hampshire,pfa,611,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Hertfordshire,pfa,225,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Humberside,pfa,539,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Kent,pfa,513,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Lancashire,pfa,679,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Leicestershire,pfa,389,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Lincolnshire,pfa,240,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,"London, City of",pfa,2,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Merseyside,pfa,420,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Metropolitan Police,pfa,2467,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Norfolk,pfa,292,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,North Wales,pfa,337,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,North Yorkshire,pfa,262,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Northamptonshire,pfa,270,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Northumbria,pfa,411,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Nottinghamshire,pfa,366,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,South Wales,pfa,477,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,South Yorkshire,pfa,265,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Staffordshire,pfa,464,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Suffolk,pfa,289,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Surrey,pfa,178,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Sussex,pfa,565,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Thames Valley,pfa,870,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Warwickshire,pfa,158,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,West Mercia,pfa,556,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,West Midlands,pfa,1256,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,West Yorkshire,pfa,1004,recorded_offences,ho_prc_pfa
+prc_csa_contact,2012/13,2013,,Wiltshire,pfa,222,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Avon and Somerset,pfa,673,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Bedfordshire,pfa,177,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,British Transport Police,pfa,23,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Cambridgeshire,pfa,358,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Cheshire,pfa,379,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Cleveland,pfa,227,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Cumbria,pfa,191,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Derbyshire,pfa,362,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Devon and Cornwall,pfa,857,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Dorset,pfa,175,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Durham,pfa,408,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Dyfed-Powys,pfa,232,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Essex,pfa,697,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Gloucestershire,pfa,194,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Greater Manchester,pfa,1189,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Gwent,pfa,276,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Hampshire,pfa,740,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Hertfordshire,pfa,277,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Humberside,pfa,580,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Kent,pfa,917,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Lancashire,pfa,845,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Leicestershire,pfa,424,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Lincolnshire,pfa,275,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,"London, City of",pfa,4,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Merseyside,pfa,507,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Metropolitan Police,pfa,3067,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Norfolk,pfa,392,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,North Wales,pfa,367,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,North Yorkshire,pfa,276,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Northamptonshire,pfa,309,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Northumbria,pfa,507,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Nottinghamshire,pfa,335,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,South Wales,pfa,627,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,South Yorkshire,pfa,730,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Staffordshire,pfa,775,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Suffolk,pfa,289,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Surrey,pfa,212,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Sussex,pfa,558,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Thames Valley,pfa,1162,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Warwickshire,pfa,202,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,West Mercia,pfa,608,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,West Midlands,pfa,1321,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,West Yorkshire,pfa,1221,recorded_offences,ho_prc_pfa
+prc_csa_contact,2013/14,2014,,Wiltshire,pfa,334,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Avon and Somerset,pfa,748,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Bedfordshire,pfa,313,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,British Transport Police,pfa,36,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Cambridgeshire,pfa,451,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Cheshire,pfa,486,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Cleveland,pfa,348,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Cumbria,pfa,346,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Derbyshire,pfa,539,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Devon and Cornwall,pfa,801,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Dorset,pfa,315,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Durham,pfa,433,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Dyfed-Powys,pfa,391,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Essex,pfa,971,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Gloucestershire,pfa,231,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Greater Manchester,pfa,1929,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Gwent,pfa,385,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Hampshire,pfa,1286,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Hertfordshire,pfa,402,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Humberside,pfa,743,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Kent,pfa,972,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Lancashire,pfa,888,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Leicestershire,pfa,482,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Lincolnshire,pfa,352,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,"London, City of",pfa,6,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Merseyside,pfa,743,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Metropolitan Police,pfa,3914,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Norfolk,pfa,600,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,North Wales,pfa,465,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,North Yorkshire,pfa,451,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Northamptonshire,pfa,501,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Northumbria,pfa,851,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Nottinghamshire,pfa,737,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,South Wales,pfa,662,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,South Yorkshire,pfa,1281,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Staffordshire,pfa,943,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Suffolk,pfa,519,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Surrey,pfa,385,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Sussex,pfa,982,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Thames Valley,pfa,1434,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Warwickshire,pfa,259,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,West Mercia,pfa,933,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,West Midlands,pfa,1448,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,West Yorkshire,pfa,1927,recorded_offences,ho_prc_pfa
+prc_csa_contact,2014/15,2015,,Wiltshire,pfa,545,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Avon and Somerset,pfa,1075,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Bedfordshire,pfa,363,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,British Transport Police,pfa,31,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Cambridgeshire,pfa,436,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Cheshire,pfa,646,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Cleveland,pfa,635,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Cumbria,pfa,423,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Derbyshire,pfa,745,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Devon and Cornwall,pfa,878,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Dorset,pfa,346,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Durham,pfa,533,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Dyfed-Powys,pfa,547,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Essex,pfa,1138,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Gloucestershire,pfa,252,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Greater Manchester,pfa,2367,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Gwent,pfa,448,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Hampshire,pfa,1706,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Hertfordshire,pfa,500,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Humberside,pfa,852,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Kent,pfa,1160,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Lancashire,pfa,1196,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Leicestershire,pfa,481,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Lincolnshire,pfa,545,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,"London, City of",pfa,8,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Merseyside,pfa,937,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Metropolitan Police,pfa,4275,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Norfolk,pfa,665,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,North Wales,pfa,597,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,North Yorkshire,pfa,579,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Northamptonshire,pfa,645,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Northumbria,pfa,1156,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Nottinghamshire,pfa,846,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,South Wales,pfa,838,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,South Yorkshire,pfa,1492,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Staffordshire,pfa,1104,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Suffolk,pfa,734,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Surrey,pfa,684,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Sussex,pfa,1172,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Thames Valley,pfa,1688,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Warwickshire,pfa,437,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,West Mercia,pfa,1396,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,West Midlands,pfa,2032,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,West Yorkshire,pfa,2544,recorded_offences,ho_prc_pfa
+prc_csa_contact,2015/16,2016,,Wiltshire,pfa,527,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Avon and Somerset,pfa,1381,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Bedfordshire,pfa,280,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,British Transport Police,pfa,39,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Cambridgeshire,pfa,581,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Cheshire,pfa,828,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Cleveland,pfa,611,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Cumbria,pfa,546,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Derbyshire,pfa,817,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Devon and Cornwall,pfa,1190,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Dorset,pfa,502,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Durham,pfa,683,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Dyfed-Powys,pfa,537,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Essex,pfa,1201,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Gloucestershire,pfa,363,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Greater Manchester,pfa,2844,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Gwent,pfa,395,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Hampshire,pfa,2118,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Hertfordshire,pfa,576,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Humberside,pfa,1088,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Kent,pfa,1446,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Lancashire,pfa,1667,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Leicestershire,pfa,574,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Lincolnshire,pfa,505,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,"London, City of",pfa,1,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Merseyside,pfa,1135,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Metropolitan Police,pfa,4702,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Norfolk,pfa,815,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,North Wales,pfa,960,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,North Yorkshire,pfa,726,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Northamptonshire,pfa,665,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Northumbria,pfa,1462,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Nottinghamshire,pfa,1008,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,South Wales,pfa,1039,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,South Yorkshire,pfa,1667,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Staffordshire,pfa,1375,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Suffolk,pfa,706,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Surrey,pfa,723,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Sussex,pfa,1394,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Thames Valley,pfa,1726,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Warwickshire,pfa,686,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,West Mercia,pfa,1533,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,West Midlands,pfa,2024,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,West Yorkshire,pfa,2710,recorded_offences,ho_prc_pfa
+prc_csa_contact,2016/17,2017,,Wiltshire,pfa,565,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Avon and Somerset,pfa,1420,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Bedfordshire,pfa,374,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,British Transport Police,pfa,66,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Cambridgeshire,pfa,596,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Cheshire,pfa,1278,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Cleveland,pfa,731,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Cumbria,pfa,680,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Derbyshire,pfa,811,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Devon and Cornwall,pfa,1674,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Dorset,pfa,582,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Durham,pfa,1015,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Dyfed-Powys,pfa,629,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Essex,pfa,1542,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Gloucestershire,pfa,366,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Greater Manchester,pfa,3863,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Gwent,pfa,604,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Hampshire,pfa,2391,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Hertfordshire,pfa,745,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Humberside,pfa,1461,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Kent,pfa,2407,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Lancashire,pfa,1964,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Leicestershire,pfa,758,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Lincolnshire,pfa,670,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,"London, City of",pfa,6,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Merseyside,pfa,1423,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Metropolitan Police,pfa,5161,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Norfolk,pfa,1054,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,North Wales,pfa,1698,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,North Yorkshire,pfa,704,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Northamptonshire,pfa,669,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Northumbria,pfa,1826,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Nottinghamshire,pfa,1373,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,South Wales,pfa,1284,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,South Yorkshire,pfa,1930,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Staffordshire,pfa,1620,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Suffolk,pfa,798,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Surrey,pfa,871,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Sussex,pfa,1584,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Thames Valley,pfa,1767,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Warwickshire,pfa,737,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,West Mercia,pfa,1641,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,West Midlands,pfa,2741,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,West Yorkshire,pfa,3594,recorded_offences,ho_prc_pfa
+prc_csa_contact,2017/18,2018,,Wiltshire,pfa,691,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Avon and Somerset,pfa,1442,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Bedfordshire,pfa,695,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,British Transport Police,pfa,35,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Cambridgeshire,pfa,795,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Cheshire,pfa,1198,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Cleveland,pfa,830,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Cumbria,pfa,831,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Derbyshire,pfa,980,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Devon and Cornwall,pfa,1774,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Dorset,pfa,772,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Durham,pfa,966,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Dyfed-Powys,pfa,733,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Essex,pfa,1698,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Gloucestershire,pfa,419,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Greater Manchester,pfa,3862,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Gwent,pfa,706,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Hampshire,pfa,2442,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Hertfordshire,pfa,843,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Humberside,pfa,1561,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Kent,pfa,2775,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Lancashire,pfa,2498,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Leicestershire,pfa,1005,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Lincolnshire,pfa,837,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,"London, City of",pfa,2,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Merseyside,pfa,1353,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Metropolitan Police,pfa,4977,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Norfolk,pfa,1041,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,North Wales,pfa,1297,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,North Yorkshire,pfa,984,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Northamptonshire,pfa,953,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Northumbria,pfa,2051,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Nottinghamshire,pfa,1370,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,South Wales,pfa,1455,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,South Yorkshire,pfa,1771,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Staffordshire,pfa,1545,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Suffolk,pfa,938,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Surrey,pfa,910,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Sussex,pfa,1604,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Thames Valley,pfa,2134,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Warwickshire,pfa,609,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,West Mercia,pfa,1753,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,West Midlands,pfa,3039,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,West Yorkshire,pfa,3759,recorded_offences,ho_prc_pfa
+prc_csa_contact,2018/19,2019,,Wiltshire,pfa,688,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Avon and Somerset,pfa,1316,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Bedfordshire,pfa,565,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,British Transport Police,pfa,46,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Cambridgeshire,pfa,705,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Cheshire,pfa,1318,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Cleveland,pfa,854,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Cumbria,pfa,692,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Derbyshire,pfa,1173,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Devon and Cornwall,pfa,1588,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Dorset,pfa,732,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Durham,pfa,990,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Dyfed-Powys,pfa,634,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Essex,pfa,1884,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Gloucestershire,pfa,520,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Greater Manchester,pfa,3234,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Gwent,pfa,761,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Hampshire,pfa,2259,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Hertfordshire,pfa,775,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Humberside,pfa,1310,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Kent,pfa,2754,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Lancashire,pfa,2046,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Leicestershire,pfa,1002,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Lincolnshire,pfa,960,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,"London, City of",pfa,4,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Merseyside,pfa,1412,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Metropolitan Police,pfa,4843,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Norfolk,pfa,1116,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,North Wales,pfa,1217,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,North Yorkshire,pfa,916,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Northamptonshire,pfa,1087,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Northumbria,pfa,2019,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Nottinghamshire,pfa,1265,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,South Wales,pfa,1326,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,South Yorkshire,pfa,2047,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Staffordshire,pfa,1362,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Suffolk,pfa,918,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Surrey,pfa,765,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Sussex,pfa,1695,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Thames Valley,pfa,2068,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Warwickshire,pfa,687,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,West Mercia,pfa,1577,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,West Midlands,pfa,2962,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,West Yorkshire,pfa,3513,recorded_offences,ho_prc_pfa
+prc_csa_contact,2019/20,2020,,Wiltshire,pfa,567,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Avon and Somerset,pfa,1216,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Bedfordshire,pfa,511,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,British Transport Police,pfa,23,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Cambridgeshire,pfa,739,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Cheshire,pfa,1217,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Cleveland,pfa,838,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Cumbria,pfa,591,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Derbyshire,pfa,1104,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Devon and Cornwall,pfa,1671,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Dorset,pfa,615,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Durham,pfa,878,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Dyfed-Powys,pfa,579,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Essex,pfa,1795,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Gloucestershire,pfa,513,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Greater Manchester,pfa,3329,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Gwent,pfa,576,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Hampshire,pfa,2126,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Hertfordshire,pfa,694,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Humberside,pfa,1251,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Kent,pfa,2235,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Lancashire,pfa,1855,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Leicestershire,pfa,1227,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Lincolnshire,pfa,743,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,"London, City of",pfa,4,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Merseyside,pfa,1511,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Metropolitan Police,pfa,4868,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Norfolk,pfa,1060,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,North Wales,pfa,1088,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,North Yorkshire,pfa,685,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Northamptonshire,pfa,1121,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Northumbria,pfa,1846,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Nottinghamshire,pfa,973,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,South Wales,pfa,1151,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,South Yorkshire,pfa,1713,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Staffordshire,pfa,1022,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Suffolk,pfa,789,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Surrey,pfa,743,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Sussex,pfa,1557,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Thames Valley,pfa,2038,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Warwickshire,pfa,608,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,West Mercia,pfa,1402,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,West Midlands,pfa,3357,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,West Yorkshire,pfa,3151,recorded_offences,ho_prc_pfa
+prc_csa_contact,2020/21,2021,,Wiltshire,pfa,601,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Avon and Somerset,pfa,1591,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Bedfordshire,pfa,622,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,British Transport Police,pfa,49,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Cambridgeshire,pfa,896,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Cheshire,pfa,1562,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Cleveland,pfa,1081,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Cumbria,pfa,803,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Derbyshire,pfa,1320,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Devon and Cornwall,pfa,1808,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Dorset,pfa,709,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Durham,pfa,995,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Dyfed-Powys,pfa,635,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Essex,pfa,2298,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Gloucestershire,pfa,621,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Greater Manchester,pfa,4221,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Gwent,pfa,728,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Hampshire,pfa,2432,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Hertfordshire,pfa,800,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Humberside,pfa,1203,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Kent,pfa,2544,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Lancashire,pfa,2268,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Leicestershire,pfa,1400,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Lincolnshire,pfa,949,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,"London, City of",pfa,2,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Merseyside,pfa,2012,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Metropolitan Police,pfa,5966,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Norfolk,pfa,1131,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,North Wales,pfa,1159,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,North Yorkshire,pfa,818,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Northamptonshire,pfa,1120,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Northumbria,pfa,1960,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Nottinghamshire,pfa,1228,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,South Wales,pfa,1414,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,South Yorkshire,pfa,1796,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Staffordshire,pfa,1285,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Suffolk,pfa,1029,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Surrey,pfa,815,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Sussex,pfa,1645,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Thames Valley,pfa,2413,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Warwickshire,pfa,711,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,West Mercia,pfa,1654,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,West Midlands,pfa,3612,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,West Yorkshire,pfa,3588,recorded_offences,ho_prc_pfa
+prc_csa_contact,2021/22,2022,,Wiltshire,pfa,665,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Avon and Somerset,pfa,1433,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Bedfordshire,pfa,597,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,British Transport Police,pfa,62,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Cambridgeshire,pfa,930,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Cheshire,pfa,1482,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Cleveland,pfa,1021,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Cumbria,pfa,721,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Derbyshire,pfa,1208,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Devon and Cornwall,pfa,1827,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Dorset,pfa,732,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Durham,pfa,1016,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Dyfed-Powys,pfa,645,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Essex,pfa,1993,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Gloucestershire,pfa,745,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Greater Manchester,pfa,3940,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Gwent,pfa,734,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Hampshire,pfa,2499,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Hertfordshire,pfa,841,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Humberside,pfa,1286,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Kent,pfa,2290,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Lancashire,pfa,2149,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Leicestershire,pfa,1237,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Lincolnshire,pfa,930,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,"London, City of",pfa,8,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Merseyside,pfa,1783,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Metropolitan Police,pfa,5563,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Norfolk,pfa,1232,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,North Wales,pfa,1098,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,North Yorkshire,pfa,866,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Northamptonshire,pfa,1126,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Northumbria,pfa,1816,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Nottinghamshire,pfa,1128,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,South Wales,pfa,1285,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,South Yorkshire,pfa,1697,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Staffordshire,pfa,1431,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Suffolk,pfa,1029,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Surrey,pfa,831,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Sussex,pfa,1550,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Thames Valley,pfa,2138,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Warwickshire,pfa,673,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,West Mercia,pfa,1598,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,West Midlands,pfa,3302,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,West Yorkshire,pfa,3621,recorded_offences,ho_prc_pfa
+prc_csa_contact,2022/23,2023,,Wiltshire,pfa,717,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Avon and Somerset,pfa,1829,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Bedfordshire,pfa,571,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,British Transport Police,pfa,61,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Cambridgeshire,pfa,788,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Cheshire,pfa,1440,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Cleveland,pfa,1013,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Cumbria,pfa,684,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Derbyshire,pfa,1082,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Devon and Cornwall,pfa,1930,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Dorset,pfa,670,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Durham,pfa,997,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Dyfed-Powys,pfa,481,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Essex,pfa,1809,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Gloucestershire,pfa,712,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Greater Manchester,pfa,3870,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Gwent,pfa,633,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Hampshire,pfa,2100,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Hertfordshire,pfa,855,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Humberside,pfa,1168,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Kent,pfa,2174,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Lancashire,pfa,2079,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Leicestershire,pfa,1131,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Lincolnshire,pfa,861,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,"London, City of",pfa,11,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Merseyside,pfa,1510,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Metropolitan Police,pfa,5290,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Norfolk,pfa,1092,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,North Wales,pfa,888,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,North Yorkshire,pfa,774,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Northamptonshire,pfa,1016,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Northumbria,pfa,1627,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Nottinghamshire,pfa,1159,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,South Wales,pfa,1566,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,South Yorkshire,pfa,1685,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Staffordshire,pfa,1267,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Suffolk,pfa,908,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Surrey,pfa,796,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Sussex,pfa,1586,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Thames Valley,pfa,1995,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Warwickshire,pfa,715,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,West Mercia,pfa,1370,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,West Midlands,pfa,3284,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,West Yorkshire,pfa,3453,recorded_offences,ho_prc_pfa
+prc_csa_contact,2023/24,2024,,Wiltshire,pfa,608,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Avon and Somerset,pfa,2102,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Bedfordshire,pfa,658,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,British Transport Police,pfa,87,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Cambridgeshire,pfa,823,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Cheshire,pfa,1387,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Cleveland,pfa,942,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Cumbria,pfa,656,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Derbyshire,pfa,1035,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Devon and Cornwall,pfa,2085,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Dorset,pfa,573,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Durham,pfa,939,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Dyfed-Powys,pfa,606,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Essex,pfa,1675,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Gloucestershire,pfa,597,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Greater Manchester,pfa,3708,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Gwent,pfa,782,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Hampshire,pfa,2053,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Hertfordshire,pfa,828,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Humberside,pfa,1192,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Kent,pfa,2077,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Lancashire,pfa,2019,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Leicestershire,pfa,1119,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Lincolnshire,pfa,839,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,"London, City of",pfa,7,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Merseyside,pfa,1588,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Metropolitan Police,pfa,5222,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Norfolk,pfa,1031,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,North Wales,pfa,890,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,North Yorkshire,pfa,746,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Northamptonshire,pfa,981,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Northumbria,pfa,1853,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Nottinghamshire,pfa,1099,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,South Wales,pfa,1353,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,South Yorkshire,pfa,1799,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Staffordshire,pfa,1266,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Suffolk,pfa,850,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Surrey,pfa,760,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Sussex,pfa,1723,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Thames Valley,pfa,1981,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Warwickshire,pfa,730,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,West Mercia,pfa,1263,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,West Midlands,pfa,3190,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,West Yorkshire,pfa,3744,recorded_offences,ho_prc_pfa
+prc_csa_contact,2024/25,2025,,Wiltshire,pfa,652,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Avon and Somerset,pfa,2029,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Bedfordshire,pfa,657,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,British Transport Police,pfa,83,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Cambridgeshire,pfa,893,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Cheshire,pfa,1309,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Cleveland,pfa,1019,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Cumbria,pfa,634,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Derbyshire,pfa,1068,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Devon and Cornwall,pfa,1883,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Dorset,pfa,583,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Durham,pfa,989,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Dyfed-Powys,pfa,669,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Essex,pfa,1750,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Gloucestershire,pfa,593,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Greater Manchester,pfa,3793,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Gwent,pfa,857,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Hampshire,pfa,2019,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Hertfordshire,pfa,948,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Humberside,pfa,1171,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Kent,pfa,1993,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Lancashire,pfa,2053,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Leicestershire,pfa,973,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Lincolnshire,pfa,867,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,"London, City of",pfa,4,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Merseyside,pfa,1653,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Metropolitan Police,pfa,5480,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Norfolk,pfa,1027,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,North Wales,pfa,887,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,North Yorkshire,pfa,732,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Northamptonshire,pfa,891,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Northumbria,pfa,1704,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Nottinghamshire,pfa,1148,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,South Wales,pfa,1457,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,South Yorkshire,pfa,1722,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Staffordshire,pfa,1385,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Suffolk,pfa,959,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Surrey,pfa,740,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Sussex,pfa,1723,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Thames Valley,pfa,2130,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Warwickshire,pfa,721,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,West Mercia,pfa,1359,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,West Midlands,pfa,2964,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,West Yorkshire,pfa,3416,recorded_offences,ho_prc_pfa
+prc_csa_contact,2025/26,2026,,Wiltshire,pfa,665,recorded_offences,ho_prc_pfa
