@@ -1,0 +1,17 @@
+{
+  "year": "2026",
+  "period_label": "31 Mar 2026",
+  "supported": 97519,
+  "housed": 93653,
+  "dispersal": 68719,
+  "hotels": 20885,
+  "subsistence": 3866,
+  "rates": {
+    "as_at": "August 2026",
+    "self_catered_gbp_pw": 49.18,
+    "meals_provided_gbp_pw": 9.95,
+    "source": "https://www.gov.uk/asylum-support/what-youll-get",
+    "utilities_source": "https://www.gov.uk/government/publications/assessing-destitution-instruction/assessing-destitution-accessible"
+  },
+  "note": "People in Home Office housing at 31 March. Dispersal is contracted housing; hotels are contingency accommodation from 2023. Subsistence-only is a cash allowance without a Home Office house \u2014 not a free-utilities package. Weekly cash rates are the current GOV.UK published allowance, not a 31 March observation, and not Universal Credit. Gas, electricity and water in provided housing sit inside the accommodation contract, not a separate statistical line."
+}

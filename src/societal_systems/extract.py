@@ -549,6 +549,16 @@ def extract_visas(path: Path | None = None) -> list[dict]:
 
 
 HOTEL_ACCOMMODATION = "Contingency Accommodation - Hotel"
+DISPERSAL_ACCOMMODATION = "Dispersal Accommodation"
+SUBSISTENCE_ONLY = "Subsistence Only"
+# Current GOV.UK cash rates — a policy snapshot, not a 31 March statistical series.
+ASYLUM_SUPPORT_RATES = {
+    "as_at": "August 2026",
+    "self_catered_gbp_pw": 49.18,
+    "meals_provided_gbp_pw": 9.95,
+    "source": "https://www.gov.uk/asylum-support/what-youll-get",
+    "utilities_source": "https://www.gov.uk/government/publications/assessing-destitution-instruction/assessing-destitution-accessible",
+}
 HO_OUTTURN_COLS = {"B": 2022, "C": 2023, "D": 2024, "E": 2025, "F": 2026}
 HO_RESOURCE_LINES = {
     "Asylum Support, Resettlement and Accommodation": "ho_asra_spend",
@@ -584,7 +594,7 @@ MAR_DATE = re.compile(r"^31 Mar (\d{4})$")
 def extract_asylum_support(path: Path | None = None) -> list[dict]:
     path = path or RAW / "asylum-support-mar-2026.xlsx"
     totals: dict[int, float] = {}
-    hotels: dict[int, float] = {}
+    by_acc: dict[int, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     rows = read_xlsx_sheet(path, "Data_Asy_D09")
     for row in rows[2:]:
         match = MAR_DATE.match(str(row.get("A") or "").strip())
@@ -594,39 +604,62 @@ def extract_asylum_support(path: Path | None = None) -> list[dict]:
         value = _numeric(str(row.get("G") or ""))
         if value is None:
             continue
+        acc = (row.get("E") or "").strip()
         totals[year] = totals.get(year, 0.0) + value
-        if (row.get("E") or "").strip() == HOTEL_ACCOMMODATION:
-            hotels[year] = hotels.get(year, 0.0) + value
+        if acc:
+            by_acc[year][acc] += value
     out = []
+
+    def add(series_id: str, year: int, value: float) -> None:
+        out.append(
+            {
+                "series_id": series_id,
+                "period_label": f"31 Mar {year}",
+                "ye_march": str(year),
+                "geo_code": "K02000001",
+                "geo_name": "United Kingdom",
+                "geo_type": "country",
+                "value": str(int(round(value))),
+                "unit": "people",
+                "source_id": "ho_asylum",
+            }
+        )
+
     for year in sorted(totals):
-        out.append(
-            {
-                "series_id": "ho_asylum_supported",
-                "period_label": f"31 Mar {year}",
-                "ye_march": str(year),
-                "geo_code": "K02000001",
-                "geo_name": "United Kingdom",
-                "geo_type": "country",
-                "value": str(int(round(totals[year]))),
-                "unit": "people",
-                "source_id": "ho_asylum",
-            }
-        )
-    for year in sorted(hotels):
-        out.append(
-            {
-                "series_id": "ho_asylum_hotels",
-                "period_label": f"31 Mar {year}",
-                "ye_march": str(year),
-                "geo_code": "K02000001",
-                "geo_name": "United Kingdom",
-                "geo_type": "country",
-                "value": str(int(round(hotels[year]))),
-                "unit": "people",
-                "source_id": "ho_asylum",
-            }
-        )
+        total = totals[year]
+        subsistence = by_acc[year].get(SUBSISTENCE_ONLY, 0.0)
+        add("ho_asylum_supported", year, total)
+        add("ho_asylum_housed", year, total - subsistence)
+        add("ho_asylum_dispersal", year, by_acc[year].get(DISPERSAL_ACCOMMODATION, 0.0))
+        if subsistence:
+            add("ho_asylum_subsistence", year, subsistence)
+        hotels = by_acc[year].get(HOTEL_ACCOMMODATION, 0.0)
+        if hotels:
+            add("ho_asylum_hotels", year, hotels)
     _write_csv(CANONICAL / "ho_asylum_support_ye_march.csv", out)
+    latest_year = max(totals)
+    subsistence = by_acc[latest_year].get(SUBSISTENCE_ONLY, 0.0)
+    dump_json(
+        CANONICAL / "ho_asylum_support_package.json",
+        {
+            "year": str(latest_year),
+            "period_label": f"31 Mar {latest_year}",
+            "supported": int(round(totals[latest_year])),
+            "housed": int(round(totals[latest_year] - subsistence)),
+            "dispersal": int(round(by_acc[latest_year].get(DISPERSAL_ACCOMMODATION, 0.0))),
+            "hotels": int(round(by_acc[latest_year].get(HOTEL_ACCOMMODATION, 0.0))),
+            "subsistence": int(round(subsistence)),
+            "rates": ASYLUM_SUPPORT_RATES,
+            "note": (
+                "People in Home Office housing at 31 March. Dispersal is contracted housing; "
+                "hotels are contingency accommodation from 2023. Subsistence-only is a cash "
+                "allowance without a Home Office house — not a free-utilities package. "
+                "Weekly cash rates are the current GOV.UK published allowance, not a 31 March "
+                "observation, and not Universal Credit. Gas, electricity and water in provided "
+                "housing sit inside the accommodation contract, not a separate statistical line."
+            ),
+        },
+    )
     return out
 
 
@@ -2419,6 +2452,132 @@ def extract_hpi(path: Path | None = None) -> list[dict]:
     lad_out.sort(key=lambda row: row["geo_name"])
     _write_csv(CANONICAL / "uk_hpi_lad.csv", lad_out)
     return national
+
+
+MJ_INITIAL_GROUPS = {
+    "Work": "work",
+    "Family": "family",
+    "Study": "study",
+    "Asylum": "asylum",
+}
+
+
+def extract_migrant_journey(
+    detailed_path: Path | None = None,
+    summary_path: Path | None = None,
+) -> list[dict]:
+    detailed_path = detailed_path or RAW / "migrant-journey-detailed-datasets-2025.xlsx"
+    summary_path = summary_path or RAW / "migrant-journey-summary-tables-2025.ods"
+    settled_all: dict[str, dict[int, float]] = defaultdict(lambda: defaultdict(float))
+    settled_parts: dict[str, dict[int, float]] = defaultdict(lambda: defaultdict(float))
+    d02_apps: set[str] = set()
+    for rec in iter_xlsx_records(detailed_path, "Data - MJ_D02"):
+        app = _field(rec, "Applicant type")
+        d02_apps.add(app)
+        year = _numeric(_field(rec, "Year of settlement"))
+        value = _numeric(_field(rec, "Grants of settlement"))
+        group = _field(rec, "Initial leave type group")
+        if year is None or value is None or not group:
+            continue
+        if app not in {"All", "Main applicant", "Dependant"}:
+            continue
+        year_i = int(year)
+        settled_all["total"][year_i] += value
+        key = MJ_INITIAL_GROUPS.get(group)
+        if key:
+            settled_all[key][year_i] += value
+    settled = settled_all
+
+    journeys: dict[int, float] = defaultdict(float)
+    five: dict[str, dict[int, float]] = defaultdict(lambda: defaultdict(float))
+    five_total: dict[int, float] = defaultdict(float)
+    d01_apps: set[str] = set()
+    for rec in iter_xlsx_records(detailed_path, "Data - MJ_D01 "):
+        app = _field(rec, "Applicant type")
+        d01_apps.add(app)
+        if app not in {"All", "Main applicant", "Dependant"}:
+            continue
+        start = _numeric(_field(rec, "Year of initial leave"))
+        end = _numeric(_field(rec, "Year"))
+        value = _numeric(_field(rec, "Journeys"))
+        lag = _field(rec, "Years into journey")
+        status = _field(rec, "Immigration Status at end of year")
+        if start is None or end is None or value is None:
+            continue
+        start_i, end_i = int(start), int(end)
+        if lag == "0 to 1 years" and start_i == end_i:
+            journeys[start_i] += value
+        if lag == "5 to 6 years":
+            five_total[end_i] += value
+            if status == "Expired":
+                five["expired"][end_i] += value
+            elif status == "Indefinite leave to remain":
+                five["ilr"][end_i] += value
+            elif status == "Valid leave to remain":
+                five["valid"][end_i] += value
+
+    out: list[dict] = []
+
+    def add(series_id: str, year: int, value: float, unit: str, label: str) -> None:
+        out.append(
+            {
+                "series_id": series_id,
+                "period_label": label,
+                "ye_march": str(year),
+                "geo_code": "K02000001",
+                "geo_name": "United Kingdom",
+                "geo_type": "country",
+                "value": str(round(value, 1) if unit.startswith("percent") else int(round(value))),
+                "unit": unit,
+                "source_id": "ho_migrant_journey",
+            }
+        )
+
+    for year in sorted(settled["total"]):
+        add("ho_mj_settlement", year, settled["total"][year], "settlement_grants", f"CY {year}")
+        for key in ("work", "family", "study", "asylum"):
+            if year in settled[key]:
+                add(f"ho_mj_settlement_{key}", year, settled[key][year], "settlement_grants", f"CY {year}")
+    for year in sorted(journeys):
+        add("ho_mj_journeys", year, journeys[year], "journeys", f"CY {year}")
+    for year in sorted(five_total):
+        denom = five_total[year]
+        if not denom:
+            continue
+        add("ho_mj_expired_share_5y", year, 100.0 * five["expired"][year] / denom, "percent", f"CY {year}")
+        add("ho_mj_ilr_share_5y", year, 100.0 * five["ilr"][year] / denom, "percent", f"CY {year}")
+        add("ho_mj_valid_share_5y", year, 100.0 * five["valid"][year] / denom, "percent", f"CY {year}")
+    if not settled["total"]:
+        raise ValueError("No migrant-journey settlement rows parsed")
+    _write_csv(CANONICAL / "ho_migrant_journey_uk_calendar.csv", out)
+    snapshot = _mj_cohort_snapshot(summary_path)
+    snapshot["d02_applicant_types"] = sorted(d02_apps)
+    snapshot["d01_applicant_types"] = sorted(d01_apps)
+    dump_json(CANONICAL / "ho_migrant_journey_snapshot.json", snapshot)
+    return out
+
+
+def _mj_cohort_snapshot(summary_path: Path) -> dict:
+    wanted = {"All leave types", "Asylum", "Family", "Study", "Work"}
+    cohorts = {}
+    for sheet, initial_year in (("MJ_01", "2015"), ("MJ_03", "2020")):
+        for _sheet, _row_i, cells in iter_ods_sheet_rows(summary_path, sheet_names={sheet}):
+            if len(cells) < 5:
+                continue
+            name = (cells[0] or "").strip()
+            if name not in wanted:
+                continue
+            expired, ilr, valid, total = (_numeric(cells[i]) for i in range(1, 5))
+            if total is None:
+                continue
+            key = "all" if name == "All leave types" else name.lower()
+            cohorts.setdefault(initial_year, {})[key] = {
+                "expired": int(round(expired or 0)),
+                "ilr": int(round(ilr or 0)),
+                "valid": int(round(valid or 0)),
+                "total": int(round(total)),
+            }
+    return {"end_year": "2025", "cohorts": cohorts}
 
 
 def extract_pipr(path: Path | None = None) -> list[dict]:

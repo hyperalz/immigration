@@ -34,6 +34,7 @@ from .extract import (
     extract_settlement,
     extract_citizenship,
     extract_hpi,
+    extract_migrant_journey,
 )
 from .extract_places import extract_places
 from .harmonize import harmonize
@@ -71,6 +72,7 @@ def _extract() -> None:
     extract_settlement()
     extract_citizenship()
     extract_hpi()
+    extract_migrant_journey()
 
 
 def main() -> None:
@@ -125,6 +127,8 @@ def main() -> None:
             "asylum-claims-awaiting-decision-datasets-mar-2026.xlsx",
             "settlement-datasets-mar-2026.xlsx",
             "citizenship-datasets-mar-2026.xlsx",
+            "migrant-journey-detailed-datasets-2025.xlsx",
+            "migrant-journey-summary-tables-2025.ods",
             "ho-returns-datasets-mar-2026.xlsx",
             "ho-detention-datasets-mar-2026.xlsx",
             "ho-safe-legal-routes-mar-2026.ods",

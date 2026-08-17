@@ -53,7 +53,7 @@ function domainFromHash(q) {
   if (!hash || hash === "brief" || hash === "answer") return "overview";
   const money = ["public-money-spend", "asylum-housing", "asylum-claims", "returns-detention", "returns-fno", "public-money-benefits", "nhs-spend", "public-money"];
   const crime = ["crime-overall", "sexual-abuse", "child-sexual-abuse"];
-  const work = ["work-jobs", "work-wages", "work-visas", "work-routes", "work-hum", "work-status", "work-illegal"];
+  const work = ["work-jobs", "work-wages", "work-visas", "work-routes", "work-hum", "work-status", "work-journey", "work-illegal"];
   const benefits = ["benefits-caseload", "benefits-work", "benefits-spend", "benefits-nrpf", "benefits"];
   const schools = ["schools-language", "schools-places", "schools-exams", "schools-gap", "schools"];
   const cohesion = ["cohesion-belonging", "cohesion-backgrounds", "cohesion-trust", "cohesion-gap", "cohesion"];
@@ -793,6 +793,48 @@ function drawScatter(layer, year, prefix) {
   });
 }
 
+function drawAsylumPackage(data) {
+  const host = document.getElementById("asylum-package");
+  const note = document.getElementById("asylum-package-note");
+  const snap = data.snapshots && data.snapshots.asylum_support;
+  if (!host || !snap) return;
+  if (note) note.textContent = snap.note || "";
+  const total = snap.supported;
+  const otherHoused = (snap.housed || 0) - (snap.dispersal || 0) - (snap.hotels || 0);
+  const rows = [
+    ["Dispersal housing", snap.dispersal],
+    ["Contingency hotels", snap.hotels],
+    ["Other Home Office housing", otherHoused > 0 ? otherHoused : null],
+    ["Subsistence only (cash, no Home Office house)", snap.subsistence],
+  ].filter(([, n]) => n != null);
+  const table = document.createElement("table");
+  table.className = "match";
+  table.innerHTML = `<tr><th>How support was given, ${snap.period_label || ""}</th><th class="num">People</th><th class="num">Share</th></tr>`;
+  rows.forEach(([label, n]) => {
+    const tr = document.createElement("tr");
+    const share = total ? `${Math.round((1000 * n) / total) / 10}%` : "—";
+    tr.innerHTML = `<td>${label}</td>
+      <td class="num">${fmt(n)}</td>
+      <td class="num">${share}</td>`;
+    table.appendChild(tr);
+  });
+  const rates = snap.rates || {};
+  if (rates.self_catered_gbp_pw != null) {
+    const cap = document.createElement("p");
+    cap.className = "lead tight";
+    cap.textContent =
+      `Weekly cash (GOV.UK as at ${rates.as_at || "current"}): £${rates.self_catered_gbp_pw} a person if self-catered, ` +
+      `£${rates.meals_provided_gbp_pw} if meals are provided. A policy rate, not a 31 March observation. ` +
+      `Gas, electricity and water in provided housing sit inside the contract, not this table.`;
+    host.innerHTML = "";
+    host.appendChild(table);
+    host.appendChild(cap);
+    return;
+  }
+  host.innerHTML = "";
+  host.appendChild(table);
+}
+
 function drawUcWork(data) {
   const host = document.getElementById("uc-work");
   const note = document.getElementById("uc-work-note");
@@ -903,6 +945,7 @@ async function main() {
   drawPatterns(data, "patterns-routes", "routes");
   drawPatterns(data, "patterns-hum", "hum");
   drawPatterns(data, "patterns-status", "status");
+  drawPatterns(data, "patterns-journey", "journey");
   drawPatterns(data, "patterns-language", "language");
   drawPatterns(data, "patterns-capacity", "capacity");
   drawPatterns(data, "patterns-exams", "exams");
@@ -929,6 +972,7 @@ async function main() {
   drawLocal(data, "hpi");
   drawLocal(data, "grants");
   drawUcWork(data);
+  drawAsylumPackage(data);
   drawBirthMix(data);
   const ids = {
     crime: "prc_crime_excl_fraud",
@@ -954,6 +998,8 @@ async function main() {
     hodel: "ho_resource_del",
     asylum: "ho_asylum_supported",
     hotels: "ho_asylum_hotels",
+    dispersal: "ho_asylum_dispersal",
+    subsistence: "ho_asylum_subsistence",
     claims: "ho_asylum_claims",
     decisions: "ho_asylum_decisions",
     protection: "ho_asylum_protection",
@@ -986,6 +1032,15 @@ async function main() {
     upe: "ho_hum_upe",
     settlement: "ho_settlement_grants",
     citizenship: "ho_citizenship_grants",
+    "mj-settlement": "ho_mj_settlement",
+    "mj-settlement-work": "ho_mj_settlement_work",
+    "mj-settlement-family": "ho_mj_settlement_family",
+    "mj-settlement-study": "ho_mj_settlement_study",
+    "mj-settlement-asylum": "ho_mj_settlement_asylum",
+    "mj-journeys": "ho_mj_journeys",
+    "mj-expired-5y": "ho_mj_expired_share_5y",
+    "mj-ilr-5y": "ho_mj_ilr_share_5y",
+    "mj-valid-5y": "ho_mj_valid_share_5y",
     "eal-share": "dfe_eal_share",
     "eal-n": "dfe_eal_headcount",
     pupils: "dfe_pupils_total",
@@ -1059,6 +1114,7 @@ async function main() {
     drawPatterns(data, "patterns-routes", "routes");
     drawPatterns(data, "patterns-hum", "hum");
     drawPatterns(data, "patterns-status", "status");
+    drawPatterns(data, "patterns-journey", "journey");
     drawPatterns(data, "patterns-language", "language");
     drawPatterns(data, "patterns-capacity", "capacity");
     drawPatterns(data, "patterns-exams", "exams");

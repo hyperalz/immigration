@@ -243,11 +243,47 @@ sources:
       April–March. A flow of grants, not a stock of citizens, and not settlement.
 
   - id: ho_migrant_journey
-    status: queued
-    title: Migrant journey — visa status changes through to settlement
+    status: active
+    title: Migrant journey detailed datasets 2025 (MJ_D01, MJ_D02)
     publisher: Home Office
-    landing_page: https://www.gov.uk/government/collections/migrant-journey
+    geography: UK
+    time_grain: calendar_year
+    landing_page: https://www.gov.uk/government/statistics/migrant-journey-2025-report
+    content_api: https://www.gov.uk/api/content/government/statistics/migrant-journey-2025-report
+    attachment_title_contains: Migrant journey detailed datasets
+    known_url: https://assets.publishing.service.gov.uk/media/6a0c23ffc75cc34a8ff8f4ac/migrant-journey-detailed-datasets-2025.xlsx
+    local_name: migrant-journey-detailed-datasets-2025.xlsx
+    licence: Open Government Licence v3.0
     role: context
+    notes: >
+      Calendar year, not year ending March. A journey is a chain of leave with
+      no more than 12 months between grants, not a visa count and not net
+      migration. MJ_D02 is people granted settlement in that calendar year,
+      by the route they first entered on — what happens after a visa, not
+      this year’s arrivals. MJ_D01 is status at the end of 2025 for each
+      initial-grant year (valid leave, ILR, expired). Figures will not match
+      the year-ending-March settlement extract (Se_D02). It is not possible
+      to tell from these data whether people are currently in the UK. Visitors
+      are excluded. Asylum in this file is claims that resulted in a grant of
+      protection, not all claims.
+
+  - id: ho_migrant_journey_summary
+    status: active
+    title: Migrant journey summary tables 2025
+    publisher: Home Office
+    geography: UK
+    time_grain: calendar_year
+    landing_page: https://www.gov.uk/government/statistics/migrant-journey-2025-report
+    content_api: https://www.gov.uk/api/content/government/statistics/migrant-journey-2025-report
+    attachment_title_contains: Migrant journey summary tables
+    known_url: https://assets.publishing.service.gov.uk/media/6a0b04a9f7c2e79c33db90e1/migrant-journey-summary-tables-2025.ods
+    local_name: migrant-journey-summary-tables-2025.ods
+    licence: Open Government Licence v3.0
+    role: context
+    notes: >
+      Calendar-year snapshots used for the 2015 and 2020 cohorts at the end of
+      2025, and for settlement granted in 2025 by first route. Not year ending
+      March. Holding valid leave does not confirm the person is still in the UK.
 
   - id: ho_safe_legal_routes
     status: active
@@ -345,10 +381,15 @@ sources:
     role: outcome
     notes: >
       People on Section 95, Section 98 or Section 4 support at 31 March, not a
-      pound spend. Hotels are “Contingency Accommodation - Hotel” from 2023;
-      earlier years do not use that label. Asylum claimants mix illegal-entry
-      arrivals and people who first entered on a visa. This is not the stock of
-      people here without permission, and it is not council housing.
+      pound spend. Accommodation type splits Home Office-provided housing
+      (dispersal, hotels, initial and other) from subsistence-only cash without
+      a Home Office house. Hotels are “Contingency Accommodation - Hotel” from
+      2023; earlier years do not use that label. The weekly cash allowance is a
+      current GOV.UK policy rate, not this stock. Gas, electricity and water in
+      provided housing sit inside the accommodation contract, not a published
+      utilities line. Asylum claimants mix illegal-entry arrivals and people who
+      first entered on a visa. This is not the stock of people here without
+      permission, not Universal Credit, and not council housing.
 
   - id: ho_asylum_la
     status: active

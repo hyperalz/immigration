@@ -409,6 +409,14 @@ PAIRS = [
         "chapter": "work",
     },
     {
+        "id": "mj_settlement_vs_migration",
+        "x": "ltim_net",
+        "y": "ho_mj_settlement",
+        "title": "Net migration × migrant-journey settlement grants",
+        "why": "Long-term net migration (year ending March) versus people granted settlement in the calendar year, from the migrant-journey file. Calendar year is not year ending March. This is not this year’s arrivals, and it will not match the year-ending-March settlement extract.",
+        "chapter": "work",
+    },
+    {
         "id": "asylum_claims_vs_migration",
         "x": "ltim_net",
         "y": "ho_asylum_claims",
@@ -492,7 +500,7 @@ PATTERNS = [
         "id": "asylum_support",
         "layer": "housing",
         "title": "People on Home Office asylum support climbed. That is not council housing.",
-        "why": "A stock at 31 March: Section 95, 98 and 4. Indexed from 2014. Detections are a flow of people found on or shortly after arrival, not this stock. Hotels are a later label.",
+        "why": "A stock at 31 March: Section 95, 98 and 4. Most are in Home Office housing. Indexed from 2014. Detections are a flow of people found on or shortly after arrival, not this stock. Hotels are a later label.",
         "index_year": "2014",
         "series_ids": ["ho_asylum_supported", "ltim_net"],
     },
@@ -503,6 +511,14 @@ PATTERNS = [
         "why": "Hotels are ‘Contingency Accommodation - Hotel’ from 2023. Earlier years do not use that label, so this is not ‘zero hotels before 2023’.",
         "index_year": "2023",
         "series_ids": ["ho_asylum_hotels", "ho_asylum_supported"],
+    },
+    {
+        "id": "asylum_package",
+        "layer": "housing",
+        "title": "Most people on support are in Home Office housing. Subsistence-only is the small leftover.",
+        "why": "Dispersal is contracted housing. Subsistence only is a cash allowance without a Home Office house — those people are not on a free-utilities package. Hotels are a later label, in the panel above. Indexed from 2014. This is not Universal Credit, and not a gas or electricity series.",
+        "index_year": "2014",
+        "series_ids": ["ho_asylum_dispersal", "ho_asylum_subsistence", "ho_asylum_supported"],
     },
     {
         "id": "ho_spend",
@@ -623,6 +639,22 @@ PATTERNS = [
         "why": "Grants of British citizenship, naturalisation and registration, year ending March. A flow of grants, not a stock of citizens. Indexed from 2013.",
         "index_year": "2013",
         "series_ids": ["ho_citizenship_grants", "ltim_net"],
+    },
+    {
+        "id": "mj_settlement",
+        "layer": "journey",
+        "title": "Settlement in the migrant-journey file is who later got indefinite leave, by the route they first entered on.",
+        "why": "Calendar year, not year ending March. People granted settlement in that year, split by the first leave on their journey. Not this year’s visa grants, not net migration, and not the year-ending-March settlement extract. Indexed from 2013.",
+        "index_year": "2013",
+        "series_ids": ["ho_mj_settlement", "ho_mj_settlement_work", "ho_mj_settlement_family", "ho_mj_settlement_study", "ho_mj_settlement_asylum", "ho_mj_journeys"],
+    },
+    {
+        "id": "mj_five_year",
+        "layer": "journey",
+        "title": "Five years on, a large share of each cohort’s leave has expired. That is not a count of people still here.",
+        "why": "Status at the end of the calendar year for journeys that began five years earlier. Expired means the last recorded leave ran out with no further grant within 12 months. Valid leave and ILR do not confirm the person is in the UK. Indexed from 2018.",
+        "index_year": "2018",
+        "series_ids": ["ho_mj_expired_share_5y", "ho_mj_ilr_share_5y", "ho_mj_valid_share_5y"],
     },
     {
         "id": "fno_returns",
@@ -991,6 +1023,7 @@ def harmonize() -> dict:
         "ho_settlement_uk_ye_march.csv",
         "ho_citizenship_uk_ye_march.csv",
         "uk_hpi_england_ye_march.csv",
+        "ho_migrant_journey_uk_calendar.csv",
     ]
     for name in extras:
         path = CANONICAL / name
@@ -1016,6 +1049,8 @@ def harmonize() -> dict:
     money_ids = {
         "ho_asylum_supported",
         "ho_asylum_hotels",
+        "ho_asylum_dispersal",
+        "ho_asylum_subsistence",
         "ho_asra_spend",
         "ho_enforcement_spend",
         "ho_border_force_spend",
@@ -1066,6 +1101,9 @@ def harmonize() -> dict:
         "ho_asylum_decisions",
         "ho_asylum_protection",
         "ho_asylum_backlog",
+        "ho_mj_settlement",
+        "ho_mj_journeys",
+        "ho_mj_expired_share_5y",
     }
     extra_years = set()
     for series_id in money_ids:
@@ -1113,6 +1151,9 @@ def harmonize() -> dict:
         "ho_hum_upe": ("Ukraine Permission Extension grants in the UK (United Kingdom)", "Ukraine Permission Extension"),
         "ho_asylum_supported": ("People on Home Office asylum support, 31 March (United Kingdom)", "On asylum support"),
         "ho_asylum_hotels": ("People in Home Office contingency hotels, 31 March (United Kingdom)", "In asylum hotels"),
+        "ho_asylum_housed": ("People in Home Office-provided asylum accommodation, 31 March (United Kingdom)", "HO-housed"),
+        "ho_asylum_dispersal": ("People in Home Office dispersal accommodation, 31 March (United Kingdom)", "Dispersal housing"),
+        "ho_asylum_subsistence": ("People on subsistence-only asylum support, 31 March (United Kingdom)", "Subsistence only"),
         "ho_asra_spend": ("Home Office Resource DEL: asylum support, resettlement and accommodation (£ million)", "ASRA spend"),
         "ho_asylum_protection_spend": ("Home Office Resource DEL: asylum and protection, predecessor line (£ million)", "Asylum & Protection spend"),
         "ho_enforcement_spend": ("Home Office Resource DEL: immigration enforcement (£ million)", "Enforcement spend"),
@@ -1175,6 +1216,15 @@ def harmonize() -> dict:
         "ho_asylum_decisions": ("Initial asylum decisions, year ending March (United Kingdom)", "Asylum decisions"),
         "ho_asylum_protection": ("Initial decisions granting protection, year ending March (United Kingdom)", "Protection grants"),
         "ho_asylum_backlog": ("Asylum cases awaiting a decision, 31 March (United Kingdom)", "Asylum backlog"),
+        "ho_mj_settlement": ("People granted settlement, calendar year, migrant journey (United Kingdom)", "MJ settlement grants"),
+        "ho_mj_settlement_work": ("Settlement grants whose journey started on a work route, calendar year (United Kingdom)", "MJ settlement, started on work"),
+        "ho_mj_settlement_family": ("Settlement grants whose journey started on a family route, calendar year (United Kingdom)", "MJ settlement, started on family"),
+        "ho_mj_settlement_study": ("Settlement grants whose journey started on a study route, calendar year (United Kingdom)", "MJ settlement, started on study"),
+        "ho_mj_settlement_asylum": ("Settlement grants whose journey started on an asylum route, calendar year (United Kingdom)", "MJ settlement, started on asylum"),
+        "ho_mj_journeys": ("New migrant journeys started, calendar year (United Kingdom)", "New journeys"),
+        "ho_mj_expired_share_5y": ("Share of the cohort from five years earlier whose leave had expired (United Kingdom)", "Expired after 5 years"),
+        "ho_mj_ilr_share_5y": ("Share of the cohort from five years earlier with indefinite leave (United Kingdom)", "ILR after 5 years"),
+        "ho_mj_valid_share_5y": ("Share of the cohort from five years earlier still on limited leave (United Kingdom)", "Limited leave after 5 years"),
         "tnl_grants_gbp": ("National Lottery Community Fund awards (United Kingdom)", "Community Fund grants"),
         "tnl_refugee_gbp": ("Community Fund awards whose title, description or recipient name names refugees, asylum or migrants (United Kingdom)", "Refugee-named Lottery grants"),
         "tnl_refugee_n": ("Count of Community Fund awards in the refugee-named filter (United Kingdom)", "Refugee-named Lottery awards"),
@@ -1237,6 +1287,11 @@ def harmonize() -> dict:
                     "year": "2023",
                     "series_id": "ho_asylum_hotels",
                     "reason": "Home Office tables label contingency hotels from 2023. Earlier years are not ‘zero hotels’; the accommodation type was not published that way.",
+                },
+                {
+                    "year": "2014",
+                    "series_id": "ho_asylum_subsistence",
+                    "reason": "Subsistence-only is a cash allowance without a Home Office house. It is not missing housing, not Universal Credit, and not a free-utilities package. Weekly cash rates are a current GOV.UK policy figure, not this 31 March stock.",
                 },
                 {
                     "year": "2024",
@@ -1324,6 +1379,21 @@ def harmonize() -> dict:
                     "reason": "Year ending March 2021 is the first complete March year in this settlement extract. 2020 has only one quarter and is left off. Settlement is indefinite leave, not EU Settlement Scheme status, and not citizenship.",
                 },
                 {
+                    "year": "2013",
+                    "series_id": "ho_mj_settlement",
+                    "reason": "Migrant journey is calendar year (January–December), not year ending March. 2025 sits next to YE March 2025 as a related year, not the same 12 months. These settlement counts will not match the year-ending-March settlement extract.",
+                },
+                {
+                    "year": "2018",
+                    "series_id": "ho_mj_expired_share_5y",
+                    "reason": "The year is the end of the five-year window. 2018 is the status of journeys that began in 2013. Expired leave is not a counted departure, and valid leave is not a count of people still in the UK.",
+                },
+                {
+                    "year": "2020",
+                    "series_id": "ho_mj_journeys",
+                    "reason": "New journeys fell in calendar 2020 during COVID-19. The five-year panel for 2025 is that cohort’s status, not this year’s arrivals feeding this year’s settlement.",
+                },
+                {
                     "year": "2021",
                     "series_id": "ho_hum_bno_out",
                     "reason": "The BN(O) Hong Kong route opened in January 2021. Earlier years are not zero Hong Kong residents; the visa did not exist.",
@@ -1367,8 +1437,8 @@ def harmonize() -> dict:
             "Detected illegal entry is detections on or shortly after arrival. The Home Office does not publish an official stock of people here without permission.",
             "Returns from the UK are enforced plus voluntary departures of people who were inside the country. Port refusals are a different object — those people did not enter. A return is not the unauthorised-population stock.",
             "People in immigration detention at 31 March are a stock. People entering detention in the year are a flow. Neither is a return, and neither is the stock of people here without permission.",
-            "People on asylum support are a 31 March stock. They are not a pound total, not council tenants, and not the unauthorised population. Claimants include people who arrived illegally and people who first entered on a visa.",
-            "ASRA is Home Office Resource DEL for asylum support, resettlement and accommodation. It is not NHS spend, not mainstream benefits, and not a share of all UK tax. Outturn is used; plans are not.",
+            "People on asylum support are a 31 March stock. They are not a pound total, not council tenants, and not the unauthorised population. Claimants include people who arrived illegally and people who first entered on a visa. Most are in Home Office-provided housing (dispersal, hotels, initial or other). Subsistence-only is a cash allowance without that housing. The Home Office destitution instruction says provided housing usually includes gas, electricity and water. That is in-kind in the accommodation contract, not a utilities time series and not Universal Credit. The weekly cash allowance is a current GOV.UK policy rate, not a 31 March observation.",
+            "ASRA is Home Office Resource DEL for asylum support, resettlement and accommodation. It is not NHS spend, not mainstream benefits, and not a share of all UK tax. Outturn is used; plans are not. Contractor housing costs, including utilities in provided accommodation, sit inside this line. They are not published as a gas or electricity series.",
             "Universal Credit tables count people in Great Britain, not pounds and not the UK. February is aligned to year ending March. Common Travel Area status is UK, Ireland, or right of abode. No recourse to public funds keeps many people without permission, and many recent migrants, off this caseload. Employment on Universal Credit is a January snapshot because DWP publishes it with a one-month lag.",
             "Benefit expenditure is DWP Table 1a outturn in pounds, Great Britain. It is not split by immigration status. Forecasts are left out. State Pension is contribution-based for most people and is the largest line. Universal Credit spend is the bill for that benefit, not a split by who claimed it. DWP stopped publishing working-age benefit claimants by nationality at NI number registration because that was not nationality at the point of claiming.",
             "There is no official NHS spend-by-immigration-status series in these files. The Immigration Health Surcharge is income on many visa applications, not an NHS cost line.",
@@ -1382,6 +1452,7 @@ def harmonize() -> dict:
             "Settlement grants are Home Office grants of indefinite leave to remain in the year ending March. Main applicants, dependants, and the residual ‘All’ type. They are a flow of ILR, not EU Settlement Scheme status, not citizenship, not this year’s arrivals, and not a stock of people living here. Year ending March 2021 is the first complete year in this extract.",
             "Citizenship grants are grants of British citizenship — naturalisation and registration — in the year ending March. A flow of grants, not a stock of citizens, and not settlement.",
             "Asylum claims are people raising a claim in the year ending March, main applicants plus dependants. Initial decisions and protection grants are a different flow in the same year. The backlog is cases awaiting an initial decision or further review on 31 March — a stock, not that year’s claims, not hotel occupancy, and not people on support. None of these is the ASRA pound total.",
+            "Migrant journey is calendar year, not year ending March. A journey is a chain of leave with no more than 12 months between grants, not a visa count and not net migration. Settlement in that file is people granted indefinite leave in the calendar year, by the route they first entered on — what happens after a visa, not this year’s arrivals. Figures will not match the year-ending-March settlement extract. Holding valid leave or ILR does not confirm the person is still in the UK. Expired leave means the last recorded grant ran out with no further leave within 12 months, not a counted departure. Visitors are excluded. Asylum in this file is claims that resulted in a grant of protection.",
             "Foreign national offender returns count people who are not British citizens and have a conviction — in the UK of any offence, or abroad of a serious offence. The total includes enforced, voluntary and port returns, so it is not a slice of returns from inside the UK on this page. Nationality is not immigration status. Irish citizens and long-settled residents can appear. This is not who offended in the community, not the 31 March prison stock of non-British citizens, and not the unauthorised population.",
             "English as an additional language is a first-language-at-home flag in the January school census, England. It is not English proficiency, not nationality, and not a good proxy for recent immigration. Independent schools are excluded. Language totals before 2017/18 covered compulsory school age only.",
             "Pupils in excess of reported school capacity are not a count of overcrowding and not a count of migrant pupils. Unfilled places are a larger leftover. 2019/20 is missing because the survey was cancelled.",
@@ -1432,6 +1503,8 @@ def harmonize() -> dict:
                 "ho_resource_del",
                 "ho_asylum_supported",
                 "ho_asylum_hotels",
+                "ho_asylum_dispersal",
+                "ho_asylum_subsistence",
                 "ho_asylum_claims",
                 "ho_asylum_decisions",
                 "ho_asylum_protection",
@@ -1460,6 +1533,10 @@ def harmonize() -> dict:
                 "ho_hum_extensions",
                 "ho_settlement_grants",
                 "ho_citizenship_grants",
+                "ho_mj_settlement",
+                "ho_mj_journeys",
+                "ho_mj_expired_share_5y",
+                "ho_mj_ilr_share_5y",
                 "ltim_net",
             ],
             "benefits_row_ids": [
@@ -1520,6 +1597,12 @@ def harmonize() -> dict:
     birth_path = CANONICAL / "census_overcrowd_birth_snapshot.json"
     if birth_path.exists():
         snapshots["overcrowd_birth"] = json.loads(birth_path.read_text(encoding="utf-8"))
+    mj_path = CANONICAL / "ho_migrant_journey_snapshot.json"
+    if mj_path.exists():
+        snapshots["migrant_journey"] = json.loads(mj_path.read_text(encoding="utf-8"))
+    package_path = CANONICAL / "ho_asylum_support_package.json"
+    if package_path.exists():
+        snapshots["asylum_support"] = json.loads(package_path.read_text(encoding="utf-8"))
     if snapshots:
         payload["snapshots"] = snapshots
     payload["question"] = _question(
@@ -2372,6 +2455,7 @@ def _question(
     hpi_mig = pairs.get("hpi_vs_migration") or {}
     settlement_mig = pairs.get("settlement_vs_migration") or {}
     citizenship_mig = pairs.get("citizenship_vs_migration") or {}
+    mj_mig = pairs.get("mj_settlement_vs_migration") or {}
     claims_mig = pairs.get("asylum_claims_vs_migration") or {}
     claims_det = pairs.get("asylum_claims_vs_detections") or {}
     tnl_refugee_mig = pairs.get("tnl_refugee_vs_migration") or {}
@@ -2471,6 +2555,30 @@ def _question(
             return "—"
         return f"{int(round(value)):,}"
 
+    def of_total(part, total) -> str:
+        if not part or not total or not total[1]:
+            return "—"
+        return f"{round(100.0 * part[1] / total[1], 1)}%"
+
+    def of_snap(row: dict, key: str) -> str:
+        total = (row or {}).get("total")
+        n = (row or {}).get(key)
+        if not total or n is None:
+            return "—"
+        return f"{round(100.0 * n / total, 1)}%"
+
+    def of_cohort(part: dict, whole: dict) -> str:
+        p = (part or {}).get("total")
+        w = (whole or {}).get("total")
+        if not p or not w:
+            return "—"
+        return f"{round(100.0 * p / w, 1)}%"
+
+    def pct_pts(row) -> str:
+        if not row:
+            return "—"
+        return f"{row[1]:.1f}%"
+
     def billions(millions: float | None) -> str:
         if millions is None:
             return "—"
@@ -2516,6 +2624,11 @@ def _question(
     refugee_work = work_snap.get("refugee") or {}
     supported = latest("ho_asylum_supported")
     hotels = latest("ho_asylum_hotels")
+    dispersal = latest("ho_asylum_dispersal")
+    subsistence = latest("ho_asylum_subsistence")
+    housed = latest("ho_asylum_housed")
+    asylum_pkg = ((snapshots or {}).get("asylum_support") or {})
+    asylum_rates = asylum_pkg.get("rates") or {}
     asylum_claims = latest("ho_asylum_claims")
     asylum_decisions = latest("ho_asylum_decisions")
     asylum_protection = latest("ho_asylum_protection")
@@ -2524,6 +2637,22 @@ def _question(
     settlement_2021 = at_year("ho_settlement_grants", "2021")
     citizenship = latest("ho_citizenship_grants")
     citizenship_2013 = at_year("ho_citizenship_grants", "2013")
+    mj_settled = latest("ho_mj_settlement")
+    mj_work = latest("ho_mj_settlement_work")
+    mj_family = latest("ho_mj_settlement_family")
+    mj_study = latest("ho_mj_settlement_study")
+    mj_asylum = latest("ho_mj_settlement_asylum")
+    mj_journeys = latest("ho_mj_journeys")
+    mj_expired_5y = latest("ho_mj_expired_share_5y")
+    mj_ilr_5y = latest("ho_mj_ilr_share_5y")
+    mj_valid_5y = latest("ho_mj_valid_share_5y")
+    mj_snap = ((snapshots or {}).get("migrant_journey") or {})
+    mj_end = mj_snap.get("end_year") or "2025"
+    mj_cohorts = mj_snap.get("cohorts") or {}
+    mj_2020 = (mj_cohorts.get("2020") or {}).get("all") or {}
+    mj_2015 = (mj_cohorts.get("2015") or {}).get("all") or {}
+    mj_2020_family = (mj_cohorts.get("2020") or {}).get("family") or {}
+    mj_2020_study = (mj_cohorts.get("2020") or {}).get("study") or {}
     detections = latest("ho_illegal_entry")
     returns_total = latest("ho_returns_total")
     returns_enforced = latest("ho_returns_enforced")
@@ -2807,6 +2936,8 @@ def _question(
     money_chapter = {
         "answer": (
             "Tax is spent on asylum support — a real Home Office bill, not a rumour. "
+            "That support is a housing-and-cash package for destitute claimants, not Universal Credit. "
+            "Gas, electricity and water in Home Office housing sit inside the accommodation contract, not a separate benefits line. "
             "Returns from the UK are a real outflow, not the stock of people here without permission. "
             "Foreign national offender returns are a nationality-and-conviction count, not who offended in the community. "
             "The detention estate at 31 March is a small stock next to the year’s flow of people entering detention. "
@@ -2817,7 +2948,9 @@ def _question(
         ),
         "scope": (
             "This chapter is public money. Home Office outturn is financial years ending March. "
-            "Asylum support is a 31 March stock. Asylum claims and initial decisions are a year-ending-March flow; the backlog is a 31 March stock of cases waiting. "
+            "Asylum support is a 31 March stock of people on Section 95, 98 or 4. "
+            "Most are in Home Office housing (dispersal or hotels); a small subsistence-only group gets cash without that housing. "
+            "Weekly cash rates are a current GOV.UK policy figure, not this stock. "
             "Returns are a year-ending-March flow from inside the UK. "
             "Foreign national offender returns include port refusals as well as enforced and voluntary, so they are not a slice of that inside-UK total. "
             "Detention is a 31 March stock; people entering detention are a separate flow. "
@@ -2836,11 +2969,33 @@ def _question(
         "glossary": [
             {
                 "term": "ASRA",
-                "text": "Asylum Support, Resettlement and Accommodation. A Home Office Resource DEL line: money the department spent, not all UK tax. It includes resettlement, not only hotels.",
+                "text": "Asylum Support, Resettlement and Accommodation. A Home Office Resource DEL line: money the department spent, not all UK tax. It includes resettlement, not only hotels. Contractor housing costs, including utilities in provided accommodation, sit inside this line.",
             },
             {
                 "term": "Asylum support",
-                "text": "People the Home Office is housing or giving subsistence to at 31 March, under Section 95, 98 or 4. A headcount, not a pound total. Not council housing.",
+                "text": "People the Home Office is housing or giving a cash allowance to at 31 March, under Section 95, 98 or 4, if they are destitute. A headcount, not a pound total. Not Universal Credit, not council housing. Provided housing usually includes gas, electricity and water as part of the contract. The weekly cash is a current GOV.UK rate, not this stock.",
+            },
+            {
+                "term": "Dispersal accommodation",
+                "text": "Home Office-contracted housing for people on asylum support. Not a council tenancy, and not a hotel. Utilities sit inside that contract, not a published gas or electricity series.",
+            },
+            {
+                "term": "Subsistence only",
+                "text": "A cash allowance without a Home Office house, for people who already have somewhere to stay. Not a free-utilities package, and not Universal Credit.",
+            },
+            {
+                "term": "Cash allowance",
+                "text": (
+                    "The weekly payment on an ASPEN card for food, clothing and toiletries. "
+                    + (
+                        f"GOV.UK rate as at {asylum_rates.get('as_at')}: "
+                        f"£{asylum_rates.get('self_catered_gbp_pw')} a person if self-catered, "
+                        f"£{asylum_rates.get('meals_provided_gbp_pw')} if meals are provided. "
+                        if asylum_rates.get("self_catered_gbp_pw") is not None
+                        else ""
+                    )
+                    + "A policy rate, not a 31 March statistical series, and not a DWP benefit."
+                ),
             },
             {
                 "term": "Asylum claim",
@@ -2880,7 +3035,7 @@ def _question(
             },
             {
                 "term": "NRPF",
-                "text": "No recourse to public funds. Many people on visas, and people here without permission, cannot claim Universal Credit or similar benefits.",
+                "text": "No recourse to public funds. Many people on visas, and people here without permission, cannot claim Universal Credit or similar benefits. Destitute asylum seekers may get Home Office support instead — that is this chapter’s stock, not DWP.",
             },
             {
                 "term": "Universal Credit status",
@@ -2935,6 +3090,56 @@ def _question(
                     "This is Home Office support, not social housing lets, and not people here illegally as a stock."
                 ),
                 "degree": "Hotel use fell after the peak; support is still a large stock",
+                "tone": "info",
+            },
+            {
+                "id": "asylum_utilities",
+                "group": "Asylum housing",
+                "nest": 0,
+                "claim": "Asylum seekers get free gas, electricity and water as a benefit",
+                "finding": (
+                    "Home Office-provided asylum housing usually includes gas, electricity and water. "
+                    "That is the destitution instruction, not Universal Credit, not a DWP bill subsidy, "
+                    "and not a utilities time series in these files. "
+                    + (
+                        f"On 31 March {supported[0]}, {people(supported[1])} people were on asylum support: "
+                        f"{people(housed[1]) if housed else '—'} in Home Office housing"
+                        f"{f' ({of_total(housed, supported)})' if housed and supported else ''}"
+                        f" — {people(dispersal[1]) if dispersal else '—'} dispersal"
+                        f"{f' ({of_total(dispersal, supported)})' if dispersal and supported else ''}, "
+                        f"{people(hotels[1]) if hotels else '—'} hotels"
+                        f"{f' ({of_total(hotels, supported)})' if hotels and supported else ''}; "
+                        f"{people(subsistence[1]) if subsistence else '—'} subsistence-only"
+                        f"{f' ({of_total(subsistence, supported)})' if subsistence and supported else ''}"
+                        if supported
+                        else "Most people on support are in Home Office housing"
+                    )
+                    + ". "
+                    "Subsistence-only is cash without a Home Office house — not a free-utilities package. "
+                    + (
+                        f"The weekly cash is currently £{asylum_rates.get('self_catered_gbp_pw')} a person, "
+                        f"or £{asylum_rates.get('meals_provided_gbp_pw')} if meals are provided "
+                        f"({asylum_rates.get('as_at')} GOV.UK rate, not a March observation). "
+                        if asylum_rates.get("self_catered_gbp_pw") is not None
+                        else ""
+                    )
+                    + "Those housing costs sit inside ASRA, not Universal Credit."
+                ),
+                "degree": "In-kind in Home Office housing, not a DWP bill",
+                "tone": "info",
+            },
+            {
+                "id": "asylum_not_uc",
+                "group": "Asylum housing",
+                "nest": 0,
+                "claim": "Asylum seekers are on Universal Credit like everyone else",
+                "finding": (
+                    "While a claim is outstanding they generally have no recourse to public funds. "
+                    "Destitute claimants get Home Office support instead — housing and/or a cash allowance. "
+                    "That stock is in this chapter. Universal Credit by immigration status is in Benefits. "
+                    "The UC refugee line is people granted protection, not people waiting for a decision."
+                ),
+                "degree": "A different object from Universal Credit",
                 "tone": "info",
             },
             {
@@ -3177,6 +3382,7 @@ def _question(
                 "claim": "Illegal immigrants are costing billions in benefits",
                 "finding": (
                     "People here without permission generally have no recourse to public funds. "
+                    "Destitute asylum seekers get a Home Office housing-and-cash package — that stock and the ASRA bill are in this chapter, not Universal Credit. "
                     "Universal Credit by immigration status, and the DWP benefits bill, are in the Benefits domain. "
                     "This chapter does not add them to Home Office asylum spend."
                 ),
@@ -3271,6 +3477,7 @@ def _question(
             "Safe and legal humanitarian offers from outside the UK peaked with Ukraine and Hong Kong, then fell; "
             "the 2026 humanitarian headline is mostly extensions for people already here. "
             "Settlement and citizenship grants are later permissions — indefinite leave, then British citizenship — not this year’s arrivals. "
+            "The migrant-journey file is calendar year: who later got settlement, by the route they first entered on, and what share of a cohort still had leave five years on. "
             "These tables do not count illegal working, and they do not give a wage series by immigration status."
         ),
         "scope": (
@@ -3278,6 +3485,8 @@ def _question(
             "Average weekly earnings are Great Britain. Work, study and family visas are UK entry-clearance grants, year ending March. "
             "Safe and legal humanitarian routes split out-of-country grants and resettlement arrivals from in-country extensions. "
             "Settlement is grants of indefinite leave; citizenship is grants of British citizenship. Both are flows of permissions, not stocks of people living here. "
+            "Migrant journey is calendar year, not year ending March. Settlement in that file is classified by first leave on the journey. "
+            "Five-year outcomes are the status of the cohort that started five years earlier, observed at the end of the calendar year. Valid leave is not a count of people still in the UK. "
             "A grant is a permission, not a person living here. Nationality at National Insurance registration is not immigration status."
         ),
         "layers": [
@@ -3287,6 +3496,7 @@ def _question(
             {"id": "routes", "label": "Study and family", "href": "#work-routes"},
             {"id": "hum", "label": "Safe and legal", "href": "#work-hum"},
             {"id": "status", "label": "Settlement and citizenship", "href": "#work-status"},
+            {"id": "journey", "label": "After a visa", "href": "#work-journey"},
             {"id": "illegal-work", "label": "Illegal working", "href": "#work-illegal"},
         ],
         "glossary": [
@@ -3329,6 +3539,18 @@ def _question(
             {
                 "term": "Citizenship grant",
                 "text": "A grant of British citizenship — naturalisation or registration — in the year ending March. A flow of grants, not a stock of citizens, and not settlement.",
+            },
+            {
+                "term": "Migrant journey",
+                "text": "A chain of leave with no more than 12 months between grants, from the Home Office migrant-journey file. Calendar year, not year ending March. Not a visa count, not net migration, and not a count of people currently in the UK. Visitors are excluded.",
+            },
+            {
+                "term": "Calendar year",
+                "text": "January to December in the migrant-journey file. It sits next to the year ending 31 March as a related year, not the same 12 months. Figures will not match the year-ending-March settlement extract.",
+            },
+            {
+                "term": "Expired leave",
+                "text": "The last recorded grant on the journey ran out with no further leave within 12 months. Not a counted departure. Valid leave and ILR do not confirm the person is still in the UK.",
             },
         ],
         "claims": [
@@ -3572,6 +3794,129 @@ def _question(
                 "tone": "info" if (settlement_mig.get("yoy_r") or 0) >= 0.2 else "success",
             },
             {
+                "id": "mj_not_arrivals",
+                "group": "Migrant journey",
+                "nest": 0,
+                "claim": "Settlement in the migrant-journey file is this year’s arrivals",
+                "finding": (
+                    (
+                        f"In calendar {mj_settled[0]}, {people(mj_settled[1])} people were granted settlement, by the route they first entered on"
+                        if mj_settled
+                        else "Migrant-journey settlement is a flow of indefinite leave, by first route"
+                    )
+                    + (
+                        f" — {people(mj_work[1])} work, {people(mj_family[1])} family ({of_total(mj_family, mj_settled)}), "
+                        f"{people(mj_study[1])} study ({of_total(mj_study, mj_settled)}), "
+                        f"{people(mj_asylum[1])} asylum ({of_total(mj_asylum, mj_settled)})"
+                        if mj_settled and mj_work and mj_family and mj_study and mj_asylum
+                        else ""
+                    )
+                    + ". "
+                    + (
+                        f"New journeys that calendar year: {people(mj_journeys[1])}. "
+                        if mj_journeys
+                        else ""
+                    )
+                    + (
+                        f"Family was {of_total(mj_family, mj_settled)} of {mj_settled[0]} settlement. "
+                        f"Of the 2020 cohort — the people whose five-year status is observed at the end of {mj_end} — family was {of_cohort(mj_2020_family, mj_2020)} of journeys. "
+                        if mj_settled and mj_family and mj_2020 and mj_2020_family
+                        else ""
+                    )
+                    + "That is a later permission, classified by first leave, not this year’s visa grants, not jobs, and not the year-ending-March settlement extract."
+                ),
+                "degree": "A later permission, by first route — not arrivals",
+                "tone": "info",
+            },
+            {
+                "id": "mj_not_all_stay",
+                "group": "Migrant journey",
+                "nest": 0,
+                "claim": "Once they get a visa they stay",
+                "finding": (
+                    (
+                        f"Of journeys that started in 2020, observed at the end of {mj_expired_5y[0]}: "
+                        f"{pct_pts(mj_expired_5y)} had expired leave, {pct_pts(mj_ilr_5y)} had indefinite leave, "
+                        f"{pct_pts(mj_valid_5y)} still had limited leave"
+                        if mj_expired_5y
+                        else "Five years on, a large share of each cohort’s leave has expired"
+                    )
+                    + (
+                        f". That cohort was {people(mj_2020.get('total'))} journeys — a COVID trough, not this year’s arrivals"
+                        if mj_2020.get("total")
+                        else ""
+                    )
+                    + (
+                        f". Ten years on, of the 2015 cohort, {of_snap(mj_2015, 'expired')} had expired leave and {of_snap(mj_2015, 'ilr')} had ILR"
+                        if mj_2015.get("total")
+                        else ""
+                    )
+                    + ". "
+                    "Expired means the last recorded grant ran out with no further leave within 12 months — not a counted departure. "
+                    "Valid leave and ILR do not confirm the person is still in the UK."
+                ),
+                "degree": "The numbers don't back this",
+                "tone": "success",
+            },
+            {
+                "id": "mj_study_settlers",
+                "group": "Migrant journey",
+                "nest": 0,
+                "claim": "Students become settlers",
+                "finding": (
+                    (
+                        f"Study was {people(mj_2020_study.get('total'))} of {people(mj_2020.get('total'))} journeys in the 2020 cohort"
+                        f" ({of_cohort(mj_2020_study, mj_2020)}). "
+                        f"By the end of {mj_end}, {people(mj_2020_study.get('ilr'))} of those had ILR ({of_snap(mj_2020_study, 'ilr')})"
+                        if mj_2020.get("total") and mj_2020_study.get("total") is not None
+                        else "Study is a large first-leave slice of some cohorts"
+                    )
+                    + ". "
+                    + (
+                        f"Of people granted settlement in calendar {mj_settled[0]}, {of_total(mj_study, mj_settled)} had first entered on study. "
+                        if mj_settled and mj_study
+                        else ""
+                    )
+                    + (
+                        f"Family in that same 2020 cohort: {of_snap(mj_2020_family, 'ilr')} had ILR by the end of {mj_end}. "
+                        if mj_2020_family.get("total")
+                        else ""
+                    )
+                    + "Study is a large first-leave slice; it is a small slice of settlement."
+                ),
+                "degree": "Study is a large first-leave slice, a small settlement slice",
+                "tone": "success",
+            },
+            {
+                "id": "mj_clock",
+                "group": "Migrant journey",
+                "nest": 0,
+                "claim": "These settlement counts are the same as the year-ending-March settlement grants above",
+                "finding": (
+                    "Migrant journey is calendar year, January to December. "
+                    "The settlement extract above is year ending March. They will not match. "
+                    "2025 sits next to YE March 2025 as a related year, not the same 12 months."
+                ),
+                "degree": "Different clocks",
+                "tone": "info",
+            },
+            {
+                "id": "mj_lock",
+                "group": "Migrant journey",
+                "nest": 0,
+                "claim": "Net migration is what fills migrant-journey settlement year to year",
+                "finding": (
+                    f"Migrant-journey settlement and net migration: {_yoy_plain(mj_mig.get('yoy_r'))}. "
+                    "Calendar year versus year ending March. These are later permissions. Matching wiggles would still not mean the same people."
+                ),
+                "degree": (
+                    "The rises and falls tend to go together — still not a cause"
+                    if (mj_mig.get("yoy_r") or 0) >= 0.2
+                    else "The numbers don't lock these grants to net migration"
+                ),
+                "tone": "info" if (mj_mig.get("yoy_r") or 0) >= 0.2 else "success",
+            },
+            {
                 "id": "illegal_jobs",
                 "group": "Illegal working",
                 "nest": 0,
@@ -3593,13 +3938,15 @@ def _question(
         "answer": (
             "Not as a migrant takeover of Universal Credit, and not as an official ‘immigrants’ bill. "
             "Most people on Universal Credit are British, Irish, or have right of abode. "
+            "Asylum seekers waiting for a decision are generally off this caseload; destitute claimants get a Home Office housing-and-cash package instead, counted in Public money. "
             "The DWP benefits bill is real, and most of it is State Pension. "
             "These tables do not split that bill by immigration status, and they do not count people here illegally on benefits."
         ),
         "scope": (
             "This chapter is state benefits. Universal Credit is people in Great Britain each February. "
             "Employment on UC is a January snapshot. DWP expenditure is financial-year outturn, pounds, not by status. "
-            "No recourse to public funds keeps many people without permission, and many recent migrants, off this caseload."
+            "No recourse to public funds keeps many people without permission, and many recent migrants, off this caseload. "
+            "Asylum support is Home Office housing and/or a cash allowance, not a DWP benefit."
         ),
         "layers": [
             {"id": "caseload", "label": "Universal Credit", "href": "#benefits-caseload"},
@@ -3614,7 +3961,11 @@ def _question(
             },
             {
                 "term": "NRPF",
-                "text": "No recourse to public funds. Many people on visas, and people here without permission, cannot claim Universal Credit or similar benefits.",
+                "text": "No recourse to public funds. Many people on visas, and people here without permission, cannot claim Universal Credit or similar benefits. Destitute asylum seekers may get Home Office support instead — that is Public money, not this caseload.",
+            },
+            {
+                "term": "Asylum support",
+                "text": "Home Office housing and/or a weekly cash allowance for destitute asylum claimants. Not Universal Credit. Provided housing usually includes gas, electricity and water inside the contract. Subsistence-only is cash without that housing.",
             },
             {
                 "term": "DWP outturn",
@@ -3736,6 +4087,30 @@ def _question(
                 ),
                 "degree": "These tables don't cover that",
                 "tone": "warning",
+            },
+            {
+                "id": "asylum_bills_uc",
+                "group": "Who is excluded",
+                "nest": 0,
+                "claim": "Asylum seekers get the same benefits as citizens, including bills paid",
+                "finding": (
+                    "While a claim is outstanding they generally cannot claim Universal Credit. "
+                    "Destitute claimants get Home Office support instead. "
+                    + (
+                        f"On 31 March {supported[0]}, {people(supported[1])} people were on that support: "
+                        f"{people(housed[1]) if housed else '—'} in Home Office housing"
+                        f"{f' ({of_total(housed, supported)})' if housed and supported else ''}, "
+                        f"{people(subsistence[1]) if subsistence else '—'} subsistence-only"
+                        f"{f' ({of_total(subsistence, supported)})' if subsistence and supported else ''}. "
+                        if supported
+                        else ""
+                    )
+                    + "Gas, electricity and water in provided housing sit inside the Home Office contract, not this DWP caseload. "
+                    "The UC refugee line is people granted protection, not people waiting. "
+                    "See Public money for the stock and the ASRA bill."
+                ),
+                "degree": "Home Office support, not Universal Credit",
+                "tone": "info",
             },
         ],
     }
@@ -4544,6 +4919,7 @@ def _question(
                         if asra
                         else "Home Office asylum support is a real departmental bill, not all UK tax. "
                     )
+                    + "That bill includes contracted housing, so utilities sit inside it, not a separate benefits line. "
                     + "There is no official NHS or illegal-migrant cost total."
                 ),
             },

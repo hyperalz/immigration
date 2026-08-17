@@ -1,0 +1,81 @@
+{
+  "end_year": "2025",
+  "cohorts": {
+    "2015": {
+      "all": {
+        "expired": 257025,
+        "ilr": 82737,
+        "valid": 14650,
+        "total": 354412
+      },
+      "asylum": {
+        "expired": 1084,
+        "ilr": 18663,
+        "valid": 1123,
+        "total": 20870
+      },
+      "family": {
+        "expired": 3810,
+        "ilr": 24852,
+        "valid": 2885,
+        "total": 31547
+      },
+      "study": {
+        "expired": 141643,
+        "ilr": 9013,
+        "valid": 6655,
+        "total": 157311
+      },
+      "work": {
+        "expired": 105335,
+        "ilr": 26425,
+        "valid": 3562,
+        "total": 135322
+      }
+    },
+    "2020": {
+      "all": {
+        "expired": 156084,
+        "ilr": 49100,
+        "valid": 138874,
+        "total": 344058
+      },
+      "asylum": {
+        "expired": 237,
+        "ilr": 652,
+        "valid": 22596,
+        "total": 23485
+      },
+      "family": {
+        "expired": 4631,
+        "ilr": 15566,
+        "valid": 13306,
+        "total": 33503
+      },
+      "study": {
+        "expired": 106274,
+        "ilr": 282,
+        "valid": 72605,
+        "total": 179161
+      },
+      "work": {
+        "expired": 41665,
+        "ilr": 30397,
+        "valid": 27623,
+        "total": 99685
+      }
+    }
+  },
+  "d02_applicant_types": [
+    "",
+    "All",
+    "Dependant",
+    "Main applicant"
+  ],
+  "d01_applicant_types": [
+    "",
+    "All",
+    "Dependant",
+    "Main applicant"
+  ]
+}
