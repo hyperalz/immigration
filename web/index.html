@@ -184,9 +184,9 @@
       <p class="lead tight">Resource DEL outturn, £ million. ASRA is asylum support, resettlement and accommodation — not hotels only, and not all UK tax. Plans are left out.</p>
 
       <h3>The years, as a grid</h3>
-      <p class="lead tight">Each row is one official series. Each column is a year. Colour is how unusual that year was for that series. Spend lines start when the Home Office split them. Returns are a flow. Detention is a 31 March stock.</p>
+      <p class="lead tight">Each row is one official series. Each column is a year. Colour is how unusual that year was for that series. Spend lines start when the Home Office split them. Returns are a flow. Detention is a 31 March stock. Asylum claims and initial decisions are a year-ending-March flow. The backlog is a 31 March stock of cases waiting — not hotels, and not people on support.</p>
       <figure>
-        <figcaption>Unusual years. Brown is high for that row. Blue is low. White is no data. Returns and detention sit with asylum support on this grid because they share a Home Office clock, not because they are the same bill.</figcaption>
+        <figcaption>Unusual years. Brown is high for that row. Blue is low. White is no data. Returns and detention sit with asylum support on this grid because they share a Home Office clock, not because they are the same bill. Claims and the backlog sit here for the same reason — they are not hotels.</figcaption>
         <div id="heatmap-money"></div>
         <p class="legend"><span class="swatch" aria-hidden="true"></span> Low −2 · typical 0 · high +2</p>
       </figure>
@@ -223,6 +223,14 @@
         <div id="places-asylum"></div>
         <p class="lead tight" id="places-asylum-note"></p>
       </details>
+    </section>
+
+    <section id="asylum-claims">
+      <h2>Asylum claims</h2>
+      <p class="lead tight">People raising an asylum claim in the year, and the Home Office’s first decisions on those claims. Protection grants are the grant-of-protection slice. The backlog is cases waiting on 31 March — a stock, not that year’s claims, not hotel occupancy, and not people on support. This is not the ASRA pound total.</p>
+      <h3>What the long runs are doing</h3>
+      <p class="lead tight">Indexed to 100 in 2013. Claims and initial decisions are flows. The backlog is a 31 March stock in a separate panel — different object, same clock. Still not hotels.</p>
+      <div id="patterns-claims"></div>
     </section>
 
     <section id="returns-detention">
@@ -276,6 +284,22 @@
         <div class="chart" id="chart-hotels"></div>
       </figure>
       <figure>
+        <figcaption id="cap-claims"></figcaption>
+        <div class="chart" id="chart-claims"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-decisions"></figcaption>
+        <div class="chart" id="chart-decisions"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-protection"></figcaption>
+        <div class="chart" id="chart-protection"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-backlog"></figcaption>
+        <div class="chart" id="chart-backlog"></div>
+      </figure>
+      <figure>
         <figcaption id="cap-returns-total"></figcaption>
         <div class="chart" id="chart-returns-total"></div>
       </figure>
@@ -312,7 +336,7 @@
       <p class="lead tight">Payrolled employments in March, by nationality at National Insurance registration. Jobs, not people. Not immigration status, and not the Labour Force Survey.</p>
 
       <h3>The years, as a grid</h3>
-      <p class="lead tight">Each row is one official series. Each column is a year. Colour is how unusual that year was for that series. PAYE starts in 2015. Work, study and family visas are entry-clearance grants, year ending March.</p>
+      <p class="lead tight">Each row is one official series. Each column is a year. Colour is how unusual that year was for that series. PAYE starts in 2015. Work, study and family visas are entry-clearance grants, year ending March. Settlement and citizenship grants are later permissions — indefinite leave, then British citizenship — not payroll jobs.</p>
       <figure>
         <figcaption>Unusual years. Brown is high for that row. Blue is low. White is no data. PAYE starts in 2015.</figcaption>
         <div id="heatmap-work"></div>
@@ -363,6 +387,14 @@
       <h3>What the long runs are doing</h3>
       <p class="lead tight">Indexed to 100 in 2023, the first complete March year of the Ukraine schemes. People coming and extensions are separate panels because they are different objects.</p>
       <div id="patterns-hum"></div>
+    </section>
+
+    <section id="work-status">
+      <h2>Settlement and citizenship</h2>
+      <p class="lead tight">Settlement is a grant of indefinite leave to remain. Citizenship is a later grant of British nationality. Both are flows of permissions, year ending March. Not this year’s arrivals, not EU Settlement Scheme status, and not a stock of people living here. Settlement starts in 2021, the first complete March year in this extract.</p>
+      <h3>What the long runs are doing</h3>
+      <p class="lead tight">Settlement indexed to 100 in 2021. Citizenship indexed to 100 in 2013. Still not jobs, and still not net migration.</p>
+      <div id="patterns-status"></div>
     </section>
 
     <section id="work-illegal">
@@ -439,6 +471,14 @@
       <figure>
         <figcaption id="cap-upe"></figcaption>
         <div class="chart" id="chart-upe"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-settlement"></figcaption>
+        <div class="chart" id="chart-settlement"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-citizenship"></figcaption>
+        <div class="chart" id="chart-citizenship"></div>
       </figure>
     </details>
     </div>
@@ -709,7 +749,7 @@
       <p class="lead tight">Households English councils were housing on 31 March under a statutory homelessness duty. Not people, not Home Office asylum hotels, and not immigration status. H-CLIC replaced P1E after March 2018. The duty-owing authority can place households out of area.</p>
 
       <h3>The years, as a grid</h3>
-      <p class="lead tight">Each row is one official series. Each column is a year. Colour is how unusual that year was for that series. Temporary accommodation and housing waiting lists are March stocks. Private rents are a March average monthly price. Homelessness duties are a financial-year flow from 2019. New social lettings are a financial-year flow by nationality of the lead tenant. Waiting-list years to 2018 are 1 April, not 31 March.</p>
+      <p class="lead tight">Each row is one official series. Each column is a year. Colour is how unusual that year was for that series. Temporary accommodation and housing waiting lists are March stocks. Private rents are a March average monthly price. House prices are a March snapshot of homes that sold. Homelessness duties are a financial-year flow from 2019. New social lettings are a financial-year flow by nationality of the lead tenant. Waiting-list years to 2018 are 1 April, not 31 March.</p>
       <figure>
         <figcaption>Unusual years. Brown is high for that row. Blue is low. White is no data.</figcaption>
         <div id="heatmap-housing"></div>
@@ -789,6 +829,24 @@
       </details>
     </section>
 
+    <section id="housing-hpi">
+      <h2>House prices</h2>
+      <p class="lead tight">UK House Price Index, average price in March. England on the national line; local authorities in England and Wales on the scatter. Homes that sold, not asking prices, not rents, not who bought, and not immigration status. Local-authority figures are smoothed.</p>
+      <h3>What the long runs are doing</h3>
+      <p class="lead tight">Indexed to 100 in 2015, next to the rent series. Still a sold-home price, not a cause.</p>
+      <div id="patterns-prices"></div>
+      <h3>Local authorities, latest March</h3>
+      <p class="lead tight">Each point is a local authority in England and Wales. Horizontal is Census 2021 share born outside the UK. Vertical is average house price. London sits under this. Country of birth is not who bought.</p>
+      <p class="lead tight" id="places-hpi-assoc"></p>
+      <div id="places-hpi-chart" class="scatter"></div>
+      <p class="readout" id="places-hpi-readout">Hover a point.</p>
+      <details class="fold">
+        <summary>The numbers for every local authority</summary>
+        <div id="places-hpi"></div>
+        <p class="lead tight" id="places-hpi-note"></p>
+      </details>
+    </section>
+
     <section id="housing-overcrowd">
       <h2>Overcrowding</h2>
       <p class="lead tight">Share of households with fewer bedrooms than the bedroom standard on Census Day 2021. Households, not people. Horizontal on the scatter is usual residents born outside the UK — a different unit, the same day.</p>
@@ -811,7 +869,7 @@
 
     <section id="housing-gap">
       <h2>What is missing</h2>
-      <p class="lead tight">These files do not split temporary accommodation, waiting lists, private rents or overcrowding by immigration status. They do not count people here illegally in housing. Social lettings above are new lets by nationality of the lead tenant, not the stock. Waiting lists are households on a register, not unique need. Private rents are a market price, not who pays. Asylum hotels are Home Office support, in Public money.</p>
+      <p class="lead tight">These files do not split temporary accommodation, waiting lists, private rents, house prices or overcrowding by immigration status. They do not count people here illegally in housing. Social lettings above are new lets by nationality of the lead tenant, not the stock. Waiting lists are households on a register, not unique need. Private rents are a market price, not who pays. House prices are sold-home prices, not who bought. Asylum hotels are Home Office support, in Public money.</p>
     </section>
 
     <details class="alone">
@@ -847,6 +905,10 @@
       <figure>
         <figcaption id="cap-rent"></figcaption>
         <div class="chart" id="chart-rent"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-hpi"></figcaption>
+        <div class="chart" id="chart-hpi"></div>
       </figure>
     </details>
     </div>
@@ -929,7 +991,7 @@
     </aside>
 
     <footer>
-      <p>Sources: Home Office, ONS, Ministry of Justice, Department for Education, Department for Work and Pensions, HM Revenue and Customs, Department for Culture, Media and Sport, Ministry of Housing, Communities and Local Government, National Lottery Community Fund. Visual method follows ONS small multiples and the ONS Data Science Campus z-score heatmap. See <code>methodology/connections.md</code>.</p>
+      <p>Sources: Home Office, ONS, HM Land Registry, Ministry of Justice, Department for Education, Department for Work and Pensions, HM Revenue and Customs, Department for Culture, Media and Sport, Ministry of Housing, Communities and Local Government, National Lottery Community Fund. Visual method follows ONS small multiples and the ONS Data Science Campus z-score heatmap. See <code>methodology/connections.md</code>.</p>
     </footer>
   </main>
   <script src="chart.js"></script>

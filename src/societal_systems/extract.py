@@ -2212,6 +2212,215 @@ def extract_waiting_list_lad(path: Path | None = None) -> list[dict]:
     return out
 
 
+def _field(rec: dict, *names: str) -> str:
+    stripped = {str(k).strip(): v for k, v in rec.items()}
+    for name in names:
+        if name in rec and rec[name] not in (None, ""):
+            return str(rec[name])
+        if name in stripped and stripped[name] not in (None, ""):
+            return str(stripped[name])
+    return ""
+
+
+def extract_asylum_claims(
+    claims_path: Path | None = None,
+    backlog_path: Path | None = None,
+) -> list[dict]:
+    claims_path = claims_path or RAW / "asylum-claims-datasets-mar-2026.xlsx"
+    backlog_path = backlog_path or RAW / "asylum-claims-awaiting-decision-datasets-mar-2026.xlsx"
+    claims: dict[int, float] = defaultdict(float)
+    decisions: dict[int, float] = defaultdict(float)
+    protection: dict[int, float] = defaultdict(float)
+    claim_q: dict[int, set[str]] = defaultdict(set)
+    decision_q: dict[int, set[str]] = defaultdict(set)
+    for rec in iter_xlsx_records(claims_path, "Data_Asy_D01"):
+        ye = quarter_to_ye_march(_field(rec, "Quarter"))
+        value = _numeric(_field(rec, "Claims"))
+        if ye is None or value is None:
+            continue
+        claims[ye] += value
+        claim_q[ye].add(_field(rec, "Quarter"))
+    for rec in iter_xlsx_records(claims_path, "Data_Asy_D02"):
+        ye = quarter_to_ye_march(_field(rec, "Quarter"))
+        value = _numeric(_field(rec, "Decisions"))
+        if ye is None or value is None:
+            continue
+        decisions[ye] += value
+        decision_q[ye].add(_field(rec, "Quarter"))
+        if _field(rec, "Case outcome group") == "Grant of Protection":
+            protection[ye] += value
+    backlog: dict[int, float] = defaultdict(float)
+    for rec in iter_xlsx_records(backlog_path, "Data_Asy_D03"):
+        match = MAR_DATE.match(_field(rec, "Date (as at...)").strip())
+        if not match:
+            continue
+        value = _numeric(_field(rec, "Claims"))
+        if value is None:
+            continue
+        backlog[int(match.group(1))] += value
+    out: list[dict] = []
+
+    def add(series_id: str, year: int, value: float, unit: str, source_id: str, label: str) -> None:
+        out.append(
+            {
+                "series_id": series_id,
+                "period_label": label,
+                "ye_march": str(year),
+                "geo_code": "K02000001",
+                "geo_name": "United Kingdom",
+                "geo_type": "country",
+                "value": str(int(round(value))),
+                "unit": unit,
+                "source_id": source_id,
+            }
+        )
+
+    for year in sorted(claims):
+        if len(claim_q[year]) < 4:
+            continue
+        add("ho_asylum_claims", year, claims[year], "people", "ho_asylum_claims", f"YE Mar {year}")
+    for year in sorted(decisions):
+        if len(decision_q[year]) < 4:
+            continue
+        add("ho_asylum_decisions", year, decisions[year], "initial_decisions", "ho_asylum_claims", f"YE Mar {year}")
+        add("ho_asylum_protection", year, protection.get(year, 0.0), "initial_decisions", "ho_asylum_claims", f"YE Mar {year}")
+    for year in sorted(backlog):
+        add("ho_asylum_backlog", year, backlog[year], "people", "ho_asylum_backlog", f"31 Mar {year}")
+    if not out:
+        raise ValueError("No asylum claims, decisions or backlog rows parsed")
+    _write_csv(CANONICAL / "ho_asylum_claims_uk_ye_march.csv", out)
+    return out
+
+
+def extract_settlement(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "settlement-datasets-mar-2026.xlsx"
+    grants: dict[int, float] = defaultdict(float)
+    quarters: dict[int, set[str]] = defaultdict(set)
+    for rec in iter_xlsx_records(path, "Data_Se_D02"):
+        if _field(rec, "Outcome") != "Grant":
+            continue
+        if _field(rec, "Applicant type") not in {"All", "Main applicant", "Dependant"}:
+            continue
+        ye = quarter_to_ye_march(_field(rec, "Quarter"))
+        value = _numeric(_field(rec, "Decisions", "Decisions "))
+        if ye is None or value is None:
+            continue
+        grants[ye] += value
+        quarters[ye].add(_field(rec, "Quarter"))
+    out = []
+    for year in sorted(grants):
+        if len(quarters[year]) < 4:
+            continue
+        out.append(
+            {
+                "series_id": "ho_settlement_grants",
+                "period_label": f"YE Mar {year}",
+                "ye_march": str(year),
+                "geo_code": "K02000001",
+                "geo_name": "United Kingdom",
+                "geo_type": "country",
+                "value": str(int(round(grants[year]))),
+                "unit": "settlement_grants",
+                "source_id": "ho_settlement",
+            }
+        )
+    _write_csv(CANONICAL / "ho_settlement_uk_ye_march.csv", out)
+    return out
+
+
+def extract_citizenship(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "citizenship-datasets-mar-2026.xlsx"
+    grants: dict[int, float] = defaultdict(float)
+    quarters: dict[int, set[str]] = defaultdict(set)
+    for rec in iter_xlsx_records(path, "Data_Cit_D02"):
+        ye = quarter_to_ye_march(_field(rec, "Quarter"))
+        value = _numeric(_field(rec, "Grants"))
+        if ye is None or value is None:
+            continue
+        grants[ye] += value
+        quarters[ye].add(_field(rec, "Quarter"))
+    out = []
+    for year in sorted(grants):
+        if len(quarters[year]) < 4:
+            continue
+        out.append(
+            {
+                "series_id": "ho_citizenship_grants",
+                "period_label": f"YE Mar {year}",
+                "ye_march": str(year),
+                "geo_code": "K02000001",
+                "geo_name": "United Kingdom",
+                "geo_type": "country",
+                "value": str(int(round(grants[year]))),
+                "unit": "citizenship_grants",
+                "source_id": "ho_citizenship",
+            }
+        )
+    _write_csv(CANONICAL / "ho_citizenship_uk_ye_march.csv", out)
+    return out
+
+
+def extract_hpi(path: Path | None = None) -> list[dict]:
+    path = path or RAW / "uk-hpi-full.csv"
+    england: dict[int, float] = {}
+    latest_lad: dict[str, tuple[int, float, str]] = {}
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        for rec in csv.DictReader(handle):
+            match = MAR_DAY.match((rec.get("Date") or "").strip())
+            if not match:
+                continue
+            price = _numeric(rec.get("AveragePrice") or "")
+            code = (rec.get("AreaCode") or "").strip()
+            name = (rec.get("RegionName") or "").strip()
+            if price is None:
+                continue
+            year = int(match.group(1))
+            if code == "E92000001":
+                england[year] = price
+            elif LAD_EW.match(code) and name:
+                prev = latest_lad.get(code)
+                if not prev or year > prev[0]:
+                    latest_lad[code] = (year, price, name)
+    if not england:
+        raise ValueError("No England March UK HPI prices parsed")
+    national = []
+    for year, value in sorted(england.items()):
+        national.append(
+            {
+                "series_id": "uk_hpi_england",
+                "period_label": f"Mar {year}",
+                "ye_march": str(year),
+                "geo_code": "E92000001",
+                "geo_name": "England",
+                "geo_type": "country",
+                "value": str(int(round(value))),
+                "unit": "gbp",
+                "source_id": "uk_hpi",
+            }
+        )
+    _write_csv(CANONICAL / "uk_hpi_england_ye_march.csv", national)
+    if not latest_lad:
+        raise ValueError("No local-authority March UK HPI prices parsed")
+    lad_out = []
+    for code, (year, value, name) in latest_lad.items():
+        lad_out.append(
+            {
+                "series_id": "uk_hpi_england",
+                "period_label": f"Mar {year}",
+                "ye_march": str(year),
+                "geo_code": code,
+                "geo_name": name,
+                "geo_type": "lad",
+                "value": str(int(round(value))),
+                "unit": "gbp",
+                "source_id": "uk_hpi",
+            }
+        )
+    lad_out.sort(key=lambda row: row["geo_name"])
+    _write_csv(CANONICAL / "uk_hpi_lad.csv", lad_out)
+    return national
+
+
 def extract_pipr(path: Path | None = None) -> list[dict]:
     path = path or RAW / "ons-pipr-monthly.xlsx"
     england: dict[int, float] = {}

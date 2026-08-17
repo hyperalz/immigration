@@ -385,6 +385,46 @@ PAIRS = [
         "chapter": "housing",
     },
     {
+        "id": "hpi_vs_migration",
+        "x": "ltim_net",
+        "y": "uk_hpi_england",
+        "title": "Net migration × average house price",
+        "why": "Long-term net migration versus the UK House Price Index average price in England in March. Homes that sold, not who bought, not private rents, and not immigration status.",
+        "chapter": "housing",
+    },
+    {
+        "id": "settlement_vs_migration",
+        "x": "ltim_net",
+        "y": "ho_settlement_grants",
+        "title": "Net migration × settlement grants",
+        "why": "Long-term net migration versus Home Office grants of settlement (indefinite leave to remain). A flow of ILR grants, not EU Settlement Scheme status, not citizenship, and not a stock of people living here.",
+        "chapter": "work",
+    },
+    {
+        "id": "citizenship_vs_migration",
+        "x": "ltim_net",
+        "y": "ho_citizenship_grants",
+        "title": "Net migration × citizenship grants",
+        "why": "Long-term net migration versus grants of British citizenship. A flow of grants, not a stock of citizens, and not settlement.",
+        "chapter": "work",
+    },
+    {
+        "id": "asylum_claims_vs_migration",
+        "x": "ltim_net",
+        "y": "ho_asylum_claims",
+        "title": "Net migration × people claiming asylum",
+        "why": "Long-term net migration versus people raising an asylum claim in the year. Claims are a flow. They are not people on support, not hotels, and not the backlog stock.",
+        "chapter": "money",
+    },
+    {
+        "id": "asylum_claims_vs_detections",
+        "x": "ho_illegal_entry",
+        "y": "ho_asylum_claims",
+        "title": "Detected illegal entry × people claiming asylum",
+        "why": "Some people who claim asylum were detected on arrival; some first entered on a visa. These are different Home Office clocks on the same year-ending-March axis, not the same people.",
+        "chapter": "money",
+    },
+    {
         "id": "tnl_refugee_vs_migration",
         "x": "ltim_net",
         "y": "tnl_refugee_gbp",
@@ -569,12 +609,52 @@ PATTERNS = [
         "series_ids": ["ho_hum_extensions", "ho_hum_ukraine_ext"],
     },
     {
+        "id": "settlement_grants",
+        "layer": "status",
+        "title": "Settlement grants are people given indefinite leave, not this year’s arrivals.",
+        "why": "Home Office grants of settlement (ILR), year ending March. Main applicants, dependants, and the residual ‘All’ type. Not EU Settlement Scheme status, not citizenship, and not a stock of people living here. Indexed from 2021, the first complete March year in this extract.",
+        "index_year": "2021",
+        "series_ids": ["ho_settlement_grants", "ltim_net"],
+    },
+    {
+        "id": "citizenship_grants",
+        "layer": "status",
+        "title": "Citizenship grants are a later permission, not settlement and not arrivals.",
+        "why": "Grants of British citizenship, naturalisation and registration, year ending March. A flow of grants, not a stock of citizens. Indexed from 2013.",
+        "index_year": "2013",
+        "series_ids": ["ho_citizenship_grants", "ltim_net"],
+    },
+    {
         "id": "fno_returns",
         "layer": "fno",
         "title": "Foreign national offender returns recovered from a COVID trough. That is nationality, not who offended.",
         "why": "People who are not British citizens and have a conviction, returned from the UK. The total includes enforced, voluntary and port, so it is not a slice of returns from inside the UK. Not the 31 March prison stock of non-British citizens, and not the unauthorised population. Indexed from 2013.",
         "index_year": "2013",
         "series_ids": ["ho_returns_fno", "ho_returns_total"],
+    },
+    {
+        "id": "house_prices",
+        "layer": "prices",
+        "title": "England house prices rose. That is sold-home prices, not rents and not waiting lists.",
+        "why": "HM Land Registry UK House Price Index for England, March snapshot each year. Average price of homes that sold, not asking prices, not rents, and not a stock of homes. Indexed from 2015, the first overlapping year with the rent series. The place scatter is local authorities; the national line is England.",
+        "index_year": "2015",
+        "series_ids": ["uk_hpi_england", "ltim_net"],
+    },
+    {
+        "id": "asylum_claims_flow",
+        "layer": "claims",
+        "title": "Asylum claims and initial decisions are a different object from support and hotels.",
+        "why": "Applications (main applicants plus dependants) and initial decisions, year ending March. Protection grants are the grant-of-protection slice of those decisions. Not people in hotels, not the support bill, and not the 31 March backlog. Indexed from 2013.",
+        "index_year": "2013",
+        "series_ids": ["ho_asylum_claims", "ho_asylum_decisions", "ho_asylum_protection"],
+    },
+    {
+        "id": "asylum_backlog_stock",
+        "layer": "claims",
+        "title": "The asylum backlog is people waiting for a decision on 31 March, not this year’s claims.",
+        "why": "Cases awaiting an initial decision or further review at 31 March. A stock, not the claims flow above, not hotel occupancy, and not people on support. Indexed from 2013.",
+        "index_year": "2013",
+        "series_ids": ["ho_asylum_backlog", "ho_asylum_claims"],
     },
     {
         "id": "eal_language",
@@ -907,6 +987,10 @@ def harmonize() -> dict:
         "ons_pipr_england_ye_march.csv",
         "tnl_grants_uk_ye_march.csv",
         "ho_safe_legal_uk_ye_march.csv",
+        "ho_asylum_claims_uk_ye_march.csv",
+        "ho_settlement_uk_ye_march.csv",
+        "ho_citizenship_uk_ye_march.csv",
+        "uk_hpi_england_ye_march.csv",
     ]
     for name in extras:
         path = CANONICAL / name
@@ -975,6 +1059,13 @@ def harmonize() -> dict:
         "ho_hum_extensions",
         "ho_hum_ukraine_out",
         "ho_hum_bno_out",
+        "uk_hpi_england",
+        "ho_settlement_grants",
+        "ho_citizenship_grants",
+        "ho_asylum_claims",
+        "ho_asylum_decisions",
+        "ho_asylum_protection",
+        "ho_asylum_backlog",
     }
     extra_years = set()
     for series_id in money_ids:
@@ -1077,6 +1168,13 @@ def harmonize() -> dict:
         "core_lets_other_share": ("Share of new social lettings with a lead tenant from outside the UK and EEA (England)", "Rest-of-world share of new lets"),
         "mhclg_waiting_households": ("Households on local authority housing registers, 31 March (England)", "Housing waiting list"),
         "ons_pipr_rent": ("Average monthly private rent, March (England)", "Private rent"),
+        "uk_hpi_england": ("Average house price, March (England)", "House price"),
+        "ho_settlement_grants": ("Grants of settlement (indefinite leave), year ending March (United Kingdom)", "Settlement grants"),
+        "ho_citizenship_grants": ("Grants of British citizenship, year ending March (United Kingdom)", "Citizenship grants"),
+        "ho_asylum_claims": ("People claiming asylum, year ending March (United Kingdom)", "Asylum claims"),
+        "ho_asylum_decisions": ("Initial asylum decisions, year ending March (United Kingdom)", "Asylum decisions"),
+        "ho_asylum_protection": ("Initial decisions granting protection, year ending March (United Kingdom)", "Protection grants"),
+        "ho_asylum_backlog": ("Asylum cases awaiting a decision, 31 March (United Kingdom)", "Asylum backlog"),
         "tnl_grants_gbp": ("National Lottery Community Fund awards (United Kingdom)", "Community Fund grants"),
         "tnl_refugee_gbp": ("Community Fund awards whose title, description or recipient name names refugees, asylum or migrants (United Kingdom)", "Refugee-named Lottery grants"),
         "tnl_refugee_n": ("Count of Community Fund awards in the refugee-named filter (United Kingdom)", "Refugee-named Lottery awards"),
@@ -1216,6 +1314,16 @@ def harmonize() -> dict:
                     "reason": "The Price Index of Private Rents starts in January 2015. Earlier private-rent indices are a different method and are not stitched on at local authority level.",
                 },
                 {
+                    "year": "2015",
+                    "series_id": "uk_hpi_england",
+                    "reason": "The UK House Price Index March snapshot is aligned here from 2015, next to the rent series. It is a sold-home average, not rents, not asking prices, and not who bought. Local-authority figures are smoothed.",
+                },
+                {
+                    "year": "2021",
+                    "series_id": "ho_settlement_grants",
+                    "reason": "Year ending March 2021 is the first complete March year in this settlement extract. 2020 has only one quarter and is left off. Settlement is indefinite leave, not EU Settlement Scheme status, and not citizenship.",
+                },
+                {
                     "year": "2021",
                     "series_id": "ho_hum_bno_out",
                     "reason": "The BN(O) Hong Kong route opened in January 2021. Earlier years are not zero Hong Kong residents; the visa did not exist.",
@@ -1271,6 +1379,9 @@ def harmonize() -> dict:
             "Family visa grants are entry-clearance permissions in the Home Office family group. They are not a household count, not student dependants as a separate series, and not net migration.",
             "Safe and legal (humanitarian) out-of-country totals mix visa-grant dates (Ukraine, BN(O), refugee family reunion) with resettlement arrival dates. They are people offered a route from outside the UK, not the Hum_01 headline that adds in-country extensions. They are not asylum hotels, not illegal entry, and not a stock of people living here.",
             "Humanitarian extensions are in-country grants of further leave, mostly Ukraine Permission Extension in 2026. Those people were already here. Adding them to out-of-country grants as ‘arrivals’ is the wrong object.",
+            "Settlement grants are Home Office grants of indefinite leave to remain in the year ending March. Main applicants, dependants, and the residual ‘All’ type. They are a flow of ILR, not EU Settlement Scheme status, not citizenship, not this year’s arrivals, and not a stock of people living here. Year ending March 2021 is the first complete year in this extract.",
+            "Citizenship grants are grants of British citizenship — naturalisation and registration — in the year ending March. A flow of grants, not a stock of citizens, and not settlement.",
+            "Asylum claims are people raising a claim in the year ending March, main applicants plus dependants. Initial decisions and protection grants are a different flow in the same year. The backlog is cases awaiting an initial decision or further review on 31 March — a stock, not that year’s claims, not hotel occupancy, and not people on support. None of these is the ASRA pound total.",
             "Foreign national offender returns count people who are not British citizens and have a conviction — in the UK of any offence, or abroad of a serious offence. The total includes enforced, voluntary and port returns, so it is not a slice of returns from inside the UK on this page. Nationality is not immigration status. Irish citizens and long-settled residents can appear. This is not who offended in the community, not the 31 March prison stock of non-British citizens, and not the unauthorised population.",
             "English as an additional language is a first-language-at-home flag in the January school census, England. It is not English proficiency, not nationality, and not a good proxy for recent immigration. Independent schools are excluded. Language totals before 2017/18 covered compulsory school age only.",
             "Pupils in excess of reported school capacity are not a count of overcrowding and not a count of migrant pupils. Unfilled places are a larger leftover. 2019/20 is missing because the survey was cancelled.",
@@ -1281,6 +1392,7 @@ def harmonize() -> dict:
             "New social lettings are a financial-year flow of tenancies in England, not the stock of social tenants. Nationality is the lead tenant, grouped UK / EEA / all other countries, with imputation for missing values. That is not immigration status, not people here illegally, and not the waiting-list stock. Specific country of nationality is collected from 2024/25 only.",
             "Households on a local authority housing register are a 31 March stock in England (1 April for years to 2018). They are not unique households still needing a home — councils review lists at different speeds, and a household can sit on more than one register. The figures exclude existing council tenants seeking a transfer, but include existing tenants of other social landlords who want to move. The Localism Act 2011 let councils set qualification criteria and cut the list. That is not immigration status, not new social lettings, and not temporary accommodation. Telford and Wrekin stopped operating a register from 31 March 2021.",
             "Average private rent is the ONS Price Index of Private Rents in March, England. It is a market price for the stock of tenancies, new and existing, not advertised-only listings. It is not who pays the rent, not visa status, and not people here illegally. Scotland and Northern Ireland use a different collection and are left off.",
+            "Average house price is the UK House Price Index for England in March: homes that sold, not asking prices, not rents, not who bought, and not immigration status. Local-authority figures are a smoothed average. Scotland and Northern Ireland sit in the national index but the scatter here is England and Wales local authorities, next to the rent map.",
             "Census overcrowding is the bedroom standard on Census Day 2021: occupancy rating of −1 or less. Households, not people. Country of birth of household members is not visa status and not people here illegally. A mixed household has both UK-born and born-abroad members, including UK-born children.",
         ],
         "association": {
@@ -1320,6 +1432,10 @@ def harmonize() -> dict:
                 "ho_resource_del",
                 "ho_asylum_supported",
                 "ho_asylum_hotels",
+                "ho_asylum_claims",
+                "ho_asylum_decisions",
+                "ho_asylum_protection",
+                "ho_asylum_backlog",
                 "ho_returns_total",
                 "ho_returns_enforced",
                 "ho_returns_fno",
@@ -1342,6 +1458,8 @@ def harmonize() -> dict:
                 "ho_hum_ukraine_out",
                 "ho_hum_bno_out",
                 "ho_hum_extensions",
+                "ho_settlement_grants",
+                "ho_citizenship_grants",
                 "ltim_net",
             ],
             "benefits_row_ids": [
@@ -1378,6 +1496,7 @@ def harmonize() -> dict:
                 "mhclg_homeless_duty",
                 "mhclg_waiting_households",
                 "ons_pipr_rent",
+                "uk_hpi_england",
                 "core_lets_total",
                 "core_lets_uk",
                 "core_lets_eea",
@@ -1938,6 +2057,37 @@ def _local_areas(pfa_year: str) -> dict | None:
             ],
             "costly private rents",
         )
+    hpi_path = CANONICAL / "uk_hpi_lad.csv"
+    hpi_year = _latest_geo_year(hpi_path, "uk_hpi_england")
+    if hpi_year:
+        hpi_n, hpi_names = _sum_geo(hpi_path, "uk_hpi_england", hpi_year)
+        areas = []
+        for code, n in hpi_n.items():
+            if not LAD_EW.match(code):
+                continue
+            areas.append(
+                {
+                    "name": hpi_names.get(code) or people_names.get(code) or code,
+                    "code": code,
+                    "y": int(round(n)),
+                    "pct_born_outside_uk_2021": pct_abroad(code),
+                }
+            )
+        local["hpi"] = scatter(
+            areas,
+            hpi_year,
+            "Local authority, England and Wales",
+            "Average house price",
+            "£",
+            "Each point is a local authority in England and Wales in March. Vertical is the UK House Price Index average price of homes that sold. That is a market price, not who bought, not private rents, and not immigration status. Local-authority figures are smoothed. Scotland and Northern Ireland are left off this scatter.",
+            "That is a pattern of places, not who bought, and not immigration status. London sits under this.",
+            [
+                {"key": "name", "label": "Local authority"},
+                {"key": "y", "label": "£"},
+                {"key": "pct_born_outside_uk_2021", "label": "Born outside UK, 2021"},
+            ],
+            "costly house prices",
+        )
     if csp_lookup_path.exists() and crime_path.exists():
         csp_rows = _load(csp_lookup_path)
         by_csp_code = {row["csp_code"]: row for row in csp_rows if row.get("csp_code")}
@@ -2138,7 +2288,8 @@ def _qty(value, unit: str) -> str:
         return "—"
     if unit.startswith("£"):
         rest = unit[1:].strip()
-        return f"£{value} {rest}".rstrip() if rest else f"£{value}"
+        n = f"{int(round(value)):,}" if isinstance(value, (int, float)) else value
+        return f"£{n} {rest}".rstrip() if rest else f"£{n}"
     return f"{value} {unit}"
 
 
@@ -2218,6 +2369,11 @@ def _question(
     lets_share_mig = pairs.get("lets_other_share_vs_migration") or {}
     wait_mig = pairs.get("wait_vs_migration") or {}
     rent_mig = pairs.get("rent_vs_migration") or {}
+    hpi_mig = pairs.get("hpi_vs_migration") or {}
+    settlement_mig = pairs.get("settlement_vs_migration") or {}
+    citizenship_mig = pairs.get("citizenship_vs_migration") or {}
+    claims_mig = pairs.get("asylum_claims_vs_migration") or {}
+    claims_det = pairs.get("asylum_claims_vs_detections") or {}
     tnl_refugee_mig = pairs.get("tnl_refugee_vs_migration") or {}
     tnl_total_mig = pairs.get("tnl_total_vs_migration") or {}
     crime_place = ((places or {}).get("crime") or {}).get("association") or {}
@@ -2231,6 +2387,7 @@ def _question(
     ta_place = (local.get("ta") or {}).get("association") or {}
     wait_place = (local.get("wait") or {}).get("association") or {}
     rent_place = (local.get("rent") or {}).get("association") or {}
+    hpi_place = (local.get("hpi") or {}).get("association") or {}
     grant_place = (local.get("grants") or {}).get("association") or {}
     crime_degree, crime_tone = _place_degree(crime_place)
     csa_degree, csa_tone = _place_degree(csa_place)
@@ -2241,6 +2398,7 @@ def _question(
     ta_lad_degree, ta_lad_tone = _place_degree(ta_place)
     wait_lad_degree, wait_lad_tone = _place_degree(wait_place)
     rent_lad_degree, rent_lad_tone = _place_degree(rent_place)
+    hpi_lad_degree, hpi_lad_tone = _place_degree(hpi_place)
     grant_lad_degree, grant_lad_tone = _place_degree(grant_place)
     eal_r = eal_place.get("pearson")
     if eal_r is None:
@@ -2280,6 +2438,11 @@ def _question(
     duty_pat = {row["id"]: row for row in (by_pattern.get("homeless_duty") or {}).get("rows") or []}
     wait_pat = {row["id"]: row for row in (by_pattern.get("waiting_list") or {}).get("rows") or []}
     rent_pat = {row["id"]: row for row in (by_pattern.get("private_rents") or {}).get("rows") or []}
+    hpi_pat = {row["id"]: row for row in (by_pattern.get("house_prices") or {}).get("rows") or []}
+    settlement_pat = {row["id"]: row for row in (by_pattern.get("settlement_grants") or {}).get("rows") or []}
+    citizenship_pat = {row["id"]: row for row in (by_pattern.get("citizenship_grants") or {}).get("rows") or []}
+    claims_pat = {row["id"]: row for row in (by_pattern.get("asylum_claims_flow") or {}).get("rows") or []}
+    backlog_pat = {row["id"]: row for row in (by_pattern.get("asylum_backlog_stock") or {}).get("rows") or []}
     tnl_pat = {row["id"]: row for row in (by_pattern.get("tnl_grants") or {}).get("rows") or []}
     by_id = {row["id"]: row for row in series_out}
 
@@ -2353,6 +2516,14 @@ def _question(
     refugee_work = work_snap.get("refugee") or {}
     supported = latest("ho_asylum_supported")
     hotels = latest("ho_asylum_hotels")
+    asylum_claims = latest("ho_asylum_claims")
+    asylum_decisions = latest("ho_asylum_decisions")
+    asylum_protection = latest("ho_asylum_protection")
+    asylum_backlog = latest("ho_asylum_backlog")
+    settlement = latest("ho_settlement_grants")
+    settlement_2021 = at_year("ho_settlement_grants", "2021")
+    citizenship = latest("ho_citizenship_grants")
+    citizenship_2013 = at_year("ho_citizenship_grants", "2013")
     detections = latest("ho_illegal_entry")
     returns_total = latest("ho_returns_total")
     returns_enforced = latest("ho_returns_enforced")
@@ -2400,6 +2571,8 @@ def _question(
     wait_2019 = at_year("mhclg_waiting_households", "2019")
     rent_hh = latest("ons_pipr_rent")
     rent_2015 = at_year("ons_pipr_rent", "2015")
+    hpi_hh = latest("uk_hpi_england")
+    hpi_2015 = at_year("uk_hpi_england", "2015")
     birth_snap = (snapshots or {}).get("overcrowd_birth") or {}
     birth_groups = {row["id"]: row for row in birth_snap.get("groups") or []}
     uk_crowd = birth_groups.get("uk") or {}
@@ -2637,13 +2810,15 @@ def _question(
             "Returns from the UK are a real outflow, not the stock of people here without permission. "
             "Foreign national offender returns are a nationality-and-conviction count, not who offended in the community. "
             "The detention estate at 31 March is a small stock next to the year’s flow of people entering detention. "
+            "Asylum claims, initial decisions and the 31 March backlog are a different object from support and hotels; they do not by themselves change that bill. "
             "These tables do not give a total for ‘immigrants’ across housing, the NHS and benefits, "
             "and they do not give a spend figure for people here illegally. "
             "State benefits are a later domain. What public money can count is named below."
         ),
         "scope": (
             "This chapter is public money. Home Office outturn is financial years ending March. "
-            "Asylum support is a 31 March stock. Returns are a year-ending-March flow from inside the UK. "
+            "Asylum support is a 31 March stock. Asylum claims and initial decisions are a year-ending-March flow; the backlog is a 31 March stock of cases waiting. "
+            "Returns are a year-ending-March flow from inside the UK. "
             "Foreign national offender returns include port refusals as well as enforced and voluntary, so they are not a slice of that inside-UK total. "
             "Detention is a 31 March stock; people entering detention are a separate flow. "
             "State benefits — Universal Credit people and the DWP bill — are the next domain. "
@@ -2652,6 +2827,7 @@ def _question(
         "layers": [
             {"id": "spend", "label": "Home Office spend", "href": "#public-money-spend"},
             {"id": "housing", "label": "Asylum housing", "href": "#asylum-housing"},
+            {"id": "claims", "label": "Asylum claims", "href": "#asylum-claims"},
             {"id": "returns", "label": "Returns and detention", "href": "#returns-detention"},
             {"id": "fno", "label": "Foreign offenders", "href": "#returns-fno"},
             {"id": "benefits", "label": "Benefits", "href": "#benefits-caseload"},
@@ -2665,6 +2841,18 @@ def _question(
             {
                 "term": "Asylum support",
                 "text": "People the Home Office is housing or giving subsistence to at 31 March, under Section 95, 98 or 4. A headcount, not a pound total. Not council housing.",
+            },
+            {
+                "term": "Asylum claim",
+                "text": "A person raising an asylum claim in the year ending March, main applicant or dependant. A flow of applications, not people in hotels, not the support bill, and not the 31 March backlog.",
+            },
+            {
+                "term": "Initial decision",
+                "text": "The Home Office’s first decision on an asylum claim in the year. Protection grants are the grant-of-protection slice. Not the backlog stock, and not a hotel count.",
+            },
+            {
+                "term": "Asylum backlog",
+                "text": "Cases awaiting an initial decision or further review on 31 March. A stock that day, not that year’s claims, not hotel occupancy, and not people on support.",
             },
             {
                 "term": "Return from the UK",
@@ -2776,6 +2964,75 @@ def _question(
                 ),
                 "degree": "Related objects, not the same bill",
                 "tone": "info",
+            },
+            {
+                "id": "asylum_claims_object",
+                "group": "Asylum claims",
+                "nest": 0,
+                "claim": "Asylum claims are the same as hotels and the support bill",
+                "finding": (
+                    (
+                        f"In {asylum_claims[0]}, {people(asylum_claims[1])} people claimed asylum"
+                        if asylum_claims
+                        else "Asylum claims are a flow of people raising a claim"
+                    )
+                    + (
+                        f". Initial decisions that year: {people(asylum_decisions[1])}"
+                        if asylum_decisions and asylum_claims and asylum_decisions[0] == asylum_claims[0]
+                        else (
+                            f". Latest initial decisions {asylum_decisions[0]}: {people(asylum_decisions[1])}"
+                            if asylum_decisions
+                            else ""
+                        )
+                    )
+                    + (
+                        f", of which {people(asylum_protection[1])} granted protection"
+                        if asylum_protection and asylum_decisions and asylum_protection[0] == asylum_decisions[0]
+                        else ""
+                    )
+                    + ". "
+                    + f"From 2013, claims {pct('ho_asylum_claims', claims_pat)}; "
+                    + f"initial decisions {pct('ho_asylum_decisions', claims_pat)}; "
+                    + f"protection grants {pct('ho_asylum_protection', claims_pat)}. "
+                    "That is applications and first decisions, not people in hotels, not the ASRA pound total, and not the 31 March backlog."
+                ),
+                "degree": "Related objects, not the same bill",
+                "tone": "info",
+            },
+            {
+                "id": "asylum_backlog_object",
+                "group": "Asylum claims",
+                "nest": 0,
+                "claim": "The backlog is this year’s claims, and it is the hotel stock",
+                "finding": (
+                    (
+                        f"On 31 March {asylum_backlog[0]}, {people(asylum_backlog[1])} cases were awaiting an initial decision or further review"
+                        if asylum_backlog
+                        else "The asylum backlog is a 31 March stock of cases waiting"
+                    )
+                    + ". "
+                    + f"From 2013, that stock {pct('ho_asylum_backlog', backlog_pat)}. "
+                    "A leftover of cases is not that year’s claims flow, not hotel occupancy, and not people on support."
+                ),
+                "degree": "A 31 March leftover, not hotels",
+                "tone": "info",
+            },
+            {
+                "id": "asylum_claims_lock",
+                "group": "Asylum claims",
+                "nest": 0,
+                "claim": "Net migration is what fills asylum claims year to year",
+                "finding": (
+                    f"Asylum claims and net migration: {_yoy_plain(claims_mig.get('yoy_r'))}. "
+                    f"Claims and detected illegal entry: {_yoy_plain(claims_det.get('yoy_r'))}. "
+                    "Some people who claim asylum were detected on arrival; some first entered on a visa. Matching wiggles would still not mean the same people."
+                ),
+                "degree": (
+                    "The rises and falls tend to go together — still not a cause"
+                    if (claims_mig.get("yoy_r") or 0) >= 0.2
+                    else "The numbers don't lock claims to net migration"
+                ),
+                "tone": "info" if (claims_mig.get("yoy_r") or 0) >= 0.2 else "success",
             },
             {
                 "id": "not_removed",
@@ -3013,12 +3270,14 @@ def _question(
             "Study visa grants spiked then fell; family is the smaller work-study-family route. "
             "Safe and legal humanitarian offers from outside the UK peaked with Ukraine and Hong Kong, then fell; "
             "the 2026 humanitarian headline is mostly extensions for people already here. "
+            "Settlement and citizenship grants are later permissions — indefinite leave, then British citizenship — not this year’s arrivals. "
             "These tables do not count illegal working, and they do not give a wage series by immigration status."
         ),
         "scope": (
             "This chapter is work and wages. PAYE jobs and median pay are March snapshots, United Kingdom. "
             "Average weekly earnings are Great Britain. Work, study and family visas are UK entry-clearance grants, year ending March. "
             "Safe and legal humanitarian routes split out-of-country grants and resettlement arrivals from in-country extensions. "
+            "Settlement is grants of indefinite leave; citizenship is grants of British citizenship. Both are flows of permissions, not stocks of people living here. "
             "A grant is a permission, not a person living here. Nationality at National Insurance registration is not immigration status."
         ),
         "layers": [
@@ -3027,6 +3286,7 @@ def _question(
             {"id": "visas", "label": "Work visas", "href": "#work-visas"},
             {"id": "routes", "label": "Study and family", "href": "#work-routes"},
             {"id": "hum", "label": "Safe and legal", "href": "#work-hum"},
+            {"id": "status", "label": "Settlement and citizenship", "href": "#work-status"},
             {"id": "illegal-work", "label": "Illegal working", "href": "#work-illegal"},
         ],
         "glossary": [
@@ -3061,6 +3321,14 @@ def _question(
             {
                 "term": "Humanitarian extension",
                 "text": "Further leave granted in the UK to people already here, on Ukraine schemes or the BN(O) route. Ukraine Permission Extension in 2025–26 is the large object. Not arrivals.",
+            },
+            {
+                "term": "Settlement",
+                "text": "A Home Office grant of indefinite leave to remain in the year ending March. Main applicants, dependants, and the residual ‘All’ type. Not EU Settlement Scheme status, not citizenship, not this year’s arrivals, and not a stock of people living here.",
+            },
+            {
+                "term": "Citizenship grant",
+                "text": "A grant of British citizenship — naturalisation or registration — in the year ending March. A flow of grants, not a stock of citizens, and not settlement.",
             },
         ],
         "claims": [
@@ -3239,6 +3507,69 @@ def _question(
                 ),
                 "degree": "Related objects, not the same inflow",
                 "tone": "info",
+            },
+            {
+                "id": "settlement_object",
+                "group": "Settlement and citizenship",
+                "nest": 0,
+                "claim": "Settlement grants are this year’s arrivals taking jobs",
+                "finding": (
+                    (
+                        f"In {settlement[0]}, {people(settlement[1])} people were granted settlement"
+                        if settlement
+                        else "Settlement grants are a flow of indefinite leave"
+                    )
+                    + (
+                        f", from {people(settlement_2021)} in 2021"
+                        if settlement_2021 is not None
+                        else ""
+                    )
+                    + ". "
+                    + f"From 2021, that flow {pct('ho_settlement_grants', settlement_pat)}. "
+                    "That is indefinite leave to remain, not EU Settlement Scheme status, not citizenship, not this year’s arrivals, and not a count of people in jobs."
+                ),
+                "degree": "A later permission, not arrivals",
+                "tone": "info",
+            },
+            {
+                "id": "citizenship_object",
+                "group": "Settlement and citizenship",
+                "nest": 0,
+                "claim": "Citizenship grants are a count of immigrants living here",
+                "finding": (
+                    (
+                        f"In {citizenship[0]}, {people(citizenship[1])} people were granted British citizenship"
+                        if citizenship
+                        else "Citizenship grants are a flow of naturalisation and registration"
+                    )
+                    + (
+                        f", from {people(citizenship_2013)} in 2013"
+                        if citizenship_2013 is not None
+                        else ""
+                    )
+                    + ". "
+                    + f"From 2013, that flow {pct('ho_citizenship_grants', citizenship_pat)}. "
+                    "A grant of citizenship is not a stock of citizens, not settlement, and not this year’s net migration."
+                ),
+                "degree": "A flow of grants, not a stock",
+                "tone": "info",
+            },
+            {
+                "id": "settlement_lock",
+                "group": "Settlement and citizenship",
+                "nest": 0,
+                "claim": "Net migration is what fills settlement and citizenship grants year to year",
+                "finding": (
+                    f"Settlement grants and net migration: {_yoy_plain(settlement_mig.get('yoy_r'))}. "
+                    f"Citizenship grants and net migration: {_yoy_plain(citizenship_mig.get('yoy_r'))}. "
+                    "These are later permissions. Matching wiggles would still not mean the same people."
+                ),
+                "degree": (
+                    "The rises and falls tend to go together — still not a cause"
+                    if (settlement_mig.get("yoy_r") or 0) >= 0.2
+                    else "The numbers don't lock these grants to net migration"
+                ),
+                "tone": "info" if (settlement_mig.get("yoy_r") or 0) >= 0.2 else "success",
             },
             {
                 "id": "illegal_jobs",
@@ -3669,6 +4000,12 @@ def _question(
                 else "Private rents in England climbed. "
             )
             + "That is a market price, not who pays. "
+            + (
+                f"Average house price in England was £{people(hpi_hh[1])} in {hpi_hh[0]}. "
+                if hpi_hh
+                else "England house prices climbed. "
+            )
+            + "That is sold-home prices, not rents, not waiting lists, and not who bought. "
             "Census overcrowding is higher in places with more people born abroad, and higher still in mixed-birth households. "
             "Country of birth is not immigration status. Nationality of a new tenant is not people here illegally. "
             "These tables do not count people here illegally in housing."
@@ -3679,6 +4016,7 @@ def _question(
             "Housing waiting lists are households on local authority registers at 31 March (1 April for years to 2018). "
             "New social lettings are a financial-year flow of tenancies, by nationality of the lead tenant. "
             "Private rents are the ONS Price Index of Private Rents in March, England, for the stock of tenancies. "
+            "House prices are the UK House Price Index for England in March: homes that sold. "
             "Census overcrowding is the bedroom standard on 21 March 2021. "
             "Asylum hotels stay in Public money."
         ),
@@ -3687,6 +4025,7 @@ def _question(
             {"id": "lets", "label": "New social lettings", "href": "#housing-lets"},
             {"id": "wait", "label": "Waiting lists", "href": "#housing-wait"},
             {"id": "rent", "label": "Private rents", "href": "#housing-rent"},
+            {"id": "prices", "label": "House prices", "href": "#housing-hpi"},
             {"id": "overcrowd", "label": "Overcrowding", "href": "#housing-overcrowd"},
             {"id": "birth", "label": "Who lives crowded", "href": "#housing-birth"},
             {"id": "gap", "label": "What is missing", "href": "#housing-gap"},
@@ -3723,6 +4062,10 @@ def _question(
             {
                 "term": "Private rent",
                 "text": "ONS Price Index of Private Rents, average monthly rent in March. England for the national line; local authorities in England and Wales on the scatter. New and existing tenancies, not advertised-only. Not who pays, not visa status, and not Scotland or Northern Ireland.",
+            },
+            {
+                "term": "House price",
+                "text": "UK House Price Index average price in March. England for the national line; local authorities in England and Wales on the scatter. Homes that sold, not asking prices, not rents, not who bought, and not immigration status. Local-authority figures are smoothed.",
             },
         ],
         "claims": [
@@ -3919,6 +4262,53 @@ def _question(
                 "tone": rent_lad_tone,
             },
             {
+                "id": "hpi_rise",
+                "group": "House prices",
+                "nest": 0,
+                "claim": "Immigration has driven up house prices",
+                "finding": (
+                    f"Average house price in England was £{people(hpi_hh[1]) if hpi_hh else '—'} in {hpi_hh[0] if hpi_hh else '—'}"
+                    f"{f', from £{people(hpi_2015)} in 2015' if hpi_2015 is not None else ''}. "
+                    f"From 2015, that price {pct('uk_hpi_england', hpi_pat)}. "
+                    "This is the UK House Price Index in March: a sold-home average, not asking prices, not rents, and not who bought. "
+                    "It is not immigration status."
+                ),
+                "degree": "The leftover is real",
+                "tone": "info",
+            },
+            {
+                "id": "hpi_lock",
+                "group": "House prices",
+                "nest": 0,
+                "claim": "Net migration is what pushes house prices up year to year",
+                "finding": (
+                    f"House prices and net migration: {_yoy_plain(hpi_mig.get('yoy_r'))}. "
+                    "A long climb in sold-home prices can sit in the same years as high net migration without the year-to-year changes matching. "
+                    "That is still not a cause, and the object is still a market price, not who bought."
+                ),
+                "degree": (
+                    "The rises and falls tend to go together — still not a cause"
+                    if (hpi_mig.get("yoy_r") or 0) >= 0.2
+                    else "The numbers don't lock this to immigration"
+                ),
+                "tone": "info" if (hpi_mig.get("yoy_r") or 0) >= 0.2 else "success",
+            },
+            {
+                "id": "places_hpi",
+                "group": "House prices",
+                "nest": 0,
+                "claim": "Councils with more people born abroad have higher house prices because of immigration",
+                "finding": _place_finding(
+                    hpi_place,
+                    "costly house prices",
+                    grain="local authorities in England and Wales",
+                    unit="£",
+                )
+                + " London sits under this. Country of birth is not who bought.",
+                "degree": hpi_lad_degree,
+                "tone": hpi_lad_tone,
+            },
+            {
                 "id": "places_ta",
                 "group": "Temporary accommodation",
                 "nest": 0,
@@ -3983,9 +4373,10 @@ def _question(
                 "nest": 0,
                 "claim": "This is the housing taken by people here illegally",
                 "finding": (
-                    "These files do not split temporary accommodation, waiting lists, private rents or overcrowding by immigration status. "
+                    "These files do not split temporary accommodation, waiting lists, private rents, house prices or overcrowding by immigration status. "
                     "They do not count people here illegally in housing. "
                     "Private rents are a market price, not who pays. "
+                    "House prices are sold-home prices, not who bought. "
                     "Social lettings by nationality of the lead tenant are above: new lets, not the stock. "
                     "Waiting lists are households on a register, not unique need. "
                     "Asylum hotels are Home Office support, in Public money, not council housing."
@@ -4212,7 +4603,7 @@ def _question(
                 "tone": "warning",
                 "text": (
                     "Councils with more people born abroad have more households in temporary accommodation, "
-                    "more households on waiting lists, higher private rents, and more overcrowding. "
+                    "more households on waiting lists, higher private rents, higher house prices, and more overcrowding. "
                     "That is a place pattern, not a cause, and not immigration status."
                 ),
             },

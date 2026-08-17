@@ -30,6 +30,10 @@ from .extract import (
     extract_safe_legal,
     extract_waiting_lists,
     extract_pipr,
+    extract_asylum_claims,
+    extract_settlement,
+    extract_citizenship,
+    extract_hpi,
 )
 from .extract_places import extract_places
 from .harmonize import harmonize
@@ -63,6 +67,10 @@ def _extract() -> None:
     extract_safe_legal()
     extract_waiting_lists()
     extract_pipr()
+    extract_asylum_claims()
+    extract_settlement()
+    extract_citizenship()
+    extract_hpi()
 
 
 def main() -> None:
@@ -112,6 +120,11 @@ def main() -> None:
             "mhclg-core-tenants-2024-25.ods",
             "mhclg-live-table-600.ods",
             "ons-pipr-monthly.xlsx",
+            "uk-hpi-full.csv",
+            "asylum-claims-datasets-mar-2026.xlsx",
+            "asylum-claims-awaiting-decision-datasets-mar-2026.xlsx",
+            "settlement-datasets-mar-2026.xlsx",
+            "citizenship-datasets-mar-2026.xlsx",
             "ho-returns-datasets-mar-2026.xlsx",
             "ho-detention-datasets-mar-2026.xlsx",
             "ho-safe-legal-routes-mar-2026.ods",

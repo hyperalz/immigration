@@ -206,6 +206,42 @@ sources:
       force areas. Quarters are summed April–March so the clock matches crime.
       Visitor and transit grants are excluded from the plotted series.
 
+  - id: ho_settlement
+    status: active
+    title: Settlement detailed datasets (Se_D02)
+    publisher: Home Office
+    geography: UK
+    time_grain: year_ending_march
+    landing_page: https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables
+    content_api: https://www.gov.uk/api/content/government/statistical-data-sets/immigration-system-statistics-data-tables
+    attachment_title_contains: Settlement detailed datasets
+    known_url: https://assets.publishing.service.gov.uk/media/6a29298fdb0592d809052b8d/settlement-datasets-mar-2026.xlsx
+    local_name: settlement-datasets-mar-2026.xlsx
+    licence: Open Government Licence v3.0
+    role: context
+    notes: >
+      Grants of settlement (indefinite leave to remain) by quarter, summed
+      April–March. Main applicants, dependants, and the residual ‘All’ type
+      are added; that is people granted ILR, not EU Settlement Scheme status,
+      not citizenship, and not a stock of people living here.
+
+  - id: ho_citizenship
+    status: active
+    title: Citizenship detailed datasets (Cit_D02)
+    publisher: Home Office
+    geography: UK
+    time_grain: year_ending_march
+    landing_page: https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables
+    content_api: https://www.gov.uk/api/content/government/statistical-data-sets/immigration-system-statistics-data-tables
+    attachment_title_contains: Citizenship detailed datasets
+    known_url: https://assets.publishing.service.gov.uk/media/6a2927cd3b15d05a7ce3200a/citizenship-datasets-mar-2026.xlsx
+    local_name: citizenship-datasets-mar-2026.xlsx
+    licence: Open Government Licence v3.0
+    role: context
+    notes: >
+      Grants of British citizenship, naturalisation and registration, summed
+      April–March. A flow of grants, not a stock of citizens, and not settlement.
+
   - id: ho_migrant_journey
     status: queued
     title: Migrant journey — visa status changes through to settlement
@@ -332,6 +368,43 @@ sources:
       registered address. Not a pound spend, not council housing, and not the
       stock of people here without permission. Some older GSS codes are recoded
       to April 2025 authorities before the Census join.
+
+  - id: ho_asylum_claims
+    status: active
+    title: Asylum claims and initial decisions detailed datasets (Asy_D01, Asy_D02)
+    publisher: Home Office
+    geography: UK
+    time_grain: year_ending_march
+    landing_page: https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables
+    content_api: https://www.gov.uk/api/content/government/statistical-data-sets/immigration-system-statistics-data-tables
+    attachment_title_contains: Asylum claims and initial decisions detailed datasets
+    known_url: https://assets.publishing.service.gov.uk/media/6a05df9d97000cb6073e4e25/asylum-claims-datasets-mar-2026.xlsx
+    local_name: asylum-claims-datasets-mar-2026.xlsx
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Asy_D01 is people claiming asylum (main applicants and dependants) in the
+      year ending March. Asy_D02 is initial decisions in that year, including
+      grants of protection. Claims and decisions are different flows. Neither
+      is people on support, hotels, or the stock awaiting a decision.
+
+  - id: ho_asylum_backlog
+    status: active
+    title: Asylum claims awaiting a decision detailed datasets (Asy_D03)
+    publisher: Home Office
+    geography: UK
+    time_grain: 31_march_stock
+    landing_page: https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables
+    content_api: https://www.gov.uk/api/content/government/statistical-data-sets/immigration-system-statistics-data-tables
+    attachment_title_contains: Asylum claims awaiting a decision detailed datasets
+    known_url: https://assets.publishing.service.gov.uk/media/6a05df3d5f39105e0848a2be/asylum-claims-awaiting-decision-datasets-mar-2026.xlsx
+    local_name: asylum-claims-awaiting-decision-datasets-mar-2026.xlsx
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Claims awaiting an initial decision or further review at 31 March. A
+      stock, not the year’s flow of new claims, and not people on asylum
+      support.
 
   - id: ho_ara_core
     status: active
@@ -823,6 +896,25 @@ sources:
       England and Wales only — Scotland and Northern Ireland are mostly
       advertised lets and are left off. This is not who pays the rent, not visa
       status, and not people here illegally.
+
+  - id: uk_hpi
+    status: active
+    title: UK House Price Index, monthly average price
+    publisher: HM Land Registry / Office for National Statistics
+    geography: England / LAD
+    time_grain: march_snapshot
+    landing_page: https://www.gov.uk/government/statistical-data-sets/uk-house-price-index-data-downloads-march-2026
+    known_url: https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/UK-HPI-full-file-2026-03.csv
+    local_name: uk-hpi-full.csv
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Accredited official statistics. Take the March average price so the clock
+      matches year ending March. England is the national line. Local authorities
+      in England and Wales sit beside Census 2021 share born abroad. Below
+      region, published prices are a three-month moving average. This is a
+      market price of homes that sold, not who bought, not visa status, and not
+      private rents.
 
   - id: census_ts052
     status: active

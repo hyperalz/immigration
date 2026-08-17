@@ -19,7 +19,7 @@ function fmtValue(row, i) {
   const text = fmt(n);
   if ((row.unit || "").startsWith("percent")) return `${text}%`;
   if (row.unit === "gbp_million") return `£${text}m`;
-  if (row.unit === "gbp_week" || row.unit === "gbp_month") return `£${text}`;
+  if (row.unit === "gbp" || row.unit === "gbp_week" || row.unit === "gbp_month") return `£${text}`;
   return text;
 }
 
@@ -51,13 +51,13 @@ function chapterOf(q, domain) {
 function domainFromHash(q) {
   const hash = (location.hash || "").replace("#", "");
   if (!hash || hash === "brief" || hash === "answer") return "overview";
-  const money = ["public-money-spend", "asylum-housing", "returns-detention", "returns-fno", "public-money-benefits", "nhs-spend", "public-money"];
+  const money = ["public-money-spend", "asylum-housing", "asylum-claims", "returns-detention", "returns-fno", "public-money-benefits", "nhs-spend", "public-money"];
   const crime = ["crime-overall", "sexual-abuse", "child-sexual-abuse"];
-  const work = ["work-jobs", "work-wages", "work-visas", "work-routes", "work-hum", "work-illegal"];
+  const work = ["work-jobs", "work-wages", "work-visas", "work-routes", "work-hum", "work-status", "work-illegal"];
   const benefits = ["benefits-caseload", "benefits-work", "benefits-spend", "benefits-nrpf", "benefits"];
   const schools = ["schools-language", "schools-places", "schools-exams", "schools-gap", "schools"];
   const cohesion = ["cohesion-belonging", "cohesion-backgrounds", "cohesion-trust", "cohesion-gap", "cohesion"];
-  const housing = ["housing-ta", "housing-lets", "housing-wait", "housing-rent", "housing-overcrowd", "housing-birth", "housing-gap", "housing"];
+  const housing = ["housing-ta", "housing-lets", "housing-wait", "housing-rent", "housing-hpi", "housing-overcrowd", "housing-birth", "housing-gap", "housing"];
   const grants = ["grants-lottery", "grants-places", "grants-gap", "grants"];
   if (money.includes(hash)) return "money";
   if (crime.includes(hash)) return "crime";
@@ -521,7 +521,7 @@ function fmtAmount(unit, n) {
   if (n == null || Number.isNaN(n)) return "—";
   if ((unit || "").startsWith("percent")) return `${fmt(n)}%`;
   if (unit === "gbp_million") return `£${fmt(n)}m`;
-  if (unit === "gbp_week" || unit === "gbp_month") return `£${fmt(n)}`;
+  if (unit === "gbp" || unit === "gbp_week" || unit === "gbp_month") return `£${fmt(n)}`;
   return fmt(n);
 }
 
@@ -693,7 +693,8 @@ function drawLocal(data, localKey, prefix) {
       if (v == null) return "—";
       if (unit.startsWith("£")) {
         const rest = unit.slice(1).trim();
-        return rest ? `£${v} ${rest}` : `£${v}`;
+        const n = fmt(v);
+        return rest ? `£${n} ${rest}` : `£${n}`;
       }
       return String(v);
     };
@@ -721,6 +722,7 @@ function drawLocal(data, localKey, prefix) {
       let text = raw == null ? "—" : raw;
       if (c.key === "pct_born_outside_uk_2021" && raw != null) text = `${raw}%`;
       else if (c.key === "y" && layer.y_label && layer.y_label.includes("%") && raw != null) text = String(raw);
+      else if (c.key === "y" && layer.y_label && layer.y_label.startsWith("£") && raw != null) text = fmt(raw);
       else if (c.key === "n" || c.key === "population" || c.key === "pounds") text = fmt(raw);
       const cls = c.key === "name" ? "" : " class=\"num\"";
       return `<td${cls}>${text}</td>`;
@@ -784,7 +786,7 @@ function drawScatter(layer, year, prefix) {
       if (!readout) return;
       const pct = area.pct_born_outside_uk_2021;
       readout.textContent =
-        `${year} · ${area.name}: ${layer.y_label} ${area.y}` +
+        `${year} · ${area.name}: ${layer.y_label} ${fmt(area.y)}` +
         (area.n != null ? `; count ${fmt(area.n)}` : "") +
         `. ${pct}% of usual residents were born outside the UK on Census Day 2021.`;
     });
@@ -889,6 +891,7 @@ async function main() {
   drawPatterns(data, "patterns-csa", "csa");
   drawPatterns(data, "patterns-spend", "spend");
   drawPatterns(data, "patterns-housing", "housing");
+  drawPatterns(data, "patterns-claims", "claims");
   drawPatterns(data, "patterns-returns", "returns");
   drawPatterns(data, "patterns-fno", "fno");
   drawPatterns(data, "patterns-detention", "detention");
@@ -899,6 +902,7 @@ async function main() {
   drawPatterns(data, "patterns-visas", "visas");
   drawPatterns(data, "patterns-routes", "routes");
   drawPatterns(data, "patterns-hum", "hum");
+  drawPatterns(data, "patterns-status", "status");
   drawPatterns(data, "patterns-language", "language");
   drawPatterns(data, "patterns-capacity", "capacity");
   drawPatterns(data, "patterns-exams", "exams");
@@ -910,6 +914,7 @@ async function main() {
   drawPatterns(data, "patterns-lets", "lets");
   drawPatterns(data, "patterns-wait", "wait");
   drawPatterns(data, "patterns-rent", "rent");
+  drawPatterns(data, "patterns-prices", "prices");
   drawPatterns(data, "patterns-lottery", "lottery");
   drawPlaces(data, "crime");
   drawPlaces(data, "csa");
@@ -921,6 +926,7 @@ async function main() {
   drawLocal(data, "ta");
   drawLocal(data, "wait");
   drawLocal(data, "rent");
+  drawLocal(data, "hpi");
   drawLocal(data, "grants");
   drawUcWork(data);
   drawBirthMix(data);
@@ -948,6 +954,10 @@ async function main() {
     hodel: "ho_resource_del",
     asylum: "ho_asylum_supported",
     hotels: "ho_asylum_hotels",
+    claims: "ho_asylum_claims",
+    decisions: "ho_asylum_decisions",
+    protection: "ho_asylum_protection",
+    backlog: "ho_asylum_backlog",
     "uc-cta": "uc_cta",
     "uc-other": "uc_not_cta",
     "uc-euss": "uc_euss",
@@ -974,6 +984,8 @@ async function main() {
     reunion: "ho_hum_reunion",
     "hum-ext": "ho_hum_extensions",
     upe: "ho_hum_upe",
+    settlement: "ho_settlement_grants",
+    citizenship: "ho_citizenship_grants",
     "eal-share": "dfe_eal_share",
     "eal-n": "dfe_eal_headcount",
     pupils: "dfe_pupils_total",
@@ -989,6 +1001,7 @@ async function main() {
     duty: "mhclg_homeless_duty",
     wait: "mhclg_waiting_households",
     rent: "ons_pipr_rent",
+    hpi: "uk_hpi_england",
     "lets-total": "core_lets_total",
     "lets-uk": "core_lets_uk",
     "lets-other": "core_lets_other",
@@ -1034,6 +1047,7 @@ async function main() {
     drawPatterns(data, "patterns-csa", "csa");
     drawPatterns(data, "patterns-spend", "spend");
     drawPatterns(data, "patterns-housing", "housing");
+    drawPatterns(data, "patterns-claims", "claims");
     drawPatterns(data, "patterns-returns", "returns");
     drawPatterns(data, "patterns-fno", "fno");
     drawPatterns(data, "patterns-detention", "detention");
@@ -1044,6 +1058,7 @@ async function main() {
     drawPatterns(data, "patterns-visas", "visas");
     drawPatterns(data, "patterns-routes", "routes");
     drawPatterns(data, "patterns-hum", "hum");
+    drawPatterns(data, "patterns-status", "status");
     drawPatterns(data, "patterns-language", "language");
     drawPatterns(data, "patterns-capacity", "capacity");
     drawPatterns(data, "patterns-exams", "exams");
@@ -1055,6 +1070,7 @@ async function main() {
     drawPatterns(data, "patterns-lets", "lets");
     drawPatterns(data, "patterns-wait", "wait");
     drawPatterns(data, "patterns-rent", "rent");
+    drawPatterns(data, "patterns-prices", "prices");
     drawPatterns(data, "patterns-lottery", "lottery");
     if (data.places) {
       if (data.places.crime) drawForceBars(data.places.crime, data.places.year, "crime");
@@ -1068,6 +1084,7 @@ async function main() {
         drawLocal(data, "ta");
         drawLocal(data, "wait");
         drawLocal(data, "rent");
+        drawLocal(data, "hpi");
         drawLocal(data, "grants");
       }
     }

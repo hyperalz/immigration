@@ -1,0 +1,7 @@
+series_id,period_label,ye_march,geo_code,geo_name,geo_type,value,unit,source_id
+ho_settlement_grants,YE Mar 2021,2021,K02000001,United Kingdom,country,95180,settlement_grants,ho_settlement
+ho_settlement_grants,YE Mar 2022,2022,K02000001,United Kingdom,country,113401,settlement_grants,ho_settlement
+ho_settlement_grants,YE Mar 2023,2023,K02000001,United Kingdom,country,124530,settlement_grants,ho_settlement
+ho_settlement_grants,YE Mar 2024,2024,K02000001,United Kingdom,country,127938,settlement_grants,ho_settlement
+ho_settlement_grants,YE Mar 2025,2025,K02000001,United Kingdom,country,170237,settlement_grants,ho_settlement
+ho_settlement_grants,YE Mar 2026,2026,K02000001,United Kingdom,country,152306,settlement_grants,ho_settlement

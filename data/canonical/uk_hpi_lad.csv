@@ -1,0 +1,318 @@
+series_id,period_label,ye_march,geo_code,geo_name,geo_type,value,unit,source_id
+uk_hpi_england,Mar 2026,2026,E07000223,Adur,lad,368910,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000032,Amber Valley,lad,231146,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000224,Arun,lad,320350,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000170,Ashfield,lad,188862,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000105,Ashford,lad,341710,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000200,Babergh,lad,329156,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000002,Barking and Dagenham,lad,360679,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000003,Barnet,lad,588293,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000038,Barnsley,lad,173847,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000066,Basildon,lad,355621,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000084,Basingstoke and Deane,lad,372276,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000171,Bassetlaw,lad,210587,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000022,Bath and North East Somerset,lad,405568,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000055,Bedford,lad,330076,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000004,Bexley,lad,410445,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000025,Birmingham,lad,233056,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000129,Blaby,lad,284733,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000008,Blackburn with Darwen,lad,155272,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000009,Blackpool,lad,135792,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000019,Blaenau Gwent,lad,137520,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000033,Bolsover,lad,184087,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000001,Bolton,lad,198292,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000136,Boston,lad,178644,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000058,Bournemouth Christchurch and Poole,lad,308248,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000036,Bracknell Forest,lad,390219,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000032,Bradford,lad,186734,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000067,Braintree,lad,321337,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000143,Breckland,lad,269164,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000005,Brent,lad,538452,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000068,Brentwood,lad,523441,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000013,Bridgend,lad,213319,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000043,Brighton and Hove,lad,403808,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000144,Broadland,lad,314366,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000006,Bromley,lad,518311,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000234,Bromsgrove,lad,328099,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000095,Broxbourne,lad,416886,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000172,Broxtowe,lad,252005,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000060,Buckinghamshire,lad,478219,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000117,Burnley,lad,128826,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000002,Bury,lad,236357,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000018,Caerphilly,lad,195082,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000033,Calderdale,lad,191696,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000008,Cambridge,lad,471532,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000007,Camden,lad,772336,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000192,Cannock Chase,lad,227197,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000106,Canterbury,lad,341331,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000015,Cardiff,lad,270928,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000010,Carmarthenshire,lad,198907,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000069,Castle Point,lad,367482,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000056,Central Bedfordshire,lad,357709,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000008,Ceredigion,lad,242870,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000130,Charnwood,lad,274038,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000070,Chelmsford,lad,375996,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000078,Cheltenham,lad,327380,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000177,Cherwell,lad,351051,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000049,Cheshire East,lad,298548,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000050,Cheshire West and Chester,lad,267724,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000034,Chesterfield,lad,202998,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000225,Chichester,lad,426958,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000118,Chorley,lad,213356,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000023,City of Bristol,lad,347715,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000015,City of Derby,lad,204149,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000010,City of Kingston upon Hull,lad,134719,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000001,City of London,lad,594961,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000018,City of Nottingham,lad,192397,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000031,City of Peterborough,lad,240475,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000026,City of Plymouth,lad,217381,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000033,City of Westminster,lad,844095,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000071,Colchester,lad,300327,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000003,Conwy,lad,212814,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000052,Cornwall,lad,275395,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000079,Cotswold,lad,406110,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000047,County Durham,lad,135767,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000026,Coventry,lad,219765,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000226,Crawley,lad,330955,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000008,Croydon,lad,388821,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000063,Cumberland,lad,169707,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000096,Dacorum,lad,461072,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000005,Darlington,lad,159815,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000107,Dartford,lad,341447,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000004,Denbighshire,lad,198570,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000035,Derbyshire Dales,lad,340861,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000017,Doncaster,lad,174216,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000059,Dorset,lad,328417,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000108,Dover,lad,276156,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000027,Dudley,lad,228620,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000009,Ealing,lad,566930,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000009,East Cambridgeshire,lad,341007,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000040,East Devon,lad,343042,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000085,East Hampshire,lad,437074,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000242,East Hertfordshire,lad,456251,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000137,East Lindsey,lad,216337,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000011,East Riding of Yorkshire,lad,218914,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000193,East Staffordshire,lad,230353,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000244,East Suffolk,lad,284973,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000061,Eastbourne,lad,255473,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000086,Eastleigh,lad,308958,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000207,Elmbridge,lad,759229,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000010,Enfield,lad,464044,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000072,Epping Forest,lad,520502,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000208,Epsom and Ewell,lad,552902,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000036,Erewash,lad,219197,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000041,Exeter,lad,286131,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000087,Fareham,lad,333822,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000010,Fenland,lad,229709,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000005,Flintshire,lad,210180,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000112,Folkestone and Hythe,lad,312914,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000080,Forest of Dean,lad,287663,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000119,Fylde,lad,223835,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000037,Gateshead,lad,155777,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000173,Gedling,lad,243072,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000081,Gloucester,lad,237968,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000088,Gosport,lad,237267,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000109,Gravesham,lad,340305,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000145,Great Yarmouth,lad,208098,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000011,Greenwich,lad,465960,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000209,Guildford,lad,525805,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000002,Gwynedd,lad,201202,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000012,Hackney,lad,611039,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000006,Halton,lad,199256,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000013,Hammersmith and Fulham,lad,730674,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000131,Harborough,lad,335553,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000014,Haringey,lad,646557,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000073,Harlow,lad,316293,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000015,Harrow,lad,530414,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000089,Hart,lad,478996,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000001,Hartlepool,lad,136532,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000062,Hastings,lad,236670,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000090,Havant,lad,316718,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000016,Havering,lad,441241,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000019,Herefordshire,lad,279786,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000098,Hertsmere,lad,564363,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000037,High Peak,lad,260754,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000017,Hillingdon,lad,470887,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000132,Hinckley and Bosworth,lad,268159,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000227,Horsham,lad,440938,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000018,Hounslow,lad,509325,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000011,Huntingdonshire,lad,308663,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000120,Hyndburn,lad,138706,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000202,Ipswich,lad,213736,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000001,Isle of Anglesey,lad,234538,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000046,Isle of Wight,lad,240291,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000019,Islington,lad,679463,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000020,Kensington and Chelsea,lad,1256680,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000146,King's Lynn and West Norfolk,lad,265887,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000021,Kingston upon Thames,lad,572759,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000034,Kirklees,lad,204191,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000011,Knowsley,lad,190657,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000022,Lambeth,lad,554128,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000121,Lancaster,lad,194114,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000035,Leeds,lad,244430,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000016,Leicester,lad,233480,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000063,Lewes,lad,364996,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000023,Lewisham,lad,489602,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000194,Lichfield,lad,335962,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000138,Lincoln,lad,185514,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000012,Liverpool,lad,181505,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000032,Luton,lad,278032,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000110,Maidstone,lad,365560,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000074,Maldon,lad,387071,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000235,Malvern Hills,lad,339600,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000003,Manchester,lad,248071,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000174,Mansfield,lad,184520,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000035,Medway,lad,297435,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000133,Melton,lad,291895,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000024,Merthyr Tydfil,lad,144874,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000024,Merton,lad,601401,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000042,Mid Devon,lad,289219,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000203,Mid Suffolk,lad,319488,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000228,Mid Sussex,lad,436223,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000002,Middlesbrough,lad,138207,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000042,Milton Keynes,lad,323611,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000210,Mole Valley,lad,562284,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000021,Monmouthshire,lad,322147,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000012,Neath Port Talbot,lad,160263,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000091,New Forest,lad,374236,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000175,Newark and Sherwood,lad,234728,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000021,Newcastle upon Tyne,lad,203273,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000195,Newcastle-under-Lyme,lad,199454,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000025,Newham,lad,384258,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000022,Newport,lad,230640,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000043,North Devon,lad,280339,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000038,North East Derbyshire,lad,240298,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000012,North East Lincolnshire,lad,147912,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000099,North Hertfordshire,lad,415597,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000139,North Kesteven,lad,245305,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000013,North Lincolnshire,lad,178222,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000147,North Norfolk,lad,292749,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000061,North Northamptonshire,lad,256625,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000024,North Somerset,lad,309123,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000022,North Tyneside,lad,193024,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000218,North Warwickshire,lad,258523,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000134,North West Leicestershire,lad,282463,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000065,North Yorkshire,lad,270845,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000057,Northumberland,lad,203249,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000148,Norwich,lad,225521,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000219,Nuneaton and Bedworth,lad,227965,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000135,Oadby and Wigston,lad,267880,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000004,Oldham,lad,209728,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000178,Oxford,lad,473994,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000009,Pembrokeshire,lad,218377,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000122,Pendle,lad,149487,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000044,Portsmouth,lad,249557,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000023,Powys,lad,236906,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000123,Preston,lad,188844,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000038,Reading,lad,349144,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000026,Redbridge,lad,500969,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000003,Redcar and Cleveland,lad,155659,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000236,Redditch,lad,242852,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000211,Reigate and Banstead,lad,485962,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000016,Rhondda Cynon Taf,lad,160647,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000124,Ribble Valley,lad,280368,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000027,Richmond upon Thames,lad,785897,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000005,Rochdale,lad,206368,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000075,Rochford,lad,409437,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000125,Rossendale,lad,190040,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000064,Rother,lad,339171,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000018,Rotherham,lad,190458,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000220,Rugby,lad,277918,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000212,Runnymede,lad,475272,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000176,Rushcliffe,lad,342817,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000092,Rushmoor,lad,312761,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000017,Rutland,lad,312870,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000006,Salford,lad,223846,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000028,Sandwell,lad,209906,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000014,Sefton,lad,219161,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000111,Sevenoaks,lad,533529,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000039,Sheffield,lad,222130,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000051,Shropshire,lad,276768,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000039,Slough,lad,343618,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000029,Solihull,lad,330181,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000066,Somerset,lad,278634,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000012,South Cambridgeshire,lad,430145,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000039,South Derbyshire,lad,252012,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000025,South Gloucestershire,lad,335951,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000044,South Hams,lad,346730,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000140,South Holland,lad,221231,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000141,South Kesteven,lad,252447,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000149,South Norfolk,lad,312006,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000179,South Oxfordshire,lad,473716,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000126,South Ribble,lad,213319,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000196,South Staffordshire,lad,307060,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000023,South Tyneside,lad,156761,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000045,Southampton,lad,232883,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000033,Southend-on-Sea,lad,328502,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000028,Southwark,lad,564359,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000213,Spelthorne,lad,434775,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000240,St Albans,lad,633319,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000013,St Helens,lad,181417,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000197,Stafford,lad,260451,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000198,Staffordshire Moorlands,lad,222212,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000243,Stevenage,lad,312898,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000007,Stockport,lad,313101,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000004,Stockton-on-Tees,lad,166277,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000021,Stoke-on-Trent,lad,150990,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000221,Stratford-on-Avon,lad,394607,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000082,Stroud,lad,355751,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000024,Sunderland,lad,145546,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000214,Surrey Heath,lad,444970,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000029,Sutton,lad,450859,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000113,Swale,lad,287990,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000011,Swansea,lad,205243,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000030,Swindon,lad,257024,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000008,Tameside,lad,210092,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000199,Tamworth,lad,229749,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000215,Tandridge,lad,498314,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000045,Teignbridge,lad,294685,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000020,Telford and Wrekin,lad,223330,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000076,Tendring,lad,258096,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000093,Test Valley,lad,373389,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000083,Tewkesbury,lad,323453,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000114,Thanet,lad,260951,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000102,Three Rivers,lad,594115,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000034,Thurrock,lad,326531,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000115,Tonbridge and Malling,lad,402779,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000027,Torbay,lad,222390,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000020,Torfaen,lad,198866,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000046,Torridge,lad,271356,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000030,Tower Hamlets,lad,458392,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000009,Trafford,lad,380289,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000116,Tunbridge Wells,lad,449883,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000077,Uttlesford,lad,466865,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000014,Vale of Glamorgan,lad,284907,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000180,Vale of White Horse,lad,413205,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000036,Wakefield,lad,198662,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000030,Walsall,lad,212390,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000031,Waltham Forest,lad,528353,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E09000032,Wandsworth,lad,672069,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000007,Warrington,lad,252610,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000222,Warwick,lad,369852,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000103,Watford,lad,381977,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000216,Waverley,lad,546965,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000065,Wealden,lad,385544,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000241,Welwyn Hatfield,lad,457823,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000037,West Berkshire,lad,403498,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000047,West Devon,lad,306012,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000127,West Lancashire,lad,238673,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000142,West Lindsey,lad,206158,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000062,West Northamptonshire,lad,295271,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000181,West Oxfordshire,lad,422096,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000245,West Suffolk,lad,297406,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000064,Westmorland and Furness,lad,221588,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000010,Wigan,lad,186749,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000054,Wiltshire,lad,324123,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000094,Winchester,lad,471136,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000040,Windsor and Maidenhead,lad,572790,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000015,Wirral,lad,223726,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000217,Woking,lad,445943,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000041,Wokingham,lad,486556,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E08000031,Wolverhampton,lad,211922,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000237,Worcester,lad,250633,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000229,Worthing,lad,301540,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,W06000006,Wrexham,lad,207472,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000238,Wychavon,lad,325729,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000128,Wyre,lad,186935,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E07000239,Wyre Forest,lad,230458,gbp,uk_hpi
+uk_hpi_england,Mar 2026,2026,E06000014,York,lad,311177,gbp,uk_hpi
