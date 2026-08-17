@@ -1,0 +1,296 @@
+series_id,period_label,ye_march,geo_code,geo_name,geo_type,value,unit,source_id
+mhclg_waiting_households,31 Mar 2025,2025,E07000223,Adur,lad,1033,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000032,Amber Valley,lad,2273,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000224,Arun,lad,1655,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000170,Ashfield,lad,3847,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000105,Ashford,lad,1478,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000200,Babergh,lad,1067,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000002,Barking and Dagenham,lad,4253,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000003,Barnet,lad,3485,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000038,Barnsley,lad,4138,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000066,Basildon,lad,2376,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000084,Basingstoke and Deane,lad,4465,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000171,Bassetlaw,lad,5342,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000022,Bath and North East Somerset,lad,6423,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000055,Bedford,lad,2465,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000004,Bexley,lad,1640,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000025,Birmingham,lad,25996,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000129,Blaby,lad,908,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000008,Blackburn with Darwen,lad,4490,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000009,Blackpool,lad,11844,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000033,Bolsover,lad,398,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000001,Bolton,lad,21479,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000136,Boston,lad,1177,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000058,"Bournemouth, Christchurch and Poole",lad,3144,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000036,Bracknell Forest,lad,1479,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000032,Bradford,lad,18357,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000067,Braintree,lad,3428,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000143,Breckland,lad,1089,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000005,Brent,lad,36534,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000068,Brentwood,lad,261,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000043,Brighton and Hove,lad,4272,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000023,Bristol,lad,22464,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000144,Broadland,lad,869,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000006,Bromley,lad,3430,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000234,Bromsgrove,lad,2755,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000095,Broxbourne,lad,1686,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000172,Broxtowe,lad,1121,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000060,Buckinghamshire,lad,2729,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000117,Burnley,lad,2543,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000002,Bury,lad,3035,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000033,Calderdale,lad,11180,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000008,Cambridge,lad,1810,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000007,Camden,lad,8380,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000192,Cannock Chase,lad,918,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000106,Canterbury,lad,1356,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000069,Castle Point,lad,748,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000056,Central Bedfordshire,lad,2980,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000130,Charnwood,lad,1143,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000070,Chelmsford,lad,1855,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000078,Cheltenham,lad,2670,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000177,Cherwell,lad,2183,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000049,Cheshire East,lad,7847,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000050,Cheshire West and Chester,lad,5931,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000034,Chesterfield,lad,2333,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000225,Chichester,lad,2421,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000118,Chorley,lad,1565,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000001,City of London,lad,800,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000071,Colchester,lad,1730,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000052,Cornwall,lad,23731,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000079,Cotswold,lad,1775,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000047,County Durham,lad,9642,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000026,Coventry,lad,10056,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000226,Crawley,lad,1721,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000008,Croydon,lad,8559,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000063,Cumberland,lad,11494,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000096,Dacorum,lad,1448,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000005,Darlington,lad,2141,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000107,Dartford,lad,1464,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000015,Derby,lad,8288,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000035,Derbyshire Dales,lad,1186,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000017,Doncaster,lad,8929,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000059,Dorset,lad,6783,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000108,Dover,lad,1389,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000027,Dudley,lad,3852,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000009,Ealing,lad,7813,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000009,East Cambridgeshire,lad,1248,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000040,East Devon,lad,4909,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000085,East Hampshire,lad,1699,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000242,East Hertfordshire,lad,2455,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000137,East Lindsey,lad,1536,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000011,East Riding of Yorkshire,lad,5453,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000193,East Staffordshire,lad,9766,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000244,East Suffolk,lad,4892,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000061,Eastbourne,lad,1107,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000086,Eastleigh,lad,2773,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000207,Elmbridge,lad,2395,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000010,Enfield,lad,6656,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000072,Epping Forest,lad,1241,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000208,Epsom and Ewell,lad,1456,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000036,Erewash,lad,2461,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000041,Exeter,lad,1796,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000087,Fareham,lad,293,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000010,Fenland,lad,1756,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000112,Folkestone and Hythe,lad,1156,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000080,Forest of Dean,lad,1686,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000119,Fylde,lad,789,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000037,Gateshead,lad,9862,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000173,Gedling,lad,721,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000081,Gloucester,lad,4753,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000088,Gosport,lad,553,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000109,Gravesham,lad,1023,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000145,Great Yarmouth,lad,1050,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000011,Greenwich,lad,25377,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000209,Guildford,lad,2268,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000012,Hackney,lad,7841,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000006,Halton,lad,1621,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000013,Hammersmith and Fulham,lad,2079,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000131,Harborough,lad,675,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000014,Haringey,lad,14179,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000073,Harlow,lad,1919,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000015,Harrow,lad,2122,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000089,Hart,lad,1336,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000001,Hartlepool,lad,2650,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000062,Hastings,lad,1721,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000090,Havant,lad,1486,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000016,Havering,lad,2651,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000019,Herefordshire,lad,965,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000098,Hertsmere,lad,717,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000037,High Peak,lad,1520,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000017,Hillingdon,lad,2551,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000132,Hinckley and Bosworth,lad,1267,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000227,Horsham,lad,716,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000018,Hounslow,lad,4375,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000011,Huntingdonshire,lad,3041,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000120,Hyndburn,lad,2002,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000202,Ipswich,lad,2468,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000046,Isle of Wight,lad,2593,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000053,Isles of Scilly,lad,81,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000019,Islington,lad,16794,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000020,Kensington and Chelsea,lad,2930,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000146,King's Lynn and West Norfolk,lad,1180,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000010,Kingston upon Hull,lad,6620,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000021,Kingston upon Thames,lad,1835,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000034,Kirklees,lad,16914,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000011,Knowsley,lad,2802,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000022,Lambeth,lad,29187,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000121,Lancaster,lad,1251,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000035,Leeds,lad,21583,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000016,Leicester,lad,5398,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000063,Lewes,lad,600,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000023,Lewisham,lad,11284,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000194,Lichfield,lad,583,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000138,Lincoln,lad,1643,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000012,Liverpool,lad,14520,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000032,Luton,lad,10828,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000110,Maidstone,lad,1595,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000074,Maldon,lad,818,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000235,Malvern Hills,lad,1220,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000003,Manchester,lad,19406,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000174,Mansfield,lad,5011,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000035,Medway,lad,3252,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000133,Melton,lad,588,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000024,Merton,lad,11011,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000042,Mid Devon,lad,1927,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000203,Mid Suffolk,lad,928,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000228,Mid Sussex,lad,2333,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000002,Middlesbrough,lad,2878,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000042,Milton Keynes,lad,1372,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000210,Mole Valley,lad,653,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000091,New Forest,lad,2034,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000175,Newark and Sherwood,lad,2422,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000021,Newcastle upon Tyne,lad,8451,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000195,Newcastle-under-Lyme,lad,2257,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000025,Newham,lad,41223,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000043,North Devon,lad,2213,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000038,North East Derbyshire,lad,1667,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000012,North East Lincolnshire,lad,7398,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000099,North Hertfordshire,lad,2191,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000139,North Kesteven,lad,2307,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000013,North Lincolnshire,lad,7195,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000147,North Norfolk,lad,2199,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000061,North Northamptonshire,lad,6726,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000024,North Somerset,lad,2499,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000022,North Tyneside,lad,3934,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000218,North Warwickshire,lad,341,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000134,North West Leicestershire,lad,822,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000065,North Yorkshire,lad,9530,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000057,Northumberland,lad,10921,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000148,Norwich,lad,3211,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000018,Nottingham,lad,11228,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000219,Nuneaton and Bedworth,lad,3626,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000135,Oadby and Wigston,lad,1207,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000004,Oldham,lad,7885,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000178,Oxford,lad,2243,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000122,Pendle,lad,1912,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000031,Peterborough,lad,2829,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000026,Plymouth,lad,7768,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000044,Portsmouth,lad,1504,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000123,Preston,lad,4034,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000038,Reading,lad,3682,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000026,Redbridge,lad,7992,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000003,Redcar and Cleveland,lad,2267,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000236,Redditch,lad,1095,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000211,Reigate and Banstead,lad,1062,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000124,Ribble Valley,lad,795,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000027,Richmond upon Thames,lad,2880,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000005,Rochdale,lad,7892,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000075,Rochford,lad,751,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000125,Rossendale,lad,1643,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000064,Rother,lad,1396,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000018,Rotherham,lad,7033,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000220,Rugby,lad,465,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000212,Runnymede,lad,1122,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000176,Rushcliffe,lad,637,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000092,Rushmoor,lad,1874,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000017,Rutland,lad,566,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000006,Salford,lad,4565,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000028,Sandwell,lad,19108,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000014,Sefton,lad,3382,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000111,Sevenoaks,lad,1016,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000039,Sheffield,lad,19467,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000051,Shropshire,lad,7332,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000039,Slough,lad,2309,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000029,Solihull,lad,3293,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000066,Somerset,lad,12473,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000012,South Cambridgeshire,lad,1956,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000039,South Derbyshire,lad,805,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000025,South Gloucestershire,lad,7360,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000044,South Hams,lad,1490,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000140,South Holland,lad,820,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000141,South Kesteven,lad,1183,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000149,South Norfolk,lad,788,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000179,South Oxfordshire,lad,3449,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000126,South Ribble,lad,2011,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000196,South Staffordshire,lad,873,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000023,South Tyneside,lad,3882,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000045,Southampton,lad,9668,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000033,Southend-on-Sea,lad,1359,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000028,Southwark,lad,13351,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000213,Spelthorne,lad,2584,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000240,St Albans,lad,330,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000013,St. Helens,lad,8946,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000197,Stafford,lad,100,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000198,Staffordshire Moorlands,lad,1017,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000243,Stevenage,lad,1311,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000007,Stockport,lad,8208,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000004,Stockton-on-Tees,lad,2961,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000021,Stoke-on-Trent,lad,2215,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000221,Stratford-on-Avon,lad,5538,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000082,Stroud,lad,2717,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000024,Sunderland,lad,3622,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000214,Surrey Heath,lad,499,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000029,Sutton,lad,2870,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000113,Swale,lad,1816,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000030,Swindon,lad,3270,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000008,Tameside,lad,1215,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000199,Tamworth,lad,532,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000215,Tandridge,lad,1956,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000045,Teignbridge,lad,1512,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000076,Tendring,lad,1857,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000093,Test Valley,lad,2387,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000083,Tewkesbury,lad,1780,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000114,Thanet,lad,1219,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000102,Three Rivers,lad,1040,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000034,Thurrock,lad,5114,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000115,Tonbridge and Malling,lad,265,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000027,Torbay,lad,1819,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000046,Torridge,lad,1234,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000030,Tower Hamlets,lad,28469,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000009,Trafford,lad,5246,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000116,Tunbridge Wells,lad,639,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000077,Uttlesford,lad,1374,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000180,Vale of White Horse,lad,2904,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000036,Wakefield,lad,27496,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000030,Walsall,lad,3012,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000031,Waltham Forest,lad,12463,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000032,Wandsworth,lad,9543,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000007,Warrington,lad,8435,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000222,Warwick,lad,1664,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000103,Watford,lad,1232,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000216,Waverley,lad,751,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000065,Wealden,lad,929,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000241,Welwyn Hatfield,lad,3388,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000037,West Berkshire,lad,979,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000047,West Devon,lad,955,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000127,West Lancashire,lad,1331,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000142,West Lindsey,lad,3186,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000062,West Northamptonshire,lad,1601,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000181,West Oxfordshire,lad,2251,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000245,West Suffolk,lad,2588,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E09000033,Westminster,lad,6452,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000064,Westmorland and Furness,lad,8501,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000010,Wigan,lad,10295,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000054,Wiltshire,lad,3999,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000094,Winchester,lad,1607,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000040,Windsor and Maidenhead,lad,823,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000015,Wirral,lad,5228,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000217,Woking,lad,1196,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000041,Wokingham,lad,1295,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E08000031,Wolverhampton,lad,8260,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000237,Worcester,lad,4187,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000229,Worthing,lad,2106,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000238,Wychavon,lad,2569,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000128,Wyre,lad,5744,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E07000239,Wyre Forest,lad,3584,households,mhclg_wait_lists
+mhclg_waiting_households,31 Mar 2025,2025,E06000014,York,lad,1243,households,mhclg_wait_lists

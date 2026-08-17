@@ -1,0 +1,13 @@
+series_id,period_label,ye_march,geo_code,geo_name,geo_type,value,unit,source_id
+ons_pipr_rent,Mar 2015,2015,E92000001,England,country,955,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2016,2016,E92000001,England,country,989,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2017,2017,E92000001,England,country,1021,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2018,2018,E92000001,England,country,1029,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2019,2019,E92000001,England,country,1045,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2020,2020,E92000001,England,country,1068,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2021,2021,E92000001,England,country,1079,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2022,2022,E92000001,England,country,1112,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2023,2023,E92000001,England,country,1179,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2024,2024,E92000001,England,country,1285,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2025,2025,E92000001,England,country,1386,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E92000001,England,country,1434,gbp_per_month,ons_pipr

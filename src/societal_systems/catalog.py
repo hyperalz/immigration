@@ -4,6 +4,7 @@ import json
 import re
 import urllib.request
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 import yaml
 
@@ -65,16 +66,43 @@ def resolve_govuk_attachment(content_api: str, title_contains: str) -> str:
 
 def resolve_ons_current_xlsx(landing_page: str) -> str:
     html = _request(landing_page).decode("utf-8", "replace")
-    hrefs = re.findall(r'href="(/file\?uri=/peoplepopulationandcommunity/[^"]+\.xlsx)"', html)
+    hrefs = re.findall(r'href="(/file\?uri=/[^"]+\.xlsx)"', html)
     if not hrefs:
         raise LookupError(f"No xlsx on {landing_page}")
     return "https://www.ons.gov.uk" + hrefs[0]
+
+
+def fetch_tnl_community_fund() -> None:
+    dest = RAW / "tnl-grants"
+    dest.mkdir(parents=True, exist_ok=True)
+    registry = json.loads(_request("https://registry.threesixtygiving.org/data.json").decode("utf-8"))
+    seen = set()
+    for dataset in registry:
+        pub = dataset.get("publisher") or {}
+        name = pub.get("name") or ""
+        if pub.get("prefix") != "360G-tnlcomfund" and "National Lottery Community Fund" not in name:
+            continue
+        for dist in dataset.get("distribution") or []:
+            url = (dist.get("downloadURL") or "").split("#")[0]
+            if not url or url in seen:
+                continue
+            seen.add(url)
+            fname = Path(unquote(urlsplit(url).path)).name
+            fname = re.sub(r"[^A-Za-z0-9._-]+", "_", fname)
+            if not fname.lower().endswith(".xlsx"):
+                fname += ".xlsx"
+            path = dest / fname
+            print(f"fetch tnl_community_fund_grants -> {path.name}")
+            path.write_bytes(_request(url))
 
 
 def fetch_active() -> None:
     RAW.mkdir(parents=True, exist_ok=True)
     for source in catalog_sources():
         if source.get("status") != "active" or not source.get("local_name"):
+            continue
+        if source["id"] == "tnl_community_fund_grants":
+            fetch_tnl_community_fund()
             continue
         url = source.get("known_url")
         if source.get("content_api") and source.get("attachment_title_contains"):
@@ -84,7 +112,7 @@ def fetch_active() -> None:
                 )
             except Exception as exc:  # noqa: BLE001 — fall back to pinned URL
                 print(f"GOV.UK resolve failed for {source['id']}: {exc}; using known_url")
-        if source["id"] in {"ons_ltim", "csew_sexual", "ons_overcrowd_birth"}:
+        if source["id"] in {"ons_ltim", "csew_sexual", "ons_overcrowd_birth", "ons_pipr"}:
             try:
                 url = resolve_ons_current_xlsx(source["landing_page"])
             except Exception as exc:  # noqa: BLE001

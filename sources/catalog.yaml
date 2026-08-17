@@ -214,12 +214,63 @@ sources:
     role: context
 
   - id: ho_safe_legal_routes
-    status: queued
-    title: Safe and legal (humanitarian) routes
+    status: active
+    title: Safe and legal (humanitarian) routes summary (Hum_01)
     publisher: Home Office
-    landing_page: https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-march-2026
+    geography: UK
+    time_grain: year_ending_march
+    landing_page: https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables
+    content_api: https://www.gov.uk/api/content/government/statistical-data-sets/immigration-system-statistics-data-tables
+    attachment_title_contains: Safe and legal (humanitarian) routes summary tables
+    known_url: https://assets.publishing.service.gov.uk/media/6a05e568ee62840dba48a2ca/safe-legal-routes-summary-tables-mar-2026.ods
+    local_name: ho-safe-legal-routes-mar-2026.ods
+    licence: Open Government Licence v3.0
     role: context
-    notes: Ukraine, BN(O), resettlement and similar schemes. Legal, but not "work/study visas".
+    notes: >
+      Hum_01 headline mixes out-of-country grants with in-country extensions.
+      Out-of-country is people offered a route from outside the UK (Ukraine visa
+      grants, BN(O) visa grants, refugee family reunion, resettlement arrivals).
+      In-country is extensions for people already here, mostly Ukraine Permission
+      Extension in 2025–26. The 190,809 YE March 2026 total is not arrivals.
+      Quarters for the plotted series come from entry-clearance, resettlement and
+      extensions datasets, summed April–March. Not asylum hotels, not illegal entry.
+
+  - id: ho_resettlement
+    status: active
+    title: People resettled in the UK (Res_D02)
+    publisher: Home Office
+    geography: UK
+    time_grain: year_ending_march
+    landing_page: https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables
+    content_api: https://www.gov.uk/api/content/government/statistical-data-sets/immigration-system-statistics-data-tables
+    attachment_title_contains: Resettlement detailed datasets
+    known_url: https://assets.publishing.service.gov.uk/media/6a0f12c6065847719dd7b499/resettlement-scheme-datasets-mar-2026.xlsx
+    local_name: ho-resettlement-datasets-mar-2026.xlsx
+    licence: Open Government Licence v3.0
+    role: context
+    notes: >
+      Arrivals under resettlement and relocation schemes, including Afghan
+      programmes. Date of arrival, not visa grant. Not Ukraine or BN(O).
+      Quarters summed April–March. Local-authority resettlement (Res_D01) is
+      this slice only and is not plotted as all safe routes.
+
+  - id: ho_extensions
+    status: active
+    title: Extensions of stay in the UK (Exe_D01)
+    publisher: Home Office
+    geography: UK
+    time_grain: year_ending_march
+    landing_page: https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables
+    content_api: https://www.gov.uk/api/content/government/statistical-data-sets/immigration-system-statistics-data-tables
+    attachment_title_contains: Extensions detailed datasets
+    known_url: https://assets.publishing.service.gov.uk/media/6a0f129bf71ef78abbd59dbe/extensions-datasets-mar-2026.xlsx
+    local_name: ho-extensions-datasets-mar-2026.xlsx
+    licence: Open Government Licence v3.0
+    role: context
+    notes: >
+      In-country grants of further leave. Ukraine schemes and BN(O) extensions
+      are people already here, not arrivals. Ukraine Permission Extension from
+      2025 is the large 2026 object. Quarters summed April–March.
 
   # --- Detected illegal entry (not the unauthorised population) ---
   - id: ho_illegal_entry
@@ -355,12 +406,48 @@ sources:
       NI number registration is not nationality at the point of claiming, and
       is not immigration status. Not extracted.
 
-  - id: ho_returns_detention
-    status: queued
-    title: Immigration detention and returns
+  - id: ho_returns
+    status: active
+    title: Returns from the UK (enforced and voluntary)
     publisher: Home Office
+    geography: UK
+    time_grain: year_ending_march
     landing_page: https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables
-    role: context
+    content_api: https://www.gov.uk/api/content/government/statistical-data-sets/immigration-system-statistics-data-tables
+    attachment_title_contains: Returns detailed datasets
+    known_url: https://assets.publishing.service.gov.uk/media/6a05e53022977ebc82cb3fb7/returns-datasets-mar-2026.xlsx
+    local_name: ho-returns-datasets-mar-2026.xlsx
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Accredited official statistics. Quarters summed April–March. Enforced and
+      voluntary returns from inside the UK. Refused entry at port and subsequently
+      departed is a different object — those people did not enter. Foreign national
+      offender returns (Ret_D03) are a nationality-and-conviction count: not a
+      British citizen, convicted in the UK of any offence or abroad of a serious
+      offence. That total includes enforced, voluntary and port returns, so it is
+      not a slice of the enforced-plus-voluntary series on this page. It is not
+      who offended in the community, not immigration status, and not the stock of
+      people here without permission.
+
+  - id: ho_detention
+    status: active
+    title: People in immigration detention at 31 March
+    publisher: Home Office
+    geography: UK
+    time_grain: 31_march_stock
+    landing_page: https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables
+    content_api: https://www.gov.uk/api/content/government/statistical-data-sets/immigration-system-statistics-data-tables
+    attachment_title_contains: Immigration detention detailed datasets
+    known_url: https://assets.publishing.service.gov.uk/media/6a0d60b2c510c3913d8268dd/immigration-detention-datasets-mar-2026.xlsx
+    local_name: ho-detention-datasets-mar-2026.xlsx
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      People held in the detention estate or in prisons under immigration powers
+      on 31 March. A stock, not the flow of people entering detention in the
+      year, and not a return. Calendar-year and end-December snapshots in the
+      summary tables are discarded.
 
   - id: migration_observatory_unauthorised
     status: reference
@@ -670,6 +757,73 @@ sources:
       households out of area. England only. Not Census overcrowding and not
       Home Office asylum support.
 
+  - id: mhclg_core_lettings
+    status: active
+    title: Social housing lettings in England — nationality of lead tenant (CORE)
+    publisher: Ministry of Housing, Communities and Local Government
+    geography: England
+    time_grain: financial_year
+    landing_page: https://www.gov.uk/government/statistics/social-housing-lettings-in-england-april-2024-to-march-2025
+    content_api: https://www.gov.uk/api/content/government/statistics/social-housing-lettings-in-england-april-2024-to-march-2025
+    attachment_title_contains: tenants summary tables
+    known_url: https://assets.publishing.service.gov.uk/media/69148e7beba5bda2026fc845/Social_Housing_Lettings_in_England__Tenants_Summary_Tables__2024-25.ods
+    local_name: mhclg-core-tenants-2024-25.ods
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Accredited official statistics. New social lettings in the financial year
+      ending 31 March, England, not the stock of social tenants. Nationality is
+      the lead tenant, grouped UK / EEA / all other countries, with imputation
+      for missing nationality. That is not immigration status, not people here
+      illegally, and not the waiting-list stock. Specific country of nationality
+      is collected from 2024/25 only. Sub-national nationality sits in a
+      dashboard, not this extract.
+
+  - id: mhclg_wait_lists
+    status: active
+    title: Households on local authority housing registers (waiting lists)
+    publisher: Ministry of Housing, Communities and Local Government
+    geography: England / LAD
+    time_grain: 31_march_stock
+    landing_page: https://www.gov.uk/government/statistical-data-sets/live-tables-on-rents-lettings-and-tenancies
+    content_api: https://www.gov.uk/api/content/government/statistical-data-sets/live-tables-on-rents-lettings-and-tenancies
+    attachment_title_contains: "Table 600: number of households on local authority housing registers"
+    known_url: https://assets.publishing.service.gov.uk/media/6a2be263e50716856ed4afc4/Live_Table_600.ods
+    local_name: mhclg-live-table-600.ods
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Live Table 600 from Local Authority Housing Statistics. Households on the
+      housing register at 31 March (1 April for years to 2018). England total
+      from the regional sheet. Local authorities use current (LAD24) codes, with
+      historic districts summed into today's unitary where they merged. This is
+      not the number of households still waiting for a home — councils review
+      lists at different speeds, and a household can sit on more than one list.
+      The figures exclude existing council tenants seeking a transfer, but
+      include existing tenants of other social landlords who want to move. The
+      Localism Act 2011 let councils set qualification criteria and cut the
+      list. Not immigration status, not new social lettings, and not temporary
+      accommodation.
+
+  - id: ons_pipr
+    status: active
+    title: Price Index of Private Rents, monthly price statistics
+    publisher: Office for National Statistics
+    geography: E&W / LAD
+    time_grain: march_snapshot
+    landing_page: https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics
+    known_url: https://www.ons.gov.uk/file?uri=/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics/22july2026/priceindexofprivaterentsukmonthlypricestatistics14.xlsx
+    local_name: ons-pipr-monthly.xlsx
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Official statistics from 20 May 2026. Average private rent levels for the
+      stock of tenancies, new and existing, England and Wales. Take the March
+      snapshot so the clock matches year ending March. Local authorities in
+      England and Wales only — Scotland and Northern Ireland are mostly
+      advertised lets and are left off. This is not who pays the rent, not visa
+      status, and not people here illegally.
+
   - id: census_ts052
     status: active
     title: Census 2021 occupancy rating for bedrooms by local authority
@@ -702,3 +856,62 @@ sources:
       Households by occupancy rating and whether residents were all born in
       the UK, all born outside the UK, or mixed. A real Census cross, not a
       place correlation. Not immigration status and not people here illegally.
+
+  # --- Charity and Lottery money (not 'funding immigration') ---
+  - id: tnl_community_fund_grants
+    status: active
+    title: National Lottery Community Fund grants awarded
+    publisher: The National Lottery Community Fund
+    geography: UK / LAD
+    time_grain: award_date
+    landing_page: https://grantnav.threesixtygiving.org/org/GB-GOR-PB188
+    registry_url: https://registry.threesixtygiving.org/data.json
+    local_name: tnl-grants
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      Public-body grant awards, Open Government Licence. Award date can be
+      rolled to year ending March. Recipient local authority can sit beside
+      Census 2021 share born abroad. This is a flow of pounds to organisations
+      already in the UK, not a count of people entering, and not a cause of
+      net migration. There is no official 'refugee grant' flag. Any migrant
+      slice would be our filter on title and description (refugee, asylum,
+      migrant), named as that filter, like offence-code grouping. Not
+      religious giving, not private donations, and not people here illegally.
+
+  - id: dcms_lottery_grants
+    status: queued
+    title: National Lottery grants database (all distributing bodies)
+    publisher: Department for Culture, Media and Sport
+    geography: UK / LAD
+    time_grain: award_date
+    landing_page: https://nationallottery.dcms.gov.uk/data
+    licence: Open Government Licence v3.0
+    role: outcome
+    notes: >
+      DCMS says this database is not official statistics. Distributors upload
+      their own files. Location is often the beneficiary area, sometimes the
+      funder's HQ (which inflates London). 2021 recording changed to the
+      360Giving standard. Wider than the Community Fund (arts, sport, heritage)
+      so a migrant keyword slice is even more of a filter we impose. Queued
+      behind the Community Fund files, which are the named public body.
+
+  - id: ccew_register
+    status: queued
+    title: Register of Charities in England and Wales, full extract
+    publisher: Charity Commission for England and Wales
+    geography: E&W / LAD
+    time_grain: snapshot
+    landing_page: https://register-of-charities.charitycommission.gov.uk/en/register/full-register-download
+    licence: Open Government Licence v3.0
+    role: context
+    notes: >
+      Official register snapshot, not a year-ending-March series of grants.
+      Classification 108 is 'Religious activities' as what the charity does.
+      Who it helps has no asylum-seeker or refugee class — only ethnic origin,
+      other defined groups, and the general public. Income is the latest
+      annual return, not Lottery awards. A cross of religion × refugee work
+      is not in this file. UK-CAT tags (BE101 asylum seekers and refugees)
+      are a research classification, not Charity Commission official
+      statistics, so they stay off the chart. This is not 'charities funding
+      immigration into the UK'.

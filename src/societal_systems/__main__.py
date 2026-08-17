@@ -24,6 +24,12 @@ from .extract import (
     extract_asylum_la,
     extract_mhclg_homelessness,
     extract_overcrowd_birth,
+    extract_tnl_community_fund,
+    extract_core_lettings,
+    extract_returns_detention,
+    extract_safe_legal,
+    extract_waiting_lists,
+    extract_pipr,
 )
 from .extract_places import extract_places
 from .harmonize import harmonize
@@ -51,6 +57,12 @@ def _extract() -> None:
     extract_community_life()
     extract_mhclg_homelessness()
     extract_overcrowd_birth()
+    extract_tnl_community_fund()
+    extract_core_lettings()
+    extract_returns_detention()
+    extract_safe_legal()
+    extract_waiting_lists()
+    extract_pipr()
 
 
 def main() -> None:
@@ -97,10 +109,19 @@ def main() -> None:
             "community-life-survey-2024-25.ods",
             "mhclg-homelessness-england-live-tables.ods",
             "mhclg-homelessness-la-jan-mar.ods",
+            "mhclg-core-tenants-2024-25.ods",
+            "mhclg-live-table-600.ods",
+            "ons-pipr-monthly.xlsx",
+            "ho-returns-datasets-mar-2026.xlsx",
+            "ho-detention-datasets-mar-2026.xlsx",
+            "ho-safe-legal-routes-mar-2026.ods",
+            "ho-resettlement-datasets-mar-2026.xlsx",
+            "ho-extensions-datasets-mar-2026.xlsx",
             "census-ts052-ltla.csv",
             "ons-overcrowding-household-characteristics-2021.xlsx",
         ]
-        if any(not (RAW / name).exists() for name in needed):
+        missing_tnl = not any((RAW / "tnl-grants").glob("*.xlsx"))
+        if any(not (RAW / name).exists() for name in needed) or missing_tnl:
             fetch_active()
         _extract()
         payload = harmonize()

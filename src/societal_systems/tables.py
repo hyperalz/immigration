@@ -87,6 +87,12 @@ def _col_row(ref: str) -> tuple[str, int]:
     return match.group(1), int(match.group(2))
 
 
+def xlsx_sheet_names(path: Path) -> list[str]:
+    with zipfile.ZipFile(path) as zf:
+        workbook = ET.fromstring(zf.read("xl/workbook.xml"))
+        return [sheet.get("name") or "" for sheet in workbook.findall(f"{NS_XLSX}sheets/{NS_XLSX}sheet")]
+
+
 def _xlsx_shared_and_target(zf: zipfile.ZipFile, sheet_name: str) -> tuple[list[str], str]:
     shared: list[str] = []
     if "xl/sharedStrings.xml" in zf.namelist():

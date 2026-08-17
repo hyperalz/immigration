@@ -3,25 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Immigration and communities — what these series can say</title>
-  <link rel="stylesheet" href="styles.css">
+    <title>Is immigration negatively impacting the UK and our communities?</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main>
-    <p class="kicker">The question people ask · official series · year ending March · not a cause</p>
+    <p class="kicker">Official UK files · year ending March · not a cause</p>
     <h1 id="asked">Is immigration negatively impacting the UK and our communities?</h1>
-    <p class="kicker can-take-label">What these series can take</p>
-    <p class="can-take" id="can-take">Where official series can be lined up on the same clock, does immigration — named as net migration, legal visas, or people born abroad — show up as worse crime, weaker pay, a migrant benefits takeover, overcrowded schools, collapsing belonging, or a housing squeeze in temporary accommodation and overcrowded homes? What do those series still fail to count, especially people here illegally?</p>
-    <section id="brief" class="brief" aria-label="In short"></section>
-    <nav class="domains" id="domains" aria-label="Domains of the question"></nav>
+    <p class="headline" id="headline">Not as a crime wave, a jobs wipeout, or a benefits takeover. A Home Office asylum bill is real, and housing pressure is higher in places with more people born abroad. The files still cannot count people here illegally. Matching numbers is not a cause.</p>
+    <p class="rule" id="rule">Official UK files, lined up to year ending March. They can name leftovers. They cannot name a cause.</p>
+    <section id="brief" class="brief" aria-label="What the files show"></section>
+    <details class="words-fold" id="asked-fold">
+      <summary>What we asked these files</summary>
+      <p class="can-take" id="can-take"></p>
+    </details>
+    <p class="explore" id="explore-label">Open a topic for the claims people make, and the charts behind them.</p>
+    <nav class="domains" id="domains" aria-label="Topics"></nav>
+    <div id="evidence" class="is-hidden">
     <p class="lead" id="answer"></p>
-    <p class="lead tight" id="scope"></p>
+    <nav class="layers" id="layers" aria-label="Inside this topic"></nav>
+    <div id="verdict"></div>
     <details class="words-fold">
       <summary>What these words mean</summary>
+      <p class="lead tight" id="scope"></p>
       <dl class="words" id="glossary"></dl>
     </details>
-    <nav class="layers" id="layers" aria-label="Inside this domain"></nav>
-    <div id="verdict"></div>
 
     <div id="chapter-crime" class="chapter is-hidden">
     <section id="crime-overall">
@@ -178,9 +184,9 @@
       <p class="lead tight">Resource DEL outturn, £ million. ASRA is asylum support, resettlement and accommodation — not hotels only, and not all UK tax. Plans are left out.</p>
 
       <h3>The years, as a grid</h3>
-      <p class="lead tight">Each row is one official series. Each column is a year. Colour is how unusual that year was for that series.</p>
+      <p class="lead tight">Each row is one official series. Each column is a year. Colour is how unusual that year was for that series. Spend lines start when the Home Office split them. Returns are a flow. Detention is a 31 March stock.</p>
       <figure>
-        <figcaption>Unusual years. Brown is high for that row. Blue is low. White is no data.</figcaption>
+        <figcaption>Unusual years. Brown is high for that row. Blue is low. White is no data. Returns and detention sit with asylum support on this grid because they share a Home Office clock, not because they are the same bill.</figcaption>
         <div id="heatmap-money"></div>
         <p class="legend"><span class="swatch" aria-hidden="true"></span> Low −2 · typical 0 · high +2</p>
       </figure>
@@ -219,6 +225,20 @@
       </details>
     </section>
 
+    <section id="returns-detention">
+      <h2>Returns and detention</h2>
+      <p class="lead tight">Returns are people who left after being in the UK — enforced plus voluntary. Port refusals never entered, so they are not this total. Detention at 31 March is a stock, not the year’s flow of people entering detention, and not a return. None of these is the stock of people here without permission.</p>
+      <h3>Returns from the UK</h3>
+      <p class="lead tight">Indexed to 100 in 2019, the first complete March year for detections. Detections are people found on or shortly after arrival. Returns are a different outflow.</p>
+      <div id="patterns-returns"></div>
+      <h3 id="returns-fno">Foreign national offender returns</h3>
+      <p class="lead tight">People who are not British citizens and have a conviction. Indexed to 100 in 2013. This total includes port refusals, so it is not a slice of returns from inside the UK. Nationality is not immigration status, and this is not who offended in the community.</p>
+      <div id="patterns-fno"></div>
+      <h3>Detention</h3>
+      <p class="lead tight">People held at 31 March, indexed to 100 in 2013. The entering-detention line is a flow in a separate panel — different unit from the stock.</p>
+      <div id="patterns-detention"></div>
+    </section>
+
     <section id="public-money-benefits">
       <h2>Benefits</h2>
       <p class="lead tight">State benefits are their own domain: Universal Credit by immigration status, and the DWP bill in pounds. This chapter does not add them to Home Office asylum spend.</p>
@@ -255,6 +275,34 @@
         <figcaption id="cap-hotels"></figcaption>
         <div class="chart" id="chart-hotels"></div>
       </figure>
+      <figure>
+        <figcaption id="cap-returns-total"></figcaption>
+        <div class="chart" id="chart-returns-total"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-returns-enforced"></figcaption>
+        <div class="chart" id="chart-returns-enforced"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-returns-voluntary"></figcaption>
+        <div class="chart" id="chart-returns-voluntary"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-port-refusals"></figcaption>
+        <div class="chart" id="chart-port-refusals"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-detention-stock"></figcaption>
+        <div class="chart" id="chart-detention-stock"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-detention-entering"></figcaption>
+        <div class="chart" id="chart-detention-entering"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-returns-fno"></figcaption>
+        <div class="chart" id="chart-returns-fno"></div>
+      </figure>
     </details>
     </div>
 
@@ -264,7 +312,7 @@
       <p class="lead tight">Payrolled employments in March, by nationality at National Insurance registration. Jobs, not people. Not immigration status, and not the Labour Force Survey.</p>
 
       <h3>The years, as a grid</h3>
-      <p class="lead tight">Each row is one official series. Each column is a year. Colour is how unusual that year was for that series.</p>
+      <p class="lead tight">Each row is one official series. Each column is a year. Colour is how unusual that year was for that series. PAYE starts in 2015. Work, study and family visas are entry-clearance grants, year ending March.</p>
       <figure>
         <figcaption>Unusual years. Brown is high for that row. Blue is low. White is no data. PAYE starts in 2015.</figcaption>
         <div id="heatmap-work"></div>
@@ -301,9 +349,25 @@
       <div id="patterns-visas"></div>
     </section>
 
+    <section id="work-routes">
+      <h2>Study and family visas</h2>
+      <p class="lead tight">Entry-clearance grants in the Home Office study and family groups. A flow of permissions, not people living here, not a campus headcount, and not a household count. This file does not split main applicants from dependants. Visitor and transit grants are excluded.</p>
+      <h3>What the long runs are doing</h3>
+      <p class="lead tight">Indexed to 100 in 2015. Study spiked then fell. Family is the smaller route. Still not net migration.</p>
+      <div id="patterns-routes"></div>
+    </section>
+
+    <section id="work-hum">
+      <h2>Safe and legal routes</h2>
+      <p class="lead tight">Humanitarian offers from outside the UK: Ukraine visas, BN(O) Hong Kong visas, refugee family reunion, and resettlement arrivals. In-country extensions are people already here — mostly Ukraine Permission Extension in 2026 — and are not added into that coming-in total. Not asylum hotels, and not illegal entry.</p>
+      <h3>What the long runs are doing</h3>
+      <p class="lead tight">Indexed to 100 in 2023, the first complete March year of the Ukraine schemes. People coming and extensions are separate panels because they are different objects.</p>
+      <div id="patterns-hum"></div>
+    </section>
+
     <section id="work-illegal">
       <h2>Illegal working</h2>
-      <p class="lead tight">PAYE is legal payroll. Detected illegal entry is arrivals found on or shortly after entry, not people in work. There is no official stock of people working without permission in these files, and no official wage series for that group.</p>
+      <p class="lead tight">PAYE is legal payroll. Detected illegal entry is arrivals found on or shortly after entry, not people in work. Returns and detention are in Public money. There is no official stock of people working without permission in these files, and no official wage series for that group.</p>
     </section>
 
     <details class="alone">
@@ -339,6 +403,42 @@
       <figure>
         <figcaption id="cap-work-visas"></figcaption>
         <div class="chart" id="chart-work-visas"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-study-visas"></figcaption>
+        <div class="chart" id="chart-study-visas"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-family-visas"></figcaption>
+        <div class="chart" id="chart-family-visas"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-hum-out"></figcaption>
+        <div class="chart" id="chart-hum-out"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-ukraine-out"></figcaption>
+        <div class="chart" id="chart-ukraine-out"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-bno-out"></figcaption>
+        <div class="chart" id="chart-bno-out"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-resettled"></figcaption>
+        <div class="chart" id="chart-resettled"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-reunion"></figcaption>
+        <div class="chart" id="chart-reunion"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-hum-ext"></figcaption>
+        <div class="chart" id="chart-hum-ext"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-upe"></figcaption>
+        <div class="chart" id="chart-upe"></div>
       </figure>
     </details>
     </div>
@@ -433,7 +533,7 @@
     </details>
     </div>
 
-    <div id="chapter-schools" class="chapter">
+    <div id="chapter-schools" class="chapter is-hidden">
     <section id="schools-language">
       <h2>Language</h2>
       <p class="lead tight">Share of pupils in England whose first language is other than English, January census. A language-at-home flag, not immigration status. Independent schools are excluded. Comparable from 2018.</p>
@@ -609,7 +709,7 @@
       <p class="lead tight">Households English councils were housing on 31 March under a statutory homelessness duty. Not people, not Home Office asylum hotels, and not immigration status. H-CLIC replaced P1E after March 2018. The duty-owing authority can place households out of area.</p>
 
       <h3>The years, as a grid</h3>
-      <p class="lead tight">Each row is one official series. Each column is a year. Colour is how unusual that year was for that series. Temporary accommodation is a March stock. Homelessness duties are a financial-year flow from 2019.</p>
+      <p class="lead tight">Each row is one official series. Each column is a year. Colour is how unusual that year was for that series. Temporary accommodation and housing waiting lists are March stocks. Private rents are a March average monthly price. Homelessness duties are a financial-year flow from 2019. New social lettings are a financial-year flow by nationality of the lead tenant. Waiting-list years to 2018 are 1 April, not 31 March.</p>
       <figure>
         <figcaption>Unusual years. Brown is high for that row. Blue is low. White is no data.</figcaption>
         <div id="heatmap-housing"></div>
@@ -645,6 +745,50 @@
       </details>
     </section>
 
+    <section id="housing-lets">
+      <h2>New social lettings</h2>
+      <p class="lead tight">New tenancies from local authorities and private registered providers in the financial year ending March, England. Nationality of the lead tenant: UK, EEA, or all other countries. That is not immigration status, not people here illegally, not the stock of social tenants, and not the waiting list.</p>
+      <h3>What the long runs are doing</h3>
+      <p class="lead tight">Indexed to 100 in 2013. A rising share can sit beside fewer total lets. Still nationality, not a cause.</p>
+      <div id="patterns-lets"></div>
+    </section>
+
+    <section id="housing-wait">
+      <h2>Waiting lists</h2>
+      <p class="lead tight">Households on local authority housing registers at 31 March, England. Years to 2018 are 1 April. This is not unique households still needing a home: lists are reviewed at different speeds, and a household can sit on more than one register. Council tenants seeking a transfer are left off; tenants of other social landlords who want to move are counted. The Localism Act 2011 let councils set who qualifies. Not immigration status, not new social lettings, and not temporary accommodation.</p>
+      <h3>What the long runs are doing</h3>
+      <p class="lead tight">Indexed to 100 in 2019, after councils had already been allowed to cut the list. The fall after 2012 is that policy break, not immigration easing.</p>
+      <div id="patterns-wait"></div>
+      <h3>Local authorities, latest March</h3>
+      <p class="lead tight">Each point is a local authority in England. Horizontal is Census 2021 share born outside the UK. Vertical is households on the housing register per 10,000 residents. Telford and Wrekin stopped operating a register from 31 March 2021 and is left off.</p>
+      <p class="lead tight" id="places-wait-assoc"></p>
+      <div id="places-wait-chart" class="scatter"></div>
+      <p class="readout" id="places-wait-readout">Hover a point.</p>
+      <details class="fold">
+        <summary>The numbers for every local authority</summary>
+        <div id="places-wait"></div>
+        <p class="lead tight" id="places-wait-note"></p>
+      </details>
+    </section>
+
+    <section id="housing-rent">
+      <h2>Private rents</h2>
+      <p class="lead tight">ONS Price Index of Private Rents, average monthly rent in March. England on the national line; local authorities in England and Wales on the scatter. New and existing tenancies, not advertised-only listings. Not who pays the rent, not visa status, and not Scotland or Northern Ireland.</p>
+      <h3>What the long runs are doing</h3>
+      <p class="lead tight">Indexed to 100 in 2015, the first March in the file. Still a market price, not a cause.</p>
+      <div id="patterns-rent"></div>
+      <h3>Local authorities, latest March</h3>
+      <p class="lead tight">Each point is a local authority in England and Wales. Horizontal is Census 2021 share born outside the UK. Vertical is average monthly private rent. London sits under this. Country of birth is not who pays.</p>
+      <p class="lead tight" id="places-rent-assoc"></p>
+      <div id="places-rent-chart" class="scatter"></div>
+      <p class="readout" id="places-rent-readout">Hover a point.</p>
+      <details class="fold">
+        <summary>The numbers for every local authority</summary>
+        <div id="places-rent"></div>
+        <p class="lead tight" id="places-rent-note"></p>
+      </details>
+    </section>
+
     <section id="housing-overcrowd">
       <h2>Overcrowding</h2>
       <p class="lead tight">Share of households with fewer bedrooms than the bedroom standard on Census Day 2021. Households, not people. Horizontal on the scatter is usual residents born outside the UK — a different unit, the same day.</p>
@@ -667,7 +811,7 @@
 
     <section id="housing-gap">
       <h2>What is missing</h2>
-      <p class="lead tight">These files do not split temporary accommodation or overcrowding by immigration status. They do not count people here illegally in housing. Social lettings by nationality, private rents, and waiting lists are not in this chapter. Asylum hotels are Home Office support, in Public money.</p>
+      <p class="lead tight">These files do not split temporary accommodation, waiting lists, private rents or overcrowding by immigration status. They do not count people here illegally in housing. Social lettings above are new lets by nationality of the lead tenant, not the stock. Waiting lists are households on a register, not unique need. Private rents are a market price, not who pays. Asylum hotels are Home Office support, in Public money.</p>
     </section>
 
     <details class="alone">
@@ -680,21 +824,112 @@
         <figcaption id="cap-duty"></figcaption>
         <div class="chart" id="chart-duty"></div>
       </figure>
+      <figure>
+        <figcaption id="cap-lets-total"></figcaption>
+        <div class="chart" id="chart-lets-total"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-lets-uk"></figcaption>
+        <div class="chart" id="chart-lets-uk"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-lets-other"></figcaption>
+        <div class="chart" id="chart-lets-other"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-lets-share"></figcaption>
+        <div class="chart" id="chart-lets-share"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-wait"></figcaption>
+        <div class="chart" id="chart-wait"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-rent"></figcaption>
+        <div class="chart" id="chart-rent"></div>
+      </figure>
     </details>
+    </div>
+
+    <div id="chapter-grants" class="chapter is-hidden">
+    <section id="grants-lottery">
+      <h2>Community Fund awards</h2>
+      <p class="lead tight">Grants from the National Lottery Community Fund, by award date, year ending March. Pounds to organisations already in the UK. Not people arriving, not visas, and not Home Office asylum support. The refugee-named slice is our filter on title, description and recipient name.</p>
+
+      <h3>The years, as a grid</h3>
+      <p class="lead tight">Each row is one official series. Each column is a year. Colour is how unusual that year was for that series. The share row is the refugee-named slice of Community Fund pounds.</p>
+      <figure>
+        <figcaption>Unusual years. Brown is high for that row. Blue is low. White is no data.</figcaption>
+        <div id="heatmap-grants"></div>
+        <p class="legend"><span class="swatch" aria-hidden="true"></span> Low −2 · typical 0 · high +2</p>
+      </figure>
+      <p class="readout" id="readout-grants">Hover a cell.</p>
+
+      <h3>Did they rise or fall this year?</h3>
+      <p class="lead tight">Percentage change from the year before.</p>
+      <div id="changes-grants"></div>
+
+      <h3>Do the changes match?</h3>
+      <p class="lead tight">Year-to-year changes, not the long climb. A bar to the right means the rises and falls tended to go together.</p>
+      <div id="matrix-chart-grants"></div>
+      <details class="fold">
+        <summary>The numbers</summary>
+        <div id="matrix-grants"></div>
+      </details>
+
+      <h3>What the long runs are doing</h3>
+      <p class="lead tight">Indexed to 100 in 2013. Still pounds, not people arriving.</p>
+      <div id="patterns-lottery"></div>
+    </section>
+
+    <section id="grants-places">
+      <h2>Local authorities</h2>
+      <p class="lead tight">Each point is a local authority in England and Wales. Horizontal is Census 2021 share born outside the UK. Vertical is pounds awarded per resident, for grants whose title, description or recipient name names refugees, asylum or migrants. Councils with none of those tagged awards sit at zero. Awards whose recipient has no local authority are left off this map.</p>
+      <p class="lead tight" id="places-grants-assoc"></p>
+      <div id="places-grants-chart" class="scatter"></div>
+      <p class="readout" id="places-grants-readout">Hover a point.</p>
+      <details class="fold">
+        <summary>The numbers for every local authority</summary>
+        <div id="places-grants"></div>
+        <p class="lead tight" id="places-grants-note"></p>
+      </details>
+    </section>
+
+    <section id="grants-gap">
+      <h2>What is missing</h2>
+      <p class="lead tight">These files do not name religious giving. Church collections and private donations are not here. The wider DCMS Lottery database covers other distributors, but DCMS says it is not official statistics. Charity Commission income is a snapshot of the latest return, not this clock. These files do not count people here illegally.</p>
+    </section>
+
+    <details class="alone">
+      <summary>Raw counts, one series at a time</summary>
+      <figure>
+        <figcaption id="cap-tnl-total"></figcaption>
+        <div class="chart" id="chart-tnl-total"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-tnl-refugee"></figcaption>
+        <div class="chart" id="chart-tnl-refugee"></div>
+      </figure>
+      <figure>
+        <figcaption id="cap-tnl-share"></figcaption>
+        <div class="chart" id="chart-tnl-share"></div>
+      </figure>
+    </details>
+    </div>
+
     </div>
 
     <aside class="rules">
       <h2>How far this answer goes</h2>
       <ol>
-        <li>This page answers the question one domain at a time. Crime, public money, work, benefits, schools, cohesion, and housing are open.</li>
-        <li>A dark column means several series were unusual in the same year. That can still be a recording-rule change, COVID, a method break, or a Home Office line-item rename — 2014, 2018, 2020, 2021, 2023, 2024.</li>
-        <li>Matching year-to-year changes can hide opposite long runs. Indexed panels are 100 in the first shared year — still not a cause.</li>
-        <li>Matching changes is not a cause. English as an additional language is a language flag, not immigration. Excess capacity is not overcrowding. Temporary accommodation is a council homelessness stock, not asylum hotels. Community Life ‘different backgrounds’ is not an immigration question.</li>
+        <li>These are official files, not a court verdict. They can sit on the same clock. They cannot name a cause.</li>
+        <li>People born abroad is not the same as this year’s migrants, a visa, or someone here illegally.</li>
+        <li>The colour grids and matching scores are optional. The claims table is the story of each topic.</li>
       </ol>
     </aside>
 
     <footer>
-      <p>Sources: Home Office, ONS, Ministry of Justice, Department for Education, Department for Work and Pensions, HM Revenue and Customs, Department for Culture, Media and Sport, Ministry of Housing, Communities and Local Government. Visual method follows ONS small multiples and the ONS Data Science Campus z-score heatmap. See <code>methodology/connections.md</code>.</p>
+      <p>Sources: Home Office, ONS, Ministry of Justice, Department for Education, Department for Work and Pensions, HM Revenue and Customs, Department for Culture, Media and Sport, Ministry of Housing, Communities and Local Government, National Lottery Community Fund. Visual method follows ONS small multiples and the ONS Data Science Campus z-score heatmap. See <code>methodology/connections.md</code>.</p>
     </footer>
   </main>
   <script src="chart.js"></script>

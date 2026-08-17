@@ -42,18 +42,23 @@ function zColor(z) {
 }
 
 function chapterOf(q, domain) {
+  if (!domain || domain === "overview") {
+    return { answer: "", scope: "", layers: [], glossary: [], claims: [] };
+  }
   return (q.chapters && q.chapters[domain]) || q;
 }
 
 function domainFromHash(q) {
   const hash = (location.hash || "").replace("#", "");
-  const money = ["public-money-spend", "asylum-housing", "public-money-benefits", "nhs-spend", "public-money"];
+  if (!hash || hash === "brief" || hash === "answer") return "overview";
+  const money = ["public-money-spend", "asylum-housing", "returns-detention", "returns-fno", "public-money-benefits", "nhs-spend", "public-money"];
   const crime = ["crime-overall", "sexual-abuse", "child-sexual-abuse"];
-  const work = ["work-jobs", "work-wages", "work-visas", "work-illegal"];
+  const work = ["work-jobs", "work-wages", "work-visas", "work-routes", "work-hum", "work-illegal"];
   const benefits = ["benefits-caseload", "benefits-work", "benefits-spend", "benefits-nrpf", "benefits"];
   const schools = ["schools-language", "schools-places", "schools-exams", "schools-gap", "schools"];
   const cohesion = ["cohesion-belonging", "cohesion-backgrounds", "cohesion-trust", "cohesion-gap", "cohesion"];
-  const housing = ["housing-ta", "housing-overcrowd", "housing-birth", "housing-gap", "housing"];
+  const housing = ["housing-ta", "housing-lets", "housing-wait", "housing-rent", "housing-overcrowd", "housing-birth", "housing-gap", "housing"];
+  const grants = ["grants-lottery", "grants-places", "grants-gap", "grants"];
   if (money.includes(hash)) return "money";
   if (crime.includes(hash)) return "crime";
   if (work.includes(hash)) return "work";
@@ -61,7 +66,8 @@ function domainFromHash(q) {
   if (schools.includes(hash)) return "schools";
   if (cohesion.includes(hash)) return "cohesion";
   if (housing.includes(hash)) return "housing";
-  return q.open_domain || "crime";
+  if (grants.includes(hash)) return "grants";
+  return q.open_domain && q.open_domain !== "overview" ? q.open_domain : "overview";
 }
 
 function drawQuestion(data, domain) {
@@ -69,12 +75,21 @@ function drawQuestion(data, domain) {
   if (!q) return;
   const asked = document.getElementById("asked");
   const canTake = document.getElementById("can-take");
+  const headline = document.getElementById("headline");
+  const rule = document.getElementById("rule");
   if (asked && q.asked) asked.textContent = q.asked;
   if (canTake) canTake.textContent = q.can_take || "";
+  if (headline) headline.textContent = q.headline || "";
+  if (rule) rule.textContent = q.rule || "";
+  const overview = domain === "overview";
   const chapter = chapterOf(q, domain);
   const answer = document.getElementById("answer");
   const scope = document.getElementById("scope");
   const host = document.getElementById("verdict");
+  const evidence = document.getElementById("evidence");
+  const explore = document.getElementById("explore-label");
+  if (evidence) evidence.classList.toggle("is-hidden", overview);
+  if (explore) explore.classList.toggle("is-hidden", !overview);
   if (answer) answer.textContent = chapter.answer || "";
   if (scope) scope.textContent = chapter.scope || "";
   drawDomains(q, domain);
@@ -87,10 +102,19 @@ function drawQuestion(data, domain) {
   document.getElementById("chapter-schools")?.classList.toggle("is-hidden", domain !== "schools");
   document.getElementById("chapter-cohesion")?.classList.toggle("is-hidden", domain !== "cohesion");
   document.getElementById("chapter-housing")?.classList.toggle("is-hidden", domain !== "housing");
+  document.getElementById("chapter-grants")?.classList.toggle("is-hidden", domain !== "grants");
+  document.getElementById("brief")?.classList.toggle("is-hidden", !overview);
+  document.getElementById("asked-fold")?.classList.toggle("is-hidden", !overview);
   if (!host) return;
+  host.innerHTML = "";
+  host.className = "verdict";
+  if (overview || !(chapter.claims || []).length) return;
+  const intro = document.createElement("h2");
+  intro.textContent = "What people say, and what the files show";
+  host.appendChild(intro);
   const table = document.createElement("table");
   table.className = "match";
-  table.innerHTML = `<tr><th>Claim</th><th>What the series say</th><th>Does this hold?</th></tr>`;
+  table.innerHTML = `<tr><th>What people say</th><th>What the files show</th><th>Does this hold?</th></tr>`;
   let lastGroup = null;
   (chapter.claims || []).forEach((claim) => {
     if (claim.group && claim.group !== lastGroup) {
@@ -109,8 +133,6 @@ function drawQuestion(data, domain) {
       <td class="degree degree-${tone}">${claim.degree}</td>`;
     table.appendChild(tr);
   });
-  host.innerHTML = "";
-  host.className = "verdict";
   host.appendChild(table);
 }
 
@@ -139,36 +161,68 @@ function drawBrief(q) {
   const host = document.getElementById("brief");
   const brief = q && q.brief;
   if (!host || !brief) return;
-  const items = (brief.items || []).map((item) => {
-    const a = document.createElement("a");
-    a.href = item.href || `#${item.id}`;
-    const name = document.createElement("span");
-    name.className = "name";
-    name.textContent = item.label;
-    const line = document.createElement("p");
-    line.className = "line";
-    line.textContent = item.text;
-    a.appendChild(name);
-    a.appendChild(line);
-    const li = document.createElement("li");
-    li.appendChild(a);
-    return li;
-  });
   host.innerHTML = "";
-  const h2 = document.createElement("h2");
-  h2.textContent = brief.title || "In short";
-  const lede = document.createElement("p");
-  lede.className = "lede";
-  lede.textContent = brief.lede || "";
-  const list = document.createElement("ol");
-  items.forEach((li) => list.appendChild(li));
-  const missing = document.createElement("p");
-  missing.className = "missing";
-  missing.textContent = brief.missing || "";
-  host.appendChild(h2);
-  host.appendChild(lede);
-  host.appendChild(list);
-  host.appendChild(missing);
+  if (brief.title) {
+    const h2 = document.createElement("h2");
+    h2.textContent = brief.title;
+    host.appendChild(h2);
+  }
+  const beats = brief.items || brief.beats || [];
+  if (beats.length) {
+    const list = document.createElement("ol");
+    beats.forEach((item) => {
+      const a = document.createElement("a");
+      a.href = item.href || `#${item.id}`;
+      const call = document.createElement("strong");
+      call.className = "call degree-" + (item.tone || "info");
+      call.textContent = item.call || item.label;
+      const body = document.createElement("span");
+      const name = document.createElement("span");
+      name.className = "name";
+      name.textContent = item.label || item.name || "";
+      const line = document.createElement("span");
+      line.className = "line";
+      line.textContent = item.text || item.line || "";
+      if (item.call) body.appendChild(name);
+      body.appendChild(line);
+      a.appendChild(call);
+      a.appendChild(body);
+      const li = document.createElement("li");
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    host.appendChild(list);
+  }
+  if (brief.missing) {
+    const missing = document.createElement("p");
+    missing.className = "missing";
+    missing.textContent = brief.missing;
+    host.appendChild(missing);
+  }
+}
+
+function foldMethodCharts() {
+  document.querySelectorAll(".chapter > section").forEach((section) => {
+    const heads = [...section.querySelectorAll(":scope > h3")];
+    const start = heads.find((h) => h.textContent.trim() === "The years, as a grid");
+    if (!start) return;
+    const end = heads.find((h) => h.textContent.trim() === "What the long runs are doing");
+    const nodes = [];
+    let node = start;
+    while (node && node !== end) {
+      const next = node.nextElementSibling;
+      nodes.push(node);
+      node = next;
+    }
+    if (!nodes.length) return;
+    const details = document.createElement("details");
+    details.className = "method";
+    const summary = document.createElement("summary");
+    summary.textContent = "Year-by-year colour grid and matching scores";
+    details.appendChild(summary);
+    start.parentNode.insertBefore(details, start);
+    nodes.forEach((n) => details.appendChild(n));
+  });
 }
 
 function drawGlossary(q) {
@@ -332,6 +386,8 @@ function pairLabel(pair) {
     nonuk_jobs_vs_migration: "Non-UK payroll jobs × net migration",
     wages_vs_migration: "Real pay × net migration",
     work_visas_vs_migration: "Work visas × net migration",
+    study_vs_migration: "Study visas × net migration",
+    family_vs_migration: "Family visas × net migration",
     uc_cta_vs_migration: "UC CTA × net migration",
     uc_other_vs_migration: "UC other status × net migration",
     dwp_bill_vs_migration: "Benefit spend × net migration",
@@ -343,6 +399,15 @@ function pairLabel(pair) {
     trust_vs_migration: "Trust × net migration",
     ta_vs_migration: "Temporary accommodation × net migration",
     duty_vs_migration: "Homelessness duties × net migration",
+    lets_other_vs_migration: "Rest-of-world new lets × net migration",
+    lets_other_share_vs_migration: "Rest-of-world share of new lets × net migration",
+    wait_vs_migration: "Waiting lists × net migration",
+    rent_vs_migration: "Private rents × net migration",
+    tnl_refugee_vs_migration: "Refugee-named grants × net migration",
+    tnl_total_vs_migration: "Community Fund × net migration",
+    returns_vs_detections: "Returns × detected illegal entry",
+    returns_vs_migration: "Returns × net migration",
+    detention_vs_detections: "Detention stock × detections",
   })[pair.id] || pair.title;
 }
 
@@ -623,13 +688,22 @@ function drawLocal(data, localKey, prefix) {
     const a = layer.association;
     const hi = a.highest_rate || {};
     const ab = a.highest_abroad || {};
+    const unit = layer.y_label || "";
+    const qty = (v) => {
+      if (v == null) return "—";
+      if (unit.startsWith("£")) {
+        const rest = unit.slice(1).trim();
+        return rest ? `£${v} ${rest}` : `£${v}`;
+      }
+      return String(v);
+    };
     const hiY = hi.y != null ? hi.y : hi.rate_per_10k;
     const abY = ab.y != null ? ab.y : ab.rate_per_10k;
     assocEl.textContent =
       `${a.plain ? a.plain + " " : ""}${a.n} ${layer.grain || "places"} (tiny populations omitted). ` +
       `The ten highest and the ten highest born-abroad overlap in ${a.top10_overlap && a.top10_overlap.length ? a.top10_overlap.join(", ") : "no place"}. ` +
-      `${hi.name} ${hiY} and ${hi.pct_born_outside_uk_2021}% born abroad. ` +
-      `${ab.name} ${ab.pct_born_outside_uk_2021}% born abroad and ${abY}. ` +
+      `${hi.name} ${qty(hiY)} and ${hi.pct_born_outside_uk_2021}% born abroad. ` +
+      `${ab.name} ${ab.pct_born_outside_uk_2021}% born abroad and ${qty(abY)}. ` +
       (a.note || "");
   }
   const cols = layer.columns || [
@@ -647,7 +721,7 @@ function drawLocal(data, localKey, prefix) {
       let text = raw == null ? "—" : raw;
       if (c.key === "pct_born_outside_uk_2021" && raw != null) text = `${raw}%`;
       else if (c.key === "y" && layer.y_label && layer.y_label.includes("%") && raw != null) text = String(raw);
-      else if (c.key === "n" || c.key === "population") text = fmt(raw);
+      else if (c.key === "n" || c.key === "population" || c.key === "pounds") text = fmt(raw);
       const cls = c.key === "name" ? "" : " class=\"num\"";
       return `<td${cls}>${text}</td>`;
     }).join("");
@@ -775,11 +849,13 @@ async function main() {
   const schoolsRows = data.system.schools_row_ids || [];
   const cohesionRows = data.system.cohesion_row_ids || [];
   const housingRows = data.system.housing_row_ids || [];
+  const grantsRows = data.system.grants_row_ids || [];
 
   function showDomain() {
     drawQuestion(data, domainFromHash(data.question || {}));
   }
 
+  foldMethodCharts();
   drawBrief(data.question || {});
   showDomain();
   window.addEventListener("hashchange", showDomain);
@@ -791,6 +867,7 @@ async function main() {
   drawHeatmap(data, "heatmap-schools", schoolsRows, "readout-schools");
   drawHeatmap(data, "heatmap-cohesion", cohesionRows, "readout-cohesion");
   drawHeatmap(data, "heatmap-housing", housingRows, "readout-housing");
+  drawHeatmap(data, "heatmap-grants", grantsRows, "readout-grants");
   drawChanges(data, "changes", crimeRows);
   drawChanges(data, "changes-money", moneyRows);
   drawChanges(data, "changes-work", workRows);
@@ -798,6 +875,7 @@ async function main() {
   drawChanges(data, "changes-schools", schoolsRows);
   drawChanges(data, "changes-cohesion", cohesionRows);
   drawChanges(data, "changes-housing", housingRows);
+  drawChanges(data, "changes-grants", grantsRows);
   drawMatrix(data, "matrix", "matrix-chart", "crime");
   drawMatrix(data, "matrix-money", "matrix-chart-money", "money");
   drawMatrix(data, "matrix-work", "matrix-chart-work", "work");
@@ -805,16 +883,22 @@ async function main() {
   drawMatrix(data, "matrix-schools", "matrix-chart-schools", "schools");
   drawMatrix(data, "matrix-cohesion", "matrix-chart-cohesion", "cohesion");
   drawMatrix(data, "matrix-housing", "matrix-chart-housing", "housing");
+  drawMatrix(data, "matrix-grants", "matrix-chart-grants", "grants");
   drawPatterns(data, "patterns-overall", "overall");
   drawPatterns(data, "patterns-sexual", "sexual");
   drawPatterns(data, "patterns-csa", "csa");
   drawPatterns(data, "patterns-spend", "spend");
   drawPatterns(data, "patterns-housing", "housing");
+  drawPatterns(data, "patterns-returns", "returns");
+  drawPatterns(data, "patterns-fno", "fno");
+  drawPatterns(data, "patterns-detention", "detention");
   drawPatterns(data, "patterns-caseload", "caseload");
   drawPatterns(data, "patterns-bill", "bill");
   drawPatterns(data, "patterns-jobs", "jobs");
   drawPatterns(data, "patterns-wages", "wages");
   drawPatterns(data, "patterns-visas", "visas");
+  drawPatterns(data, "patterns-routes", "routes");
+  drawPatterns(data, "patterns-hum", "hum");
   drawPatterns(data, "patterns-language", "language");
   drawPatterns(data, "patterns-capacity", "capacity");
   drawPatterns(data, "patterns-exams", "exams");
@@ -823,6 +907,10 @@ async function main() {
   drawPatterns(data, "patterns-trust", "trust");
   drawPatterns(data, "patterns-ta", "ta");
   drawPatterns(data, "patterns-duty", "duty");
+  drawPatterns(data, "patterns-lets", "lets");
+  drawPatterns(data, "patterns-wait", "wait");
+  drawPatterns(data, "patterns-rent", "rent");
+  drawPatterns(data, "patterns-lottery", "lottery");
   drawPlaces(data, "crime");
   drawPlaces(data, "csa");
   drawLocal(data, "eal");
@@ -831,6 +919,9 @@ async function main() {
   drawLocal(data, "crime", "ladcrime");
   drawLocal(data, "overcrowd");
   drawLocal(data, "ta");
+  drawLocal(data, "wait");
+  drawLocal(data, "rent");
+  drawLocal(data, "grants");
   drawUcWork(data);
   drawBirthMix(data);
   const ids = {
@@ -874,6 +965,15 @@ async function main() {
     "median-uk": "hmrc_median_uk",
     "median-noneu": "hmrc_median_noneu",
     "work-visas": "ho_visas_work",
+    "study-visas": "ho_visas_study",
+    "family-visas": "ho_visas_family",
+    "hum-out": "ho_hum_out_of_country",
+    "ukraine-out": "ho_hum_ukraine_out",
+    "bno-out": "ho_hum_bno_out",
+    resettled: "ho_hum_resettled",
+    reunion: "ho_hum_reunion",
+    "hum-ext": "ho_hum_extensions",
+    upe: "ho_hum_upe",
     "eal-share": "dfe_eal_share",
     "eal-n": "dfe_eal_headcount",
     pupils: "dfe_pupils_total",
@@ -887,6 +987,22 @@ async function main() {
     trust: "cls_trust",
     ta: "mhclg_ta_households",
     duty: "mhclg_homeless_duty",
+    wait: "mhclg_waiting_households",
+    rent: "ons_pipr_rent",
+    "lets-total": "core_lets_total",
+    "lets-uk": "core_lets_uk",
+    "lets-other": "core_lets_other",
+    "lets-share": "core_lets_other_share",
+    "tnl-total": "tnl_grants_gbp",
+    "tnl-refugee": "tnl_refugee_gbp",
+    "tnl-share": "tnl_refugee_share",
+    "returns-total": "ho_returns_total",
+    "returns-enforced": "ho_returns_enforced",
+    "returns-voluntary": "ho_returns_voluntary",
+    "port-refusals": "ho_port_refusals",
+    "detention-stock": "ho_detention_stock",
+    "detention-entering": "ho_detention_entering",
+    "returns-fno": "ho_returns_fno",
   };
   Object.entries(ids).forEach(([key, id]) => {
     const s = series(data, id);
@@ -904,6 +1020,7 @@ async function main() {
     drawChanges(data, "changes-schools", schoolsRows);
     drawChanges(data, "changes-cohesion", cohesionRows);
     drawChanges(data, "changes-housing", housingRows);
+    drawChanges(data, "changes-grants", grantsRows);
     drawMatchBars(data, "matrix-chart", "crime");
     drawMatchBars(data, "matrix-chart-money", "money");
     drawMatchBars(data, "matrix-chart-work", "work");
@@ -911,16 +1028,22 @@ async function main() {
     drawMatchBars(data, "matrix-chart-schools", "schools");
     drawMatchBars(data, "matrix-chart-cohesion", "cohesion");
     drawMatchBars(data, "matrix-chart-housing", "housing");
+    drawMatchBars(data, "matrix-chart-grants", "grants");
     drawPatterns(data, "patterns-overall", "overall");
     drawPatterns(data, "patterns-sexual", "sexual");
     drawPatterns(data, "patterns-csa", "csa");
     drawPatterns(data, "patterns-spend", "spend");
     drawPatterns(data, "patterns-housing", "housing");
+    drawPatterns(data, "patterns-returns", "returns");
+    drawPatterns(data, "patterns-fno", "fno");
+    drawPatterns(data, "patterns-detention", "detention");
     drawPatterns(data, "patterns-caseload", "caseload");
     drawPatterns(data, "patterns-bill", "bill");
     drawPatterns(data, "patterns-jobs", "jobs");
     drawPatterns(data, "patterns-wages", "wages");
     drawPatterns(data, "patterns-visas", "visas");
+    drawPatterns(data, "patterns-routes", "routes");
+    drawPatterns(data, "patterns-hum", "hum");
     drawPatterns(data, "patterns-language", "language");
     drawPatterns(data, "patterns-capacity", "capacity");
     drawPatterns(data, "patterns-exams", "exams");
@@ -929,6 +1052,10 @@ async function main() {
     drawPatterns(data, "patterns-trust", "trust");
     drawPatterns(data, "patterns-ta", "ta");
     drawPatterns(data, "patterns-duty", "duty");
+    drawPatterns(data, "patterns-lets", "lets");
+    drawPatterns(data, "patterns-wait", "wait");
+    drawPatterns(data, "patterns-rent", "rent");
+    drawPatterns(data, "patterns-lottery", "lottery");
     if (data.places) {
       if (data.places.crime) drawForceBars(data.places.crime, data.places.year, "crime");
       if (data.places.csa) drawForceBars(data.places.csa, data.places.year, "csa");
@@ -939,6 +1066,9 @@ async function main() {
         drawLocal(data, "crime", "ladcrime");
         drawLocal(data, "overcrowd");
         drawLocal(data, "ta");
+        drawLocal(data, "wait");
+        drawLocal(data, "rent");
+        drawLocal(data, "grants");
       }
     }
     Object.entries(ids).forEach(([key, id]) => {

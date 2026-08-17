@@ -1,0 +1,317 @@
+series_id,period_label,ye_march,geo_code,geo_name,geo_type,value,unit,source_id
+ons_pipr_rent,Mar 2026,2026,E07000223,Adur,lad,1379,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000032,Amber Valley,lad,784,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000224,Arun,lad,1217,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000170,Ashfield,lad,777,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000105,Ashford,lad,1239,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000200,Babergh,lad,969,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000002,Barking and Dagenham,lad,1687,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000003,Barnet,lad,1928,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000038,Barnsley,lad,670,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000066,Basildon,lad,1396,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000084,Basingstoke and Deane,lad,1324,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000171,Bassetlaw,lad,716,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000022,Bath and North East Somerset,lad,1876,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000055,Bedford,lad,1163,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000004,Bexley,lad,1531,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000025,Birmingham,lad,1086,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000129,Blaby,lad,977,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000008,Blackburn with Darwen,lad,707,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000009,Blackpool,lad,696,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000019,Blaenau Gwent,lad,668,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000033,Bolsover,lad,692,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000001,Bolton,lad,878,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000136,Boston,lad,793,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000058,"Bournemouth, Christchurch and Poole",lad,1397,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000036,Bracknell Forest,lad,1501,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000032,Bradford,lad,737,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000067,Braintree,lad,1227,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000143,Breckland,lad,909,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000005,Brent,lad,1969,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000068,Brentwood,lad,1605,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000013,Bridgend,lad,736,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000043,Brighton and Hove,lad,1826,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000023,"Bristol, City of",lad,1888,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000144,Broadland,lad,934,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000006,Bromley,lad,1670,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000234,Bromsgrove,lad,977,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000095,Broxbourne,lad,1649,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000172,Broxtowe,lad,963,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000060,Buckinghamshire,lad,1467,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000117,Burnley,lad,624,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000002,Bury,lad,965,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000018,Caerphilly,lad,736,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000033,Calderdale,lad,741,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000008,Cambridge,lad,1795,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000007,Camden,lad,2654,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000192,Cannock Chase,lad,841,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000106,Canterbury,lad,1260,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000015,Cardiff,lad,1157,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000010,Carmarthenshire,lad,668,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000069,Castle Point,lad,1231,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000056,Central Bedfordshire,lad,1238,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000008,Ceredigion,lad,710,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000130,Charnwood,lad,949,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000070,Chelmsford,lad,1442,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000078,Cheltenham,lad,1233,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000177,Cherwell,lad,1289,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000049,Cheshire East,lad,972,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000050,Cheshire West and Chester,lad,959,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000034,Chesterfield,lad,735,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000225,Chichester,lad,1319,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000118,Chorley,lad,773,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000071,Colchester,lad,1216,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000003,Conwy,lad,776,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000052,Cornwall,lad,1004,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000079,Cotswold,lad,1263,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000047,County Durham,lad,632,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000026,Coventry,lad,1021,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000226,Crawley,lad,1475,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000008,Croydon,lad,1560,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000063,Cumberland,lad,659,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000096,Dacorum,lad,1577,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000005,Darlington,lad,666,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000107,Dartford,lad,1556,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000004,Denbighshire,lad,701,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000015,Derby,lad,847,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000035,Derbyshire Dales,lad,797,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000017,Doncaster,lad,684,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000059,Dorset,lad,1037,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000108,Dover,lad,962,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000027,Dudley,lad,846,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000009,Ealing,lad,2051,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000009,East Cambridgeshire,lad,1016,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000040,East Devon,lad,953,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000085,East Hampshire,lad,1252,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000242,East Hertfordshire,lad,1504,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000137,East Lindsey,lad,678,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000011,East Riding of Yorkshire,lad,709,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000193,East Staffordshire,lad,833,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000244,East Suffolk,lad,831,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000061,Eastbourne,lad,1160,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000086,Eastleigh,lad,1205,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000207,Elmbridge,lad,1832,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000010,Enfield,lad,1770,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000072,Epping Forest,lad,1826,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000208,Epsom and Ewell,lad,1682,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000036,Erewash,lad,831,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000041,Exeter,lad,1312,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000087,Fareham,lad,1206,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000010,Fenland,lad,830,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000005,Flintshire,lad,778,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000112,Folkestone and Hythe,lad,1132,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000080,Forest of Dean,lad,820,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000119,Fylde,lad,848,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000037,Gateshead,lad,785,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000173,Gedling,lad,891,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000081,Gloucester,lad,1099,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000088,Gosport,lad,1150,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000109,Gravesham,lad,1319,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000145,Great Yarmouth,lad,816,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000011,Greenwich,lad,1944,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000209,Guildford,lad,1698,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000002,Gwynedd,lad,685,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000012,Hackney,lad,2598,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000006,Halton,lad,732,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000013,Hammersmith and Fulham,lad,2724,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000131,Harborough,lad,960,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000014,Haringey,lad,2209,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000073,Harlow,lad,1513,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000015,Harrow,lad,1754,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000089,Hart,lad,1406,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000001,Hartlepool,lad,570,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000062,Hastings,lad,1008,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000090,Havant,lad,1127,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000016,Havering,lad,1566,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000019,"Herefordshire, County of",lad,815,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000098,Hertsmere,lad,1787,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000037,High Peak,lad,900,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000017,Hillingdon,lad,1549,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000132,Hinckley and Bosworth,lad,920,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000227,Horsham,lad,1444,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000018,Hounslow,lad,1907,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000011,Huntingdonshire,lad,1045,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000120,Hyndburn,lad,638,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000202,Ipswich,lad,985,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000001,Isle of Anglesey,lad,710,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000046,Isle of Wight,lad,940,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000019,Islington,lad,2763,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000020,Kensington and Chelsea,lad,3599,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000146,King's Lynn and West Norfolk,lad,930,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000010,"Kingston upon Hull, City of",lad,684,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000021,Kingston upon Thames,lad,1796,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000034,Kirklees,lad,759,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000011,Knowsley,lad,805,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000022,Lambeth,lad,2525,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000121,Lancaster,lad,802,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000035,Leeds,lad,1130,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000016,Leicester,lad,1026,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000063,Lewes,lad,1320,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000023,Lewisham,lad,1810,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000194,Lichfield,lad,1091,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000138,Lincoln,lad,946,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000012,Liverpool,lad,893,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000032,Luton,lad,1211,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000110,Maidstone,lad,1282,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000074,Maldon,lad,1151,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000235,Malvern Hills,lad,938,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000003,Manchester,lad,1347,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000174,Mansfield,lad,770,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000035,Medway,lad,1241,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000133,Melton,lad,790,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000024,Merthyr Tydfil,lad,753,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000024,Merton,lad,2083,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000042,Mid Devon,lad,869,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000203,Mid Suffolk,lad,973,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000228,Mid Sussex,lad,1405,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000002,Middlesbrough,lad,709,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000042,Milton Keynes,lad,1329,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000210,Mole Valley,lad,1545,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000021,Monmouthshire,lad,987,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000012,Neath Port Talbot,lad,668,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000091,New Forest,lad,1234,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000175,Newark and Sherwood,lad,787,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000021,Newcastle upon Tyne,lad,1206,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000195,Newcastle-under-Lyme,lad,824,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000025,Newham,lad,1912,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000022,Newport,lad,953,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000043,North Devon,lad,859,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000038,North East Derbyshire,lad,775,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000012,North East Lincolnshire,lad,614,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000099,North Hertfordshire,lad,1408,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000139,North Kesteven,lad,857,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000013,North Lincolnshire,lad,631,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000147,North Norfolk,lad,856,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000061,North Northamptonshire,lad,978,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000024,North Somerset,lad,1194,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000022,North Tyneside,lad,830,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000218,North Warwickshire,lad,972,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000134,North West Leicestershire,lad,899,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000065,North Yorkshire,lad,831,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000057,Northumberland,lad,664,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000148,Norwich,lad,1146,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000018,Nottingham,lad,1008,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000219,Nuneaton and Bedworth,lad,914,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000135,Oadby and Wigston,lad,1020,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000004,Oldham,lad,910,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000178,Oxford,lad,1952,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000009,Pembrokeshire,lad,687,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000122,Pendle,lad,645,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000031,Peterborough,lad,976,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000026,Plymouth,lad,985,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000044,Portsmouth,lad,1357,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000023,Powys,lad,621,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000123,Preston,lad,778,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000038,Reading,lad,1579,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000026,Redbridge,lad,1720,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000003,Redcar and Cleveland,lad,640,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000236,Redditch,lad,898,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000211,Reigate and Banstead,lad,1628,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000016,Rhondda Cynon Taf,lad,744,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000124,Ribble Valley,lad,803,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000027,Richmond upon Thames,lad,2302,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000005,Rochdale,lad,824,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000075,Rochford,lad,1285,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000125,Rossendale,lad,810,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000064,Rother,lad,1162,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000018,Rotherham,lad,678,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000220,Rugby,lad,1028,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000212,Runnymede,lad,1567,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000176,Rushcliffe,lad,1031,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000092,Rushmoor,lad,1369,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000017,Rutland,lad,968,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000006,Salford,lad,1161,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000028,Sandwell,lad,938,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000014,Sefton,lad,919,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000111,Sevenoaks,lad,1781,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000039,Sheffield,lad,920,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000051,Shropshire,lad,803,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000039,Slough,lad,1567,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000029,Solihull,lad,1258,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000066,Somerset,lad,980,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000012,South Cambridgeshire,lad,1399,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000039,South Derbyshire,lad,871,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000025,South Gloucestershire,lad,1445,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000044,South Hams,lad,996,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000140,South Holland,lad,759,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000141,South Kesteven,lad,835,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000149,South Norfolk,lad,969,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000179,South Oxfordshire,lad,1377,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000126,South Ribble,lad,787,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000196,South Staffordshire,lad,942,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000023,South Tyneside,lad,720,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000045,Southampton,lad,1246,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000033,Southend-on-Sea,lad,1278,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000028,Southwark,lad,2388,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000213,Spelthorne,lad,1633,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000240,St Albans,lad,1912,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000013,St. Helens,lad,774,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000197,Stafford,lad,882,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000198,Staffordshire Moorlands,lad,718,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000243,Stevenage,lad,1417,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000007,Stockport,lad,1091,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000004,Stockton-on-Tees,lad,732,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000021,Stoke-on-Trent,lad,708,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000221,Stratford-on-Avon,lad,1120,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000082,Stroud,lad,1036,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000024,Sunderland,lad,695,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000214,Surrey Heath,lad,1493,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000029,Sutton,lad,1545,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000113,Swale,lad,1104,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000011,Swansea,lad,833,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000030,Swindon,lad,1082,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000008,Tameside,lad,917,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000199,Tamworth,lad,966,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000215,Tandridge,lad,1596,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000045,Teignbridge,lad,944,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000020,Telford and Wrekin,lad,850,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000076,Tendring,lad,1048,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000093,Test Valley,lad,1203,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000083,Tewkesbury,lad,983,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000114,Thanet,lad,1107,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000102,Three Rivers,lad,1807,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000034,Thurrock,lad,1344,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000115,Tonbridge and Malling,lad,1467,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000027,Torbay,lad,899,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000020,Torfaen,lad,853,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000046,Torridge,lad,788,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000030,Tower Hamlets,lad,2396,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000009,Trafford,lad,1358,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000116,Tunbridge Wells,lad,1501,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000077,Uttlesford,lad,1285,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000014,Vale of Glamorgan,lad,982,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000180,Vale of White Horse,lad,1332,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000036,Wakefield,lad,787,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000030,Walsall,lad,904,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000031,Waltham Forest,lad,1753,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000032,Wandsworth,lad,2593,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000007,Warrington,lad,880,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000222,Warwick,lad,1237,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000103,Watford,lad,1813,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000216,Waverley,lad,1431,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000065,Wealden,lad,1259,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000241,Welwyn Hatfield,lad,1468,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000037,West Berkshire,lad,1273,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000047,West Devon,lad,837,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000127,West Lancashire,lad,794,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000142,West Lindsey,lad,711,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000062,West Northamptonshire,lad,1070,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000181,West Oxfordshire,lad,1270,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000245,West Suffolk,lad,1176,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E09000033,Westminster,lad,3122,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000064,Westmorland and Furness,lad,797,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000010,Wigan,lad,732,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000054,Wiltshire,lad,1056,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000094,Winchester,lad,1498,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000040,Windsor and Maidenhead,lad,1809,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000015,Wirral,lad,830,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000217,Woking,lad,1615,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000041,Wokingham,lad,1479,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E08000031,Wolverhampton,lad,928,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000237,Worcester,lad,955,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000229,Worthing,lad,1310,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,W06000006,Wrexham,lad,759,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000238,Wychavon,lad,925,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000128,Wyre,lad,717,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E07000239,Wyre Forest,lad,849,gbp_per_month,ons_pipr
+ons_pipr_rent,Mar 2026,2026,E06000014,York,lad,1173,gbp_per_month,ons_pipr
