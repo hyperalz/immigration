@@ -325,7 +325,7 @@ PAIRS = [
         "x": "ltim_net",
         "y": "cls_get_along",
         "title": "Net migration × people from different backgrounds get on well",
-        "why": "The Community Life cohesion question. Different backgrounds is not immigration status. England, adults 16+.",
+        "why": "The Community Life cohesion question, continued in the Community and Engagement Survey. Different backgrounds is not immigration status. England, adults 16+.",
         "chapter": "cohesion",
     },
     {
@@ -732,7 +732,7 @@ PATTERNS = [
         "id": "cls_trust",
         "layer": "trust",
         "title": "About four in ten say many people in the neighbourhood can be trusted.",
-        "why": "Neighbourhood trust, not trust in migrants. England, adults 16+. The same 2023 hole as the other Community Life headlines.",
+        "why": "Neighbourhood trust, not trust in migrants. England, adults 16+. The same 2023 hole as the other headlines. 2025/26 is the Community and Engagement Survey.",
         "index_year": "2019",
         "series_ids": ["cls_trust"],
     },
@@ -1336,17 +1336,17 @@ def harmonize() -> dict:
                 {
                     "year": "2020",
                     "series_id": "dfe_ks4_att8_eal",
-                    "reason": "GCSE awards in 2020 and 2021 used centre-assessed or teacher-assessed grades. 2022 was transitional. Those years are not the same exam system as 2019 or 2023 onwards.",
+                    "reason": "GCSE awards in 2020 and 2021 used centre-assessed or teacher-assessed grades. 2022 was transitional. Those years are not the same exam system as 2019 or 2023 onwards. Academic year 2025/26, lined up with 2026, is the provisional release.",
                 },
                 {
                     "year": "2023",
                     "series_id": "cls_belonging",
-                    "reason": "Community Life 2022/23 is not on this timeseries. 2023/24 and 2024/25 also used a larger local-authority sample. Treat the run as related years, not one survey.",
+                    "reason": "Community Life 2022/23 is not on this timeseries. 2023/24 and 2024/25 also used a larger local-authority sample. 2025/26 is the Community and Engagement Survey, October 2025 to March 2026, on the Community Life questions. Treat the run as related years, not one survey.",
                 },
                 {
                     "year": "2019",
                     "series_id": "mhclg_ta_households",
-                    "reason": "H-CLIC replaced the older P1E collection from April 2018. 31 March 2018 is the last P1E snapshot. Later March stocks are H-CLIC. The Homelessness Reduction Act also widened who is owed a duty. 2026 uses the England total from the January–March local authority file because the England live tables currently stop at December 2025.",
+                    "reason": "H-CLIC replaced the older P1E collection from April 2018. 31 March 2018 is the last P1E snapshot. Later March stocks are H-CLIC. The Homelessness Reduction Act also widened who is owed a duty. 30 June 2026 is in the latest England time series and is not used: the series is the 31 March stock.",
                 },
                 {
                     "year": "2021",
@@ -1456,8 +1456,8 @@ def harmonize() -> dict:
             "Foreign national offender returns count people who are not British citizens and have a conviction — in the UK of any offence, or abroad of a serious offence. The total includes enforced, voluntary and port returns, so it is not a slice of returns from inside the UK on this page. Nationality is not immigration status. Irish citizens and long-settled residents can appear. This is not who offended in the community, not the 31 March prison stock of non-British citizens, and not the unauthorised population.",
             "English as an additional language is a first-language-at-home flag in the January school census, England. It is not English proficiency, not nationality, and not a good proxy for recent immigration. Independent schools are excluded. Language totals before 2017/18 covered compulsory school age only.",
             "Pupils in excess of reported school capacity are not a count of overcrowding and not a count of migrant pupils. Unfilled places are a larger leftover. 2019/20 is missing because the survey was cancelled.",
-            "Key stage 4 Attainment 8 is an average point score at the end of GCSEs in state-funded schools, England. First language is not immigration status. Grade boundaries and COVID disruption mean 2020–2022 are not one exam system with 2019 or 2023 onwards.",
-            "Community Life belonging, cohesion and trust are survey percentages for adults aged 16+ in England. ‘People from different backgrounds get on well’ is not an immigration measure. 2022/23 is missing from the published timeseries. Local-authority boosts exist for recent years only.",
+            "Key stage 4 Attainment 8 is an average point score at the end of GCSEs in state-funded schools, England. First language is not immigration status. Grade boundaries and COVID disruption mean 2020–2022 are not one exam system with 2019 or 2023 onwards. Academic year 2025/26 is provisional.",
+            "Belonging, cohesion and trust are survey percentages for adults aged 16+ in England. Years through 2024/25 are the Community Life Survey. 2025/26 is the Community and Engagement Survey, October 2025 to March 2026, on the same Community Life questions. ‘People from different backgrounds get on well’ is not an immigration measure. 2022/23 is missing from the published timeseries. Local-authority boosts exist for recent years only.",
             "Households in temporary accommodation are a 31 March stock in England, under a statutory homelessness duty. They are not people, not Home Office asylum hotels, and not immigration status. The authority that owes the duty can place households out of area. H-CLIC from 2018 is not the same collection as P1E.",
             "Households owed a prevention or relief duty are a financial-year flow of assessments, England, from 2018/19. That is not the stock in temporary accommodation.",
             "New social lettings are a financial-year flow of tenancies in England, not the stock of social tenants. Nationality is the lead tenant, grouped UK / EEA / all other countries, with imputation for missing values. That is not immigration status, not people here illegally, and not the waiting-list stock. Specific country of nationality is collected from 2024/25 only.",
@@ -4238,6 +4238,11 @@ def _question(
                     f"{f'Grade 5 or above in English and maths: {em95_eal[1]}% EAL, {em95_eng[1]}% English first language. ' if em95_eal and em95_eng else ''}"
                     f"From 2019, EAL Attainment 8 {pct('dfe_ks4_att8_eal', ks4_pat)}; English first language {pct('dfe_ks4_att8_english', ks4_pat)}. "
                     "First language is not immigration status. 2020–2022 exams were a different system."
+                    + (
+                        " Academic year 2025/26 is the provisional release."
+                        if att8_eal and att8_eal[0] == "2026"
+                        else ""
+                    )
                 ),
                 "degree": "EAL pupils scored higher, not lower",
                 "tone": "success",
@@ -4269,6 +4274,7 @@ def _question(
         "scope": (
             "This chapter is community life in England, adults aged 16+. "
             "Recent survey years cover October to March, lined up with year ending March of the end year. "
+            "2025/26 is the Community and Engagement Survey; earlier years are the Community Life Survey. "
             "2022/23 is not on this timeseries. Different backgrounds is not immigration."
         ),
         "layers": [
@@ -4292,7 +4298,7 @@ def _question(
             },
             {
                 "term": "Community Life Survey",
-                "text": "A DCMS survey of adults in England. Method and questionnaire changes, and a missing 2022/23 year, mean the long run is related years rather than one series.",
+                "text": "A DCMS survey of adults in England, continued for 2025/26 as the Community and Engagement Survey. Method and questionnaire changes, and a missing 2022/23 year, mean the long run is related years rather than one series.",
             },
         ],
         "claims": [

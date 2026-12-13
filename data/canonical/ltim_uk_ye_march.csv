@@ -11,7 +11,8 @@ ltim_immigration,YE Mar 2021,2021,K02000001,United Kingdom,country,629000,people
 ltim_immigration,YE Mar 2022,2022,K02000001,United Kingdom,country,1069000,people,ons_ltim
 ltim_immigration,YE Mar 2023,2023,K02000001,United Kingdom,country,1469000,people,ons_ltim
 ltim_immigration,YE Mar 2024,2024,K02000001,United Kingdom,country,1359000,people,ons_ltim
-ltim_immigration,YE Mar 2025,2025,K02000001,United Kingdom,country,945000,people,ons_ltim
+ltim_immigration,YE Mar 2025,2025,K02000001,United Kingdom,country,938000,people,ons_ltim
+ltim_immigration,YE Mar 2026,2026,K02000001,United Kingdom,country,795000,people,ons_ltim
 ltim_emigration,YE Mar 2013,2013,K02000001,United Kingdom,country,446000,people,ons_ltim
 ltim_emigration,YE Mar 2014,2014,K02000001,United Kingdom,country,475000,people,ons_ltim
 ltim_emigration,YE Mar 2015,2015,K02000001,United Kingdom,country,484000,people,ons_ltim
@@ -24,7 +25,8 @@ ltim_emigration,YE Mar 2021,2021,K02000001,United Kingdom,country,496000,people,
 ltim_emigration,YE Mar 2022,2022,K02000001,United Kingdom,country,495000,people,ons_ltim
 ltim_emigration,YE Mar 2023,2023,K02000001,United Kingdom,country,525000,people,ons_ltim
 ltim_emigration,YE Mar 2024,2024,K02000001,United Kingdom,country,625000,people,ons_ltim
-ltim_emigration,YE Mar 2025,2025,K02000001,United Kingdom,country,685000,people,ons_ltim
+ltim_emigration,YE Mar 2025,2025,K02000001,United Kingdom,country,691000,people,ons_ltim
+ltim_emigration,YE Mar 2026,2026,K02000001,United Kingdom,country,683000,people,ons_ltim
 ltim_net,YE Mar 2013,2013,K02000001,United Kingdom,country,204000,people,ons_ltim
 ltim_net,YE Mar 2014,2014,K02000001,United Kingdom,country,256000,people,ons_ltim
 ltim_net,YE Mar 2015,2015,K02000001,United Kingdom,country,296000,people,ons_ltim
@@ -37,4 +39,5 @@ ltim_net,YE Mar 2021,2021,K02000001,United Kingdom,country,132000,people,ons_lti
 ltim_net,YE Mar 2022,2022,K02000001,United Kingdom,country,575000,people,ons_ltim
 ltim_net,YE Mar 2023,2023,K02000001,United Kingdom,country,944000,people,ons_ltim
 ltim_net,YE Mar 2024,2024,K02000001,United Kingdom,country,734000,people,ons_ltim
-ltim_net,YE Mar 2025,2025,K02000001,United Kingdom,country,260000,people,ons_ltim
+ltim_net,YE Mar 2025,2025,K02000001,United Kingdom,country,247000,people,ons_ltim
+ltim_net,YE Mar 2026,2026,K02000001,United Kingdom,country,112000,people,ons_ltim
